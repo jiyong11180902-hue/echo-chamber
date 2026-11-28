@@ -29,8 +29,12 @@ if (fbOn) html = html.replace('</body>', FB_TAGS + '</body>');
 if (/\{\{\w+\}\}/.test(html)) throw new Error('빌드 실패: 채워지지 않은 자리표시({{…}})가 남았습니다.');
 if (/(href|src)="\/(assets|uploads)\//.test(html)) throw new Error('빌드 실패: 기본 주소에서 깨지는 절대 경로가 남았습니다.');
 out('index.html', html);
-// 404는 어느 깊이의 주소에서도 열리므로, 정식 도메인을 기준(base)으로 삼아 디자인 파일을 불러옵니다.
-out('404.html', renderNotFound(tpl('404.template.html'), site).replace('<head>', `<head>\n<base href="${SITE_URL}/">`));
+// 404는 어느 깊이의 주소에서도 열리므로, 접속한 주소를 보고 사이트 기준 위치(base)를 정합니다.
+// 정식 도메인이면 "/", 기본 주소(아이디.github.io/저장소이름/...)면 "/저장소이름/".
+const BASE_SCRIPT = '<script>(function(){var s=location.pathname.split("/")[1];var b=/\\.github\\.io$/.test(location.hostname)&&s?"/"+s+"/":"/";document.write(\'<base href="\'+b+\'">\');})();</script>';
+const notFound = relative(renderNotFound(tpl('404.template.html'), site)).replace('<head>', `<head>\n${BASE_SCRIPT}`);
+if (/(href|src)="\/(assets|uploads)\//.test(notFound)) throw new Error('빌드 실패: 404.html에 절대 경로가 남았습니다.');
+out('404.html', notFound);
 out('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 out('llms.txt', renderLlmsTxt(site, SITE_URL));
 
