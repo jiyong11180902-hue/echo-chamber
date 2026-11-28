@@ -10,8 +10,8 @@
  * - 이 파일은 일반 스크립트입니다. type="module" 을 붙이지 마세요.
  */
 window.ECHO_FIREBASE = {
-  apiKey: '',      // 예: 'AIza...' (콘솔의 apiKey 값)
-  authDomain: '',  // 예: 'your-project-id.firebaseapp.com'
-  projectId: '',   // 예: 'your-project-id'
-  appId: ''        // 예: '1:123456789012:web:abcdef123456'
+  apiKey: 'AIzaSyCPzhsEZr8aJf7eEQ4cSiIlgtAdVa4RbUU',
+  authDomain: 'echo-chamber-da3c8.firebaseapp.com',
+  projectId: 'echo-chamber-da3c8',
+  appId: '1:992353885911:web:12099a74abec3a37585a92'
 };

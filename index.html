@@ -343,7 +343,40 @@
         <p class="sec-intro">어떤 일을 맡기고 싶으신지 편하게 적어 주세요. 정해지지 않은 항목은 비워 두셔도 됩니다.</p>
         
       </div>
-<div class="form card static-note"><h3>상담은 이렇게 진행됩니다</h3><p>온라인 상담 창구를 준비하고 있습니다. 곧 연락처를 안내드리겠습니다.</p><p class="static-sub">남겨 주신 문의는 영업일 기준 2일 안에 답변드립니다.</p></div>
+
+      <form class="form card" id="form" novalidate autocomplete="on" data-success="신청이 접수되었습니다. 영업일 기준 2일 안에 남겨 주신 연락처로 답변드립니다." data-token="">
+        <fieldset class="f-group"><legend>어떤 일을 맡기고 싶으세요? <em>필수</em></legend><p class="hint">해당하는 것을 모두 골라 주세요</p><div class="chks"><label class="chk"><input type="checkbox" name="services" value="브랜딩·사업 기획" data-id="sv-01"><span>브랜딩·사업 기획</span></label><label class="chk"><input type="checkbox" name="services" value="아트디렉션·디자인" data-id="sv-02"><span>아트디렉션·디자인</span></label><label class="chk"><input type="checkbox" name="services" value="마케팅 기획" data-id="sv-03"><span>마케팅 기획</span></label><label class="chk"><input type="checkbox" name="services" value="퍼포먼스 광고" data-id="sv-04"><span>퍼포먼스 광고</span></label><label class="chk"><input type="checkbox" name="services" value="광고 대본·스토리보드" data-id="sv-05"><span>광고 대본·스토리보드</span></label><label class="chk"><input type="checkbox" name="services" value="영상 제작" data-id="sv-06"><span>영상 제작</span></label><label class="chk"><input type="checkbox" name="services" value="카드뉴스·인스타그램" data-id="sv-07"><span>카드뉴스·인스타그램</span></label><label class="chk"><input type="checkbox" name="services" value="웹디자인·랜딩페이지" data-id="sv-08"><span>웹디자인·랜딩페이지</span></label><label class="chk"><input type="checkbox" name="services" value="검색 최적화 (SEO·AEO·GEO)" data-id="sv-09"><span>검색 최적화 (SEO·AEO·GEO)</span></label><label class="chk"><input type="checkbox" name="services" value="블로그 콘텐츠" data-id="sv-10"><span>블로그 콘텐츠</span></label><label class="chk"><input type="checkbox" name="services" value="광고 규정 사전 점검" data-id="sv-11"><span>광고 규정 사전 점검</span></label><label class="chk"><input type="checkbox" name="services" value="잘 모르겠어요"><span>잘 모르겠어요</span></label></div><p class="err" data-err="services" role="alert"></p></fieldset>
+        <div class="f-row">
+          <div class="f"><label for="f-name">이름 <em>필수</em></label><input id="f-name" name="name" type="text" maxlength="40" autocomplete="name" placeholder="홍길동" required><p class="err" data-err="name"></p></div>
+          <div class="f"><label for="f-company">회사·브랜드명 <em>필수</em></label><input id="f-company" name="company" type="text" maxlength="80" autocomplete="organization" placeholder="회사 또는 브랜드 이름" required><p class="err" data-err="company"></p></div>
+        </div>
+        <div class="f"><label for="f-industry">업종 <em>필수</em></label><select id="f-industry" name="industry" required><option value="">업종을 골라 주세요</option><option>분양·부동산</option><option>병원·의원</option><option>보험·금융</option><option>식품</option><option>화장품</option><option>교육·학원</option><option>쇼핑몰</option><option>음식점·카페</option><option>인테리어·건설</option><option>헬스·뷰티</option><option>기타</option></select><p class="err" data-err="industry"></p></div>
+        <div class="f-row">
+          <div class="f"><label for="f-phone">연락처 <em>필수</em></label><input id="f-phone" name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="010-0000-0000" required><p class="err" data-err="phone"></p></div>
+          <div class="f"><label for="f-email">이메일 <em>필수</em></label><input id="f-email" name="email" type="email" maxlength="120" autocomplete="email" placeholder="name@company.com" required><p class="err" data-err="email"></p></div>
+        </div>
+        <div class="f"><label for="f-url">현재 홈페이지·SNS 주소 <span class="opt">선택</span></label><input id="f-url" name="url" type="url" inputmode="url" maxlength="200" placeholder="https://"><p class="err" data-err="url"></p></div>
+        <div class="f-row">
+          <div class="f"><label for="f-budget">월 광고 예산 범위 <span class="opt">선택</span></label><select id="f-budget" name="budget"><option value="">대략적인 범위만 알려 주세요</option><option>아직 미정</option><option>100만 원 미만</option><option>100~300만 원</option><option>300~1,000만 원</option><option>1,000만 원 이상</option></select></div>
+          <div class="f"><label for="f-start">시작 희망 시기 <span class="opt">선택</span></label><select id="f-start" name="start"><option value="">선택해 주세요</option><option>바로</option><option>1개월 이내</option><option>2~3개월 이내</option><option>정해지지 않음</option></select></div>
+        </div>
+        <div class="f"><label for="f-msg">문의 내용 <em>필수</em></label><textarea id="f-msg" name="message" rows="5" maxlength="2000" placeholder="지금 상황과 이루고 싶은 것을 적어 주세요" required></textarea><p class="err" data-err="message"></p></div>
+        <div class="hp" aria-hidden="true"><label>이 칸은 비워 두세요<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="consent">
+          <label class="chk"><input type="checkbox" name="consent" required><span>개인정보 수집·이용에 동의합니다 <em>필수</em></span></label>
+          <p class="err" data-err="consent"></p>
+          <ul class="consent-text">
+            <li>수집 항목: 이름, 회사·브랜드명, 업종, 연락처, 이메일, 문의 내용(선택: 홈페이지 주소, 예산 범위, 시작 시기)</li>
+            <li>수집·이용 목적: 상담 문의 응대와 견적 안내</li>
+            <li>보유 기간: 상담 완료 후 보유 기간은 [대장 확인 필요] 이후 파기</li>
+            <li>동의를 거부할 권리가 있으며, 거부하시면 상담 신청이 어렵습니다.</li>
+          </ul>
+          <label class="chk"><input type="checkbox" name="marketing"><span>에코챔버의 새 소식을 이메일로 받겠습니다 <span class="opt">선택</span></span></label>
+        </div>
+        <button class="btn btn-ink btn-lg btn-block" type="submit" id="submitBtn"><span id="submitTxt">상담 신청하기</span><span class="arr" aria-hidden="true">→</span></button>
+        <p class="form-msg" id="formMsg" role="status" aria-live="polite" tabindex="-1"></p>
+      </form>
+
     </div>
   </div>
 </section></main><footer class="foot">
@@ -363,5 +396,7 @@
 </footer>
 <a class="mbar" id="mbar" href="#contact">프로젝트 상담 신청<span aria-hidden="true">→</span></a>
 <script src="assets/site.js" defer></script>
+<script src="assets/firebase-config.js"></script>
+<script type="module" src="assets/firebase-inquiry.js"></script>
 </body>
 </html>
