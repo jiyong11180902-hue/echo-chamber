@@ -18,10 +18,19 @@ const site = { settings: read('settings', {}), services: read('services', []), r
 const tpl = (name) => fs.readFileSync(path.join(ROOT, name), 'utf8');
 const out = (name, text) => fs.writeFileSync(path.join(ROOT, name), text);
 
-const html = renderIndex(tpl('index.template.html'), site, SITE_URL, { static: true }).replace('__FORMTOKEN__', '');
+// 기본 주소(https://아이디.github.io/echo-chamber/)처럼 하위 폴더에서도 열리도록 사이트 안 경로를 상대 경로로 바꿉니다.
+const relative = (h) => h.replace(/(href|src)="\/(assets|uploads)\//g, '$1="$2/').replace(/href="\/"/g, 'href="./"');
+// Firebase 설정(assets/firebase-config.js)의 apiKey·projectId 가 채워져 있으면 신청서를 켜고 Firestore 로 접수합니다.
+const fbCfg = fs.readFileSync(path.join(ROOT, 'assets', 'firebase-config.js'), 'utf8');
+const fbOn = ['apiKey', 'projectId', 'appId'].every((k) => new RegExp(k + "\\s*:\\s*'[^']+'").test(fbCfg));
+const FB_TAGS = '<script src="assets/firebase-config.js"></script>\n<script type="module" src="assets/firebase-inquiry.js"></script>\n';
+let html = relative(renderIndex(tpl('index.template.html'), site, SITE_URL, { static: true, firebase: fbOn }).replace('__FORMTOKEN__', ''));
+if (fbOn) html = html.replace('</body>', FB_TAGS + '</body>');
 if (/\{\{\w+\}\}/.test(html)) throw new Error('빌드 실패: 채워지지 않은 자리표시({{…}})가 남았습니다.');
+if (/(href|src)="\/(assets|uploads)\//.test(html)) throw new Error('빌드 실패: 기본 주소에서 깨지는 절대 경로가 남았습니다.');
 out('index.html', html);
-out('404.html', renderNotFound(tpl('404.template.html'), site));
+// 404는 어느 깊이의 주소에서도 열리므로, 정식 도메인을 기준(base)으로 삼아 디자인 파일을 불러옵니다.
+out('404.html', renderNotFound(tpl('404.template.html'), site).replace('<head>', `<head>\n<base href="${SITE_URL}/">`));
 out('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 out('llms.txt', renderLlmsTxt(site, SITE_URL));
 
@@ -34,4 +43,6 @@ out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http:
 const s = site.settings;
 const channels = [['카카오톡', s.kakao], ['전화', s.phone], ['이메일', s.email], ['구글 설문지', s.googleForm]].filter(([, v]) => v).map(([k]) => k);
 console.log(`정적 빌드 완료 → index.html (${html.length.toLocaleString()}자), 404.html, robots.txt, sitemap.xml, llms.txt`);
+console.log(fbOn ? 'Firebase 상담 신청서: 켜짐 (Firestore 접수)' : 'Firebase 상담 신청서: 꺼짐 (assets/firebase-config.js 값이 비어 있음)');
+if (fbOn && !s.retention) console.log('⚠ 개인정보 보유 기간이 비어 있어 동의 문구에 [대장 확인 필요]가 보입니다. 어드민에서 입력한 뒤 다시 빌드하세요.');
 console.log(channels.length ? `상담 버튼: ${channels.join(', ')}` : '⚠ 상담 버튼이 없습니다. 어드민(사이트 문구)에서 카카오톡·전화·이메일·구글 설문지 중 하나 이상을 입력한 뒤 다시 빌드하세요.');

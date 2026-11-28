@@ -58,7 +58,8 @@ function reviewCard(r, i, n, toneOf) {
 </article>`;
 }
 
-// opts.static: GitHub Pages 같은 정적 호스팅용. 서버가 없으므로 상담 신청서 대신 빠른 상담 버튼만 보여 줍니다.
+// opts.static: GitHub Pages 같은 정적 호스팅용. 서버가 없으므로 기본은 상담 신청서 대신 빠른 상담 버튼만 보여 줍니다.
+// opts.firebase: 정적 호스팅이어도 Firebase(Firestore) 설정이 채워져 있으면 신청서를 보여 주고 Firestore로 접수합니다.
 function renderBody(d, opts = {}) {
   const { settings: s, services: allSv, reviews: allRv, content: c } = d;
   const sv = allSv.filter((x) => x.published);
@@ -211,12 +212,12 @@ function renderBody(d, opts = {}) {
     s.email ? `<a class="qbtn" href="mailto:${esc(s.email)}"><b>이메일 문의</b><span>${esc(s.email)}</span></a>` : '',
     s.googleForm ? `<a class="qbtn" href="${esc(s.googleForm)}" target="_blank" rel="noopener"><b>설문지로 신청</b><span>구글 설문지</span></a>` : ''
   ].join('');
-  const direct = (quick ? `<div class="quick">${quick}</div>${opts.static ? '' : '<p class="quick-or">또는 상담 신청서를 남겨 주세요</p>'}` : '')
+  const direct = (quick ? `<div class="quick">${quick}</div>${opts.static && !opts.firebase ? '' : '<p class="quick-or">또는 상담 신청서를 남겨 주세요</p>'}` : '')
     + (s.hours ? `<ul class="contact-direct"><li><span>운영 시간</span>${esc(s.hours)}</li></ul>` : '');
   const staticNote = quick
     ? '위 버튼으로 바로 상담하실 수 있습니다. 편하신 방법을 골라 주세요.'
     : '온라인 상담 창구를 준비하고 있습니다. 곧 연락처를 안내드리겠습니다.';
-  const formBlock = opts.static
+  const formBlock = opts.static && !opts.firebase
     ? `<div class="form card static-note"><h3>상담은 이렇게 진행됩니다</h3><p>${esc(staticNote)}</p><p class="static-sub">남겨 주신 문의는 영업일 기준 2일 안에 답변드립니다.</p></div>`
     : `
       <form class="form card" id="form" novalidate autocomplete="on" data-success="${esc(c.contact.success)}" data-token="__FORMTOKEN__">
