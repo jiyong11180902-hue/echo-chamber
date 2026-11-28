@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://echo-chamber.co.kr/sitemap.xml

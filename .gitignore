@@ -1,2 +1,5 @@
 .env
-
+# 비밀·개인정보: 공개 저장소에 올리지 않습니다
+data/admin.json
+data/formkey.json
+data/inquiries.json

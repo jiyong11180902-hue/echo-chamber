@@ -391,7 +391,7 @@ function serveFile(req, res, file, cache) {
   send(req, res, 200, fs.readFileSync(file), { 'Content-Type': type, 'Cache-Control': cache });
 }
 function notFound(req, res) {
-  const tpl = fs.readFileSync(path.join(ROOT, '404.html'), 'utf8');
+  const tpl = fs.readFileSync(path.join(ROOT, '404.template.html'), 'utf8');
   send(req, res, 404, renderNotFound(tpl, loadSite()), { 'Content-Type': MIME['.html'], 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' });
 }
 
@@ -408,7 +408,7 @@ async function route(req, res) {
   if (!['GET', 'HEAD'].includes(req.method)) return send(req, res, 405, 'Method Not Allowed', { 'Content-Type': MIME['.txt'], Allow: 'GET, HEAD' });
 
   if (p === '/' || p === '/index.html') {
-    const html = renderIndex(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), loadSite(), SITE_URL).replace('__FORMTOKEN__', makeFormToken());
+    const html = renderIndex(fs.readFileSync(path.join(ROOT, 'index.template.html'), 'utf8'), loadSite(), SITE_URL).replace('__FORMTOKEN__', makeFormToken());
     return send(req, res, 200, html, { 'Content-Type': MIME['.html'], 'Cache-Control': 'no-cache' });
   }
   if (p === '/robots.txt') return send(req, res, 200, `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\n\nSitemap: ${SITE_URL}/sitemap.xml\n`, { 'Content-Type': MIME['.txt'], 'Cache-Control': 'no-cache' });

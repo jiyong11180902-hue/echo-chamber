@@ -7,6 +7,7 @@
 
   /* ----- 상단 내비 ----- */
   const nav = $('#nav'), menu = $('#menu'), menuBtn = $('#menuBtn'), mbar = $('#mbar');
+  if (!nav || !menu || !menuBtn) return; // 완성된 페이지가 아니면 아무것도 하지 않습니다(오류 방지)
   const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 24 && !nav.classList.contains('menu-open'));
   onScroll();
   let lastY = window.scrollY;

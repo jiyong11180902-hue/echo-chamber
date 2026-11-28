@@ -58,7 +58,8 @@ function reviewCard(r, i, n, toneOf) {
 </article>`;
 }
 
-function renderBody(d) {
+// opts.static: GitHub Pages 같은 정적 호스팅용. 서버가 없으므로 상담 신청서 대신 빠른 상담 버튼만 보여 줍니다.
+function renderBody(d, opts = {}) {
   const { settings: s, services: allSv, reviews: allRv, content: c } = d;
   const sv = allSv.filter((x) => x.published);
   const rv = allRv.filter((x) => x.published);
@@ -210,16 +211,14 @@ function renderBody(d) {
     s.email ? `<a class="qbtn" href="mailto:${esc(s.email)}"><b>이메일 문의</b><span>${esc(s.email)}</span></a>` : '',
     s.googleForm ? `<a class="qbtn" href="${esc(s.googleForm)}" target="_blank" rel="noopener"><b>설문지로 신청</b><span>구글 설문지</span></a>` : ''
   ].join('');
-  const direct = (quick ? `<div class="quick">${quick}</div><p class="quick-or">또는 상담 신청서를 남겨 주세요</p>` : '')
+  const direct = (quick ? `<div class="quick">${quick}</div>${opts.static ? '' : '<p class="quick-or">또는 상담 신청서를 남겨 주세요</p>'}` : '')
     + (s.hours ? `<ul class="contact-direct"><li><span>운영 시간</span>${esc(s.hours)}</li></ul>` : '');
-  const contact = `<section class="sec" id="contact" aria-labelledby="ct-t">
-  <div class="wrap">
-    <div class="panel panel-lav contact">
-      <div class="contact-side">
-        <h2 id="ct-t"><span class="h-ic">${MARK('mark')}</span>${esc(c.contact.title)}</h2>
-        <p class="sec-intro">${esc(c.contact.intro)}</p>
-        ${direct}
-      </div>
+  const staticNote = quick
+    ? '위 버튼으로 바로 상담하실 수 있습니다. 편하신 방법을 골라 주세요.'
+    : '온라인 상담 창구를 준비하고 있습니다. 곧 연락처를 안내드리겠습니다.';
+  const formBlock = opts.static
+    ? `<div class="form card static-note"><h3>상담은 이렇게 진행됩니다</h3><p>${esc(staticNote)}</p><p class="static-sub">남겨 주신 문의는 영업일 기준 2일 안에 답변드립니다.</p></div>`
+    : `
       <form class="form card" id="form" novalidate autocomplete="on" data-success="${esc(c.contact.success)}" data-token="__FORMTOKEN__">
         <fieldset class="f-group"><legend>어떤 일을 맡기고 싶으세요? <em>필수</em></legend><p class="hint">해당하는 것을 모두 골라 주세요</p><div class="chks">${svChecks}</div><p class="err" data-err="services" role="alert"></p></fieldset>
         <div class="f-row">
@@ -252,6 +251,16 @@ function renderBody(d) {
         <button class="btn btn-ink btn-lg btn-block" type="submit" id="submitBtn"><span id="submitTxt">상담 신청하기</span><span class="arr" aria-hidden="true">→</span></button>
         <p class="form-msg" id="formMsg" role="status" aria-live="polite" tabindex="-1"></p>
       </form>
+`;
+  const contact = `<section class="sec" id="contact" aria-labelledby="ct-t">
+  <div class="wrap">
+    <div class="panel panel-lav contact">
+      <div class="contact-side">
+        <h2 id="ct-t"><span class="h-ic">${MARK('mark')}</span>${esc(c.contact.title)}</h2>
+        <p class="sec-intro">${esc(c.contact.intro)}</p>
+        ${direct}
+      </div>
+${formBlock}
     </div>
   </div>
 </section>`;
@@ -332,10 +341,10 @@ function buildJsonLd(d, siteUrl) {
   return { '@context': 'https://schema.org', '@graph': graph };
 }
 
-function renderIndex(template, d, siteUrl) {
+function renderIndex(template, d, siteUrl, opts = {}) {
   const s = d.settings;
   const big = !!ogImage(s);
-  const map = { TITLE: esc(s.siteTitle), DESC: esc(s.metaDescription), OGTEXT: esc(s.ogText || s.slogan), CANON: esc(siteUrl + '/'), TWCARD: big ? 'summary_large_image' : 'summary', FAVICON: faviconTags(s), HEADEXTRA: headExtra(s, siteUrl), JSONLD: jsonLd(buildJsonLd(d, siteUrl)), BODY: renderBody(d) };
+  const map = { TITLE: esc(s.siteTitle), DESC: esc(s.metaDescription), OGTEXT: esc(s.ogText || s.slogan), CANON: esc(siteUrl + '/'), TWCARD: big ? 'summary_large_image' : 'summary', FAVICON: faviconTags(s), HEADEXTRA: headExtra(s, siteUrl), JSONLD: jsonLd(buildJsonLd(d, siteUrl)), BODY: renderBody(d, opts) };
   return template.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in map ? map[k] : m));
 }
 

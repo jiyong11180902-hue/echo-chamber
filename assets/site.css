@@ -328,3 +328,9 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--i
 .q-kakao { background: #FEE500; } .q-kakao span { color: #3C1E1E; }
 .quick-or { margin-top: 14px; font-size: 14px; color: #3A3840; }
 @media (max-width: 720px) { .quick { grid-template-columns: 1fr; } }
+
+/* 정적 호스팅용 상담 안내 카드(신청서 대신) */
+.static-note { padding: clamp(22px, 3vw, 36px); display: grid; gap: 10px; align-content: start; }
+.static-note h3 { font: 800 22px/1.3 var(--ko); letter-spacing: -.02em; }
+.static-note p { color: #3A3840; }
+.static-note .static-sub { font-size: 14px; color: var(--mute); }
