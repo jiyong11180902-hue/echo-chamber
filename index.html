@@ -343,7 +343,7 @@
       <div class="contact-side">
         <h2 id="ct-t"><span class="h-ic"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="18" fill="#B7B2FF"/><rect x="9.5" y="25" width="9.5" height="14" rx="3.5" fill="#000"/><path d="M18.5 24.6 42.6 14.6v34.8L18.5 39.4Z" fill="#000" stroke="#000" stroke-width="5" stroke-linejoin="round"/><circle cx="28.4" cy="30.4" r="3.15" fill="#B7B2FF"/><circle cx="36.2" cy="30.4" r="3.15" fill="#B7B2FF"/><path d="M49.6 25.4a9 9 0 0 1 0 13.2" fill="none" stroke="#000" stroke-width="4.6" stroke-linecap="round"/><path d="M54.6 20.4a16 16 0 0 1 0 23.2" fill="none" stroke="#000" stroke-width="4.6" stroke-linecap="round" opacity=".45"/></svg></span>프로젝트 상담 신청</h2>
         <p class="sec-intro">어떤 일을 맡기고 싶으신지 편하게 적어 주세요. 정해지지 않은 항목은 비워 두셔도 됩니다.</p>
-        
+        <div data-quick-slot></div>
       </div>
 
       <form class="form card" id="form" novalidate autocomplete="on" data-success="신청이 접수되었습니다. 영업일 기준 2일 안에 남겨 주신 연락처로 답변드립니다." data-token="">
@@ -390,9 +390,9 @@
       </div>
       <div class="foot-mid">
         <nav class="foot-nav" aria-label="푸터 메뉴"><a href="#services">서비스</a><a href="#industries">업종</a><a href="#process">일하는 방식</a><a href="#reviews">고객 이야기</a><a href="#faq">자주 묻는 질문</a><a href="#contact">상담 신청</a></nav>
-        
+        <ul class="foot-contact" data-foot-slot></ul>
       </div>
-      <div class="foot-bottom"><p>상호 echo-chamber(에코챔버)</p><p>© 2026 echo-chamber. All rights reserved.</p><p>고객 이야기의 후기는 현재 예시입니다.</p></div>
+      <div class="foot-bottom"><p data-biz-slot>상호 echo-chamber(에코챔버)</p><p>© 2026 echo-chamber. All rights reserved.</p><p>고객 이야기의 후기는 현재 예시입니다.</p></div>
     </div>
   </div>
 </footer>
@@ -400,5 +400,6 @@
 <script src="assets/site.js" defer></script>
 <script src="assets/firebase-config.js"></script>
 <script type="module" src="assets/firebase-inquiry.js"></script>
+<script src="assets/site-settings.js" defer></script>
 </body>
 </html>

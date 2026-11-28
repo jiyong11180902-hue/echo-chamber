@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko-KR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>관리자 | 에코챔버</title>
+<link rel="icon" type="image/svg+xml" href="../assets/brand/favicon.svg">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="manage.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../" aria-label="홈페이지로 이동"><img src="../assets/brand/favicon.svg" alt="" width="36" height="36"><span>echo-chamber 관리자</span></a>
+  <div class="who" id="who" hidden><span id="whoEmail"></span><button class="btn btn-soft btn-sm" id="signOut" type="button">로그아웃</button></div>
+</header>
+
+<main class="wrap">
+  <!-- 로그인 전 -->
+  <section class="panel center" id="loginView" hidden>
+    <h1>관리자 로그인</h1>
+    <p class="mute">대장님 구글 계정으로 로그인해 주세요. 다른 계정은 들어올 수 없습니다.</p>
+    <button class="btn btn-ink btn-lg" id="signIn" type="button">구글 계정으로 로그인</button>
+    <p class="msg" id="loginMsg" role="status" aria-live="polite"></p>
+  </section>
+
+  <!-- 불러오는 중 / 설정 없음 -->
+  <section class="panel center" id="bootView">
+    <p class="mute" id="bootMsg">불러오는 중입니다…</p>
+  </section>
+
+  <!-- 로그인 후 -->
+  <div id="appView" hidden>
+    <nav class="tabs" role="tablist" aria-label="관리 메뉴">
+      <button class="tab" role="tab" id="tab-inq" aria-controls="inqView" aria-selected="true" type="button">상담 신청함 <b class="badge" id="newCount" hidden></b></button>
+      <button class="tab" role="tab" id="tab-set" aria-controls="setView" aria-selected="false" type="button">연락처·회사 정보</button>
+    </nav>
+
+    <section id="inqView" role="tabpanel" aria-labelledby="tab-inq">
+      <div class="bar">
+        <div class="filters" role="group" aria-label="상태로 걸러 보기">
+          <button class="chip on" data-filter="all" type="button">전체 <span data-count="all">0</span></button>
+          <button class="chip" data-filter="new" type="button">새 신청 <span data-count="new">0</span></button>
+          <button class="chip" data-filter="contacted" type="button">연락함 <span data-count="contacted">0</span></button>
+          <button class="chip" data-filter="done" type="button">완료 <span data-count="done">0</span></button>
+          <button class="chip" data-filter="spam" type="button">스팸 <span data-count="spam">0</span></button>
+        </div>
+        <div class="actions">
+          <button class="btn btn-soft btn-sm" id="reload" type="button">새로고침</button>
+          <button class="btn btn-soft btn-sm" id="csv" type="button">엑셀(CSV) 내려받기</button>
+        </div>
+      </div>
+      <div class="split">
+        <ul class="list" id="list" aria-label="신청 목록"></ul>
+        <article class="detail panel" id="detail" aria-live="polite">
+          <p class="mute">왼쪽 목록에서 신청서를 골라 주세요.</p>
+        </article>
+      </div>
+      <p class="msg" id="inqMsg" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="setView" role="tabpanel" aria-labelledby="tab-set" hidden>
+      <form class="panel form" id="setForm" novalidate>
+        <h2>연락처 버튼</h2>
+        <p class="mute">입력한 것만 홈페이지 "상담 신청" 구역에 버튼으로 나타납니다. 저장하면 홈페이지에 바로 반영됩니다.</p>
+        <div class="grid2">
+          <label class="f"><span>카카오톡 채널 주소</span><input name="kakao" type="url" inputmode="url" maxlength="200" placeholder="https://pf.kakao.com/_xxxx"><em class="err" data-err="kakao"></em></label>
+          <label class="f"><span>전화번호</span><input name="phone" type="tel" inputmode="tel" maxlength="40" placeholder="010-0000-0000"><em class="err" data-err="phone"></em></label>
+          <label class="f"><span>이메일</span><input name="email" type="email" maxlength="120" placeholder="hello@echo-chamber.co.kr"><em class="err" data-err="email"></em></label>
+          <label class="f"><span>구글 설문지 주소</span><input name="googleForm" type="url" inputmode="url" maxlength="300" placeholder="https://forms.gle/…"><em class="err" data-err="googleForm"></em></label>
+          <label class="f"><span>운영 시간</span><input name="hours" type="text" maxlength="80" placeholder="평일 10:00~18:00"><em class="err" data-err="hours"></em></label>
+          <label class="f"><span>인스타그램 주소</span><input name="instagram" type="url" inputmode="url" maxlength="200" placeholder="https://www.instagram.com/…"><em class="err" data-err="instagram"></em></label>
+        </div>
+        <h2>사업자 정보 <small>(홈페이지 맨 아래)</small></h2>
+        <div class="grid2">
+          <label class="f"><span>대표자</span><input name="ceo" type="text" maxlength="40"><em class="err" data-err="ceo"></em></label>
+          <label class="f"><span>사업자등록번호</span><input name="bizNo" type="text" maxlength="40" placeholder="000-00-00000"><em class="err" data-err="bizNo"></em></label>
+          <label class="f wide"><span>주소</span><input name="address" type="text" maxlength="160"><em class="err" data-err="address"></em></label>
+        </div>
+        <div class="save-row">
+          <button class="btn btn-ink btn-lg" id="saveBtn" type="submit">저장하고 홈페이지에 반영</button>
+          <p class="msg" id="setMsg" role="status" aria-live="polite"></p>
+        </div>
+        <p class="mute small" id="updatedAt"></p>
+      </form>
+    </section>
+  </div>
+</main>
+
+<script src="../assets/firebase-config.js"></script>
+<script type="module" src="manage.js"></script>
+</body>
+</html>

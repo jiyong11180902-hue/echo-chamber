@@ -64,6 +64,36 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // 사이트 설정(연락처 버튼·운영 시간·사업자 정보): 누구나 읽기, 관리자만 저장.
+    // 홈페이지가 이 값을 읽어 연락처 버튼과 푸터를 바로 바꿉니다.
+    function optStr(d, k, max) {
+      return !(k in d) || (d[k] is string && d[k].size() <= max);
+    }
+    function optHttps(d, k, max) {
+      return !(k in d) || (d[k] is string && (d[k] == '' || (d[k].size() <= max && d[k].matches('^https://\\S+$'))));
+    }
+    function isValidSettings() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['kakao', 'phone', 'email', 'googleForm', 'hours', 'ceo', 'bizNo', 'address', 'instagram', 'updatedAt'])
+        && d.updatedAt == request.time
+        && optHttps(d, 'kakao', 200)
+        && optHttps(d, 'googleForm', 300)
+        && optHttps(d, 'instagram', 200)
+        && optStr(d, 'phone', 40) && (!('phone' in d) || d.phone == '' || d.phone.matches('^[+]?[0-9 ()-]+$'))
+        && optStr(d, 'email', 120) && (!('email' in d) || d.email == '' || d.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$'))
+        && optStr(d, 'hours', 80)
+        && optStr(d, 'ceo', 40)
+        && optStr(d, 'bizNo', 40)
+        && optStr(d, 'address', 160);
+    }
+
+    match /site/settings {
+      allow get: if true;
+      allow list: if false;
+      allow create, update: if isAdmin() && isValidSettings();
+      allow delete: if false;
+    }
+
     // 그 밖의 모든 경로는 거부합니다.
     match /{document=**} {
       allow read, write: if false;

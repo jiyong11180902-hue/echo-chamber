@@ -259,7 +259,7 @@ function renderBody(d, opts = {}) {
       <div class="contact-side">
         <h2 id="ct-t"><span class="h-ic">${MARK('mark')}</span>${esc(c.contact.title)}</h2>
         <p class="sec-intro">${esc(c.contact.intro)}</p>
-        ${direct}
+        <div data-quick-slot>${direct}</div>
       </div>
 ${formBlock}
     </div>
@@ -287,9 +287,9 @@ ${formBlock}
       </div>
       <div class="foot-mid">
         <nav class="foot-nav" aria-label="푸터 메뉴">${navLinks}<a href="#contact">상담 신청</a></nav>
-        ${footContact ? `<ul class="foot-contact">${footContact}</ul>` : ''}
+        <ul class="foot-contact" data-foot-slot>${footContact}</ul>
       </div>
-      <div class="foot-bottom"><p>${biz}</p><p>© 2026 echo-chamber. All rights reserved.</p>${hasSample ? '<p>고객 이야기의 후기는 현재 예시입니다.</p>' : ''}</div>
+      <div class="foot-bottom"><p data-biz-slot>${biz}</p><p>© 2026 echo-chamber. All rights reserved.</p>${hasSample ? '<p>고객 이야기의 후기는 현재 예시입니다.</p>' : ''}</div>
     </div>
   </div>
 </footer>
