@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="에코챔버 로고">
+  <title>에코챔버 로고</title>
+  <rect width="64" height="64" rx="18" fill="#B7B2FF"/>
+  <rect x="9.5" y="25" width="9.5" height="14" rx="3.5" fill="#000000"/>
+  <path d="M18.5 24.6 42.6 14.6v34.8L18.5 39.4Z" fill="#000000" stroke="#000000" stroke-width="5" stroke-linejoin="round"/>
+  <circle cx="28.4" cy="30.4" r="3.15" fill="#B7B2FF"/>
+  <circle cx="36.2" cy="30.4" r="3.15" fill="#B7B2FF"/>
+  <path d="M49.6 25.4a9 9 0 0 1 0 13.2" fill="none" stroke="#000000" stroke-width="4.6" stroke-linecap="round"/>
+  <path d="M54.6 20.4a16 16 0 0 1 0 23.2" fill="none" stroke="#000000" stroke-width="4.6" stroke-linecap="round" opacity=".45"/>
+</svg>
