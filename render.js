@@ -107,6 +107,8 @@ function renderBody(d, opts = {}) {
   const inds = (industries.length ? industries : ['분양·부동산', '이커머스·쇼핑몰', '병원·의원']).slice(0, 3);
   const stepsN = c.process && c.process.steps ? c.process.steps.length : 6;
   const hero = `<section class="hero" id="top">
+ <div class="hero-bg" aria-hidden="true"><span class="hg hg1"></span><span class="hg hg2"></span><span class="hg hg3"></span>
+  <svg class="hwaves" viewBox="0 0 1000 1000" focusable="false"><circle cx="500" cy="500" r="150" class="w-l"/><circle cx="500" cy="500" r="200" /><circle cx="500" cy="500" r="250" /><circle cx="500" cy="500" r="300" class="w-l"/><circle cx="500" cy="500" r="350" /><circle cx="500" cy="500" r="400" /><circle cx="500" cy="500" r="450" class="w-l"/></svg><span class="hgrain"></span></div>
  <div class="wrap hero-in">
   <div class="hcopy">
    <h1 class="hco" data-enter style="--i:0"><span class="dot" aria-hidden="true"></span>광고대행사 에코챔버 echo-chamber</h1>
