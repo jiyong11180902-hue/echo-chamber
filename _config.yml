@@ -13,3 +13,4 @@ exclude:
   - .gitignore
   - node_modules
   - firebase
+  - partials

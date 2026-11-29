@@ -23,330 +23,84 @@
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/pretendard-90.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/pretendard-91.woff2">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@900&display=swap">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["ProfessionalService","Organization"],"@id":"https://echo-chamber.co.kr/#organization","name":"에코챔버","alternateName":"echo-chamber","url":"https://echo-chamber.co.kr","description":"브랜딩·마케팅 기획, 퍼포먼스 광고, 숏폼 광고 제작, 네이버 블로그 마케팅, 의료광고 규정 사전 점검까지 한 팀이 이어서 맡는 광고대행사 에코챔버입니다.","slogan":"메시지를 울리는 팀, 에코챔버.","knowsLanguage":"ko-KR","hasOfferCatalog":{"@type":"OfferCatalog","name":"에코챔버 서비스","itemListElement":[{"@type":"Offer","itemOffered":{"@id":"https://echo-chamber.co.kr/#service-sv-01"}},{"@type":"Offer","itemOffered":{"@id":"https://echo-chamber.co.kr/#service-sv-02"}},{"@type":"Offer","itemOffered":{"@id":"https://echo-chamber.co.kr/#service-sv-03"}},{"@type":"Offer","itemOffered":{"@id":"https://echo-chamber.co.kr/#service-sv-04"}},{"@type":"Offer","itemOffered":{"@id":"https://echo-chamber.co.kr/#service-sv-05"}},{"@type":"Offer","itemOffered":{"@id":"https://echo-chamber.co.kr/#service-sv-06"}},{"@type":"Offer","itemOffered":{"@id":"https://echo-chamber.co.kr/#service-sv-07"}},{"@type":"Offer","itemOffered":{"@id":"https://echo-chamber.co.kr/#service-sv-08"}},{"@type":"Offer","itemOffered":{"@id":"https://echo-chamber.co.kr/#service-sv-09"}},{"@type":"Offer","itemOffered":{"@id":"https://echo-chamber.co.kr/#service-sv-10"}},{"@type":"Offer","itemOffered":{"@id":"https://echo-chamber.co.kr/#service-sv-11"}}]}},{"@type":"WebSite","@id":"https://echo-chamber.co.kr/#website","url":"https://echo-chamber.co.kr","name":"에코챔버 echo-chamber","inLanguage":"ko-KR","publisher":{"@id":"https://echo-chamber.co.kr/#organization"}},{"@type":"Service","@id":"https://echo-chamber.co.kr/#service-sv-01","name":"브랜딩·사업 기획","serviceType":"브랜딩·사업 기획","description":"브랜드의 이름, 약속, 말투, 시각 방향을 정하고 사업의 성장 단계를 설계합니다.","provider":{"@id":"https://echo-chamber.co.kr/#organization"},"url":"https://echo-chamber.co.kr/#services"},{"@type":"Service","@id":"https://echo-chamber.co.kr/#service-sv-02","name":"아트디렉션·디자인","serviceType":"아트디렉션·디자인","description":"로고 방향부터 대표 이미지, 광고 비주얼의 일관된 톤을 잡습니다.","provider":{"@id":"https://echo-chamber.co.kr/#organization"},"url":"https://echo-chamber.co.kr/#services"},{"@type":"Service","@id":"https://echo-chamber.co.kr/#service-sv-03","name":"마케팅 기획","serviceType":"마케팅 기획","description":"타깃, 채널, 예산 배분, 콘텐츠 일정을 한 장의 실행 계획으로 만듭니다.","provider":{"@id":"https://echo-chamber.co.kr/#organization"},"url":"https://echo-chamber.co.kr/#services"},{"@type":"Service","@id":"https://echo-chamber.co.kr/#service-sv-04","name":"퍼포먼스 광고","serviceType":"퍼포먼스 광고","description":"메타, 유튜브, 네이버, 구글 광고를 계획하고 운영하며 목표별로 보고합니다.","provider":{"@id":"https://echo-chamber.co.kr/#organization"},"url":"https://echo-chamber.co.kr/#services"},{"@type":"Service","@id":"https://echo-chamber.co.kr/#service-sv-05","name":"광고 대본·스토리보드","serviceType":"광고 대본·스토리보드","description":"영상 광고의 첫 3초부터 마지막 행동 유도까지 장면 단위로 설계합니다.","provider":{"@id":"https://echo-chamber.co.kr/#organization"},"url":"https://echo-chamber.co.kr/#services"},{"@type":"Service","@id":"https://echo-chamber.co.kr/#service-sv-06","name":"영상 제작","serviceType":"영상 제작","description":"편집과 AI 실사 생성을 조합해 숏폼과 광고 영상을 만듭니다.","provider":{"@id":"https://echo-chamber.co.kr/#organization"},"url":"https://echo-chamber.co.kr/#services"},{"@type":"Service","@id":"https://echo-chamber.co.kr/#service-sv-07","name":"카드뉴스·인스타그램","serviceType":"카드뉴스·인스타그램","description":"카드뉴스를 만들고 피드, 릴스, 스토리를 기획해 계정 운영 계획을 세웁니다.","provider":{"@id":"https://echo-chamber.co.kr/#organization"},"url":"https://echo-chamber.co.kr/#services"},{"@type":"Service","@id":"https://echo-chamber.co.kr/#service-sv-08","name":"웹디자인·랜딩페이지","serviceType":"웹디자인·랜딩페이지","description":"상담 신청이 목적인 랜딩페이지와 소개 사이트를 설계하고 만듭니다.","provider":{"@id":"https://echo-chamber.co.kr/#organization"},"url":"https://echo-chamber.co.kr/#services"},{"@type":"Service","@id":"https://echo-chamber.co.kr/#service-sv-09","name":"검색 최적화 (SEO·AEO·GEO)","serviceType":"검색 최적화 (SEO·AEO·GEO)","description":"검색과 AI 답변에서 브랜드가 정확하게 찾히도록 사이트와 콘텐츠를 정비합니다.","provider":{"@id":"https://echo-chamber.co.kr/#organization"},"url":"https://echo-chamber.co.kr/#services"},{"@type":"Service","@id":"https://echo-chamber.co.kr/#service-sv-10","name":"블로그 콘텐츠","serviceType":"블로그 콘텐츠","description":"네이버 블로그와 워드프레스용 글을 기획하고 작성해 발행 준비까지 합니다.","provider":{"@id":"https://echo-chamber.co.kr/#organization"},"url":"https://echo-chamber.co.kr/#services"},{"@type":"Service","@id":"https://echo-chamber.co.kr/#service-sv-11","name":"광고 규정 사전 점검","serviceType":"광고 규정 사전 점검","description":"의료, 보험, 식품, 화장품 광고의 금지 표현과 필수 안내 문구를 제작 전에 점검합니다.","provider":{"@id":"https://echo-chamber.co.kr/#organization"},"url":"https://echo-chamber.co.kr/#services"},{"@type":"FAQPage","@id":"https://echo-chamber.co.kr/#faq","url":"https://echo-chamber.co.kr/#faq","inLanguage":"ko-KR","mainEntity":[{"@type":"Question","name":"어떤 업종과 일하나요?","acceptedAnswer":{"@type":"Answer","text":"업종 제한은 없습니다. 의료, 보험, 식품, 화장품처럼 규제가 있는 업종은 규정 사전 점검을 함께 진행합니다."}},{"@type":"Question","name":"일부 서비스만 맡길 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"가능합니다. 로고만, 랜딩페이지만, 광고 운영만 맡기셔도 됩니다."}},{"@type":"Question","name":"광고비는 어떻게 결제하나요?","acceptedAnswer":{"@type":"Answer","text":"광고 계정은 고객 명의로 만들고 결제수단도 고객이 등록합니다. 대행 수수료는 별도로 안내드립니다."}},{"@type":"Question","name":"비용은 어떻게 정해지나요?","acceptedAnswer":{"@type":"Answer","text":"범위와 기간에 따라 견적을 드립니다. 상담 신청 시 예산 범위를 알려 주시면 맞는 구성을 제안합니다."}},{"@type":"Question","name":"성과를 보장해 주나요?","acceptedAnswer":{"@type":"Answer","text":"보장하지 않습니다. 목표는 함께 정하고, 결과는 매체 데이터 그대로 보고합니다."}},{"@type":"Question","name":"AI로 만든 영상은 티가 나지 않나요?","acceptedAnswer":{"@type":"Answer","text":"사람 피부, 손, 글자, 조명이 어색한 결과물은 전달하지 않고 다시 만듭니다. AI로 만든 사실은 표시가 필요한 경우 안내드립니다."}},{"@type":"Question","name":"영상은 한 달에 몇 편까지 가능한가요?","acceptedAnswer":{"@type":"Answer","text":"품질 단계와 길이에 따라 다릅니다. 상담 때 일정과 편수를 함께 정합니다."}},{"@type":"Question","name":"상표나 저작권 문제는 어떻게 하나요?","acceptedAnswer":{"@type":"Answer","text":"유사 상표 확인을 권해 드립니다. 등록 가능 여부 판단은 변리사 상담이 필요합니다."}},{"@type":"Question","name":"상담 신청 후 어떻게 진행되나요?","acceptedAnswer":{"@type":"Answer","text":"영업일 기준 2일 안에 연락드리고, 15~20분 정도 브리프를 듣는 통화나 미팅을 잡습니다."}}]}]}</script>
 </head>
 <body>
-<a class="skip" href="#main">본문으로 건너뛰기</a>
-<header class="nav" id="nav">
-  <div class="nav-in">
-    <a class="pill brand" href="./" aria-label="에코챔버 echo-chamber 홈"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="18" fill="#B7B2FF"/><rect x="9.5" y="25" width="9.5" height="14" rx="3.5" fill="#000"/><path d="M18.5 24.6 42.6 14.6v34.8L18.5 39.4Z" fill="#000" stroke="#000" stroke-width="5" stroke-linejoin="round"/><circle cx="28.4" cy="30.4" r="3.15" fill="#B7B2FF"/><circle cx="36.2" cy="30.4" r="3.15" fill="#B7B2FF"/><path d="M49.6 25.4a9 9 0 0 1 0 13.2" fill="none" stroke="#000" stroke-width="4.6" stroke-linecap="round"/><path d="M54.6 20.4a16 16 0 0 1 0 23.2" fill="none" stroke="#000" stroke-width="4.6" stroke-linecap="round" opacity=".45"/></svg><span class="brand-word">echo-chamber</span></a>
-    <nav class="pill nav-links" aria-label="주 메뉴"><a href="#services">서비스</a><a href="#industries">업종</a><a href="#process">일하는 방식</a><a href="#reviews">고객 이야기</a><a href="#faq">자주 묻는 질문</a></nav>
-    <div class="pill nav-right">
-      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu"><span class="menu-lines" aria-hidden="true"></span><span class="sr">메뉴 열기</span></button>
-      <a class="btn btn-ink nav-cta" href="#contact">상담 신청</a>
-    </div>
+<a class="skip" href="#main">본문 바로가기</a>
+<header class="nav" id="nav"><div class="in">
+  <a class="logo" href="#top" aria-label="에코챔버 echo-chamber 처음으로"><span class="logo-mark"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="18" fill="#B7B2FF"/><rect x="9.5" y="25" width="9.5" height="14" rx="3.5" fill="#000"/><path d="M18.5 24.6 42.6 14.6v34.8L18.5 39.4Z" fill="#000" stroke="#000" stroke-width="5" stroke-linejoin="round"/><circle cx="28.4" cy="30.4" r="3.15" fill="#B7B2FF"/><circle cx="36.2" cy="30.4" r="3.15" fill="#B7B2FF"/><path d="M49.6 25.4a9 9 0 0 1 0 13.2" fill="none" stroke="#000" stroke-width="4.6" stroke-linecap="round"/><path d="M54.6 20.4a16 16 0 0 1 0 23.2" fill="none" stroke="#000" stroke-width="4.6" stroke-linecap="round" opacity=".45"/></svg></span>echo-chamber</a>
+  <nav class="menu" id="menu" aria-label="주 메뉴"><a href="#about">소개</a><a href="#services">서비스</a><a href="#work">업종</a><a href="#promise">일하는 방식</a><a href="#faq">자주 묻는 질문</a></nav>
+  <a class="cta" href="#contact">상담 신청</a>
+  <button class="burger" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="메뉴 열기"><i></i><i></i><i></i></button>
+</div></header><main id="main"><section class="hero" id="top">
+ <div class="in">
+  <div class="hcopy">
+   <div class="eyebrow" data-enter style="--i:0"><span class="ln"></span><span class="tx">AD AGENCY · BRAND TO PERFORMANCE</span><span class="status">상담 접수 중</span></div>
+   <h1 class="hco" data-enter style="--i:1">광고대행사 에코챔버 echo-chamber</h1>
+   <p class="hco-sub" data-enter style="--i:1">브랜딩 · 퍼포먼스 광고 · 숏폼 영상 · 웹 · 검색 최적화</p>
+   <p class="h1" aria-hidden="true" data-enter style="--i:2"><span class="l1">Amplify</span><span class="l2">Your Message &amp;</span><span class="l3 gt">Echo Clearly</span></p>
+   <p class="hp" data-enter style="--i:3"><b>메시지를 내보내기 전에 먼저 울려 보고 다듬습니다.</b> 브랜딩, 광고 기획, 영상, 웹, 검색 최적화, 광고 운영까지 분야별 전담 팀이 한 프로젝트에 붙습니다. 만들기 전에 시장을 조사하고, 집행한 뒤에는 결과를 있는 그대로 보고합니다.</p>
+   <div class="stats" data-enter style="--i:4">
+    <div class="stat"><b>11</b><span>서비스</span></div>
+    <div class="stat"><b>6<small>단계</small></b><span>진행 순서</span></div>
+    <div class="stat"><b>3</b><span>주력 업종</span></div>
+   </div>
+   <div class="hero-ctas" data-enter style="--i:5"><a class="btn-w" href="#contact">프로젝트 상담 신청</a><a class="btn-g" href="#services">할 수 있는 일 보기</a></div>
   </div>
-</header>
-<div class="menu" id="menu" hidden>
-  <nav aria-label="전체 메뉴"><a href="#services">서비스</a><a href="#industries">업종</a><a href="#process">일하는 방식</a><a href="#reviews">고객 이야기</a><a href="#faq">자주 묻는 질문</a><a href="#contact">상담 신청</a></nav>
-</div><main id="main"><section class="hero" aria-labelledby="hero-title">
-  <div class="wrap hero-in">
-    <h1 class="hero-title" id="hero-title"><span class="ht-line"><span class="ht-brand">echo-chamber</span><span class="ht-mark"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="18" fill="#B7B2FF"/><rect x="9.5" y="25" width="9.5" height="14" rx="3.5" fill="#000"/><path d="M18.5 24.6 42.6 14.6v34.8L18.5 39.4Z" fill="#000" stroke="#000" stroke-width="5" stroke-linejoin="round"/><circle cx="28.4" cy="30.4" r="3.15" fill="#B7B2FF"/><circle cx="36.2" cy="30.4" r="3.15" fill="#B7B2FF"/><path d="M49.6 25.4a9 9 0 0 1 0 13.2" fill="none" stroke="#000" stroke-width="4.6" stroke-linecap="round"/><path d="M54.6 20.4a16 16 0 0 1 0 23.2" fill="none" stroke="#000" stroke-width="4.6" stroke-linecap="round" opacity=".45"/></svg></span><span class="nw"> 광고 대행사</span></span><span class="ht-line"><span class="nw">분양부터 병원까지</span></span></h1>
-    <div class="chips"><a class="chip" href="#industries"><i class="ic ic-build"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l6-4v17M10 21V10l10 3v8M4 21h17M13.5 15h3M13.5 18h3"/></svg></i>분양·부동산</a><a class="chip" href="#industries"><i class="ic ic-bag"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12.5H6.2L5 8Zm4 0V6.5a3 3 0 0 1 6 0V8"/></svg></i>이커머스·쇼핑몰</a><a class="chip" href="#industries"><i class="ic ic-plus"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></i>병원·의원</a></div>
-    <p class="hero-lead">브랜딩, 광고 기획, 영상, 웹, 검색 최적화, 광고 운영까지 분야별 전담 팀이 한 프로젝트에 붙습니다. 만들기 전에 시장을 조사하고, 집행한 뒤에는 결과를 있는 그대로 보고합니다.</p>
-    <div class="hero-actions">
-      <a class="btn btn-ink btn-lg" href="#contact">프로젝트 상담 신청<span class="arr" aria-hidden="true">→</span></a>
-      <a class="btn btn-soft btn-lg" href="#services">할 수 있는 일 보기</a>
-    </div>
-    
+  <div class="wallbox">
+   <div class="wall"><div class="col" aria-hidden="true"><div class="mc m-build ar-45" data-slot="hero-a-1"><small>MODEL HOUSE</small><div class="tt">OPEN</div><p>방문 예약 접수</p><div class="bld"><i></i><i></i><i></i><i></i><i></i></div><span class="ex">예시</span></div><div class="mc m-search ar-43" data-slot="hero-a-2"><span class="ad">광고</span><h4>분양 모델하우스 방문 예약</h4><span class="u">example.co.kr</span><span class="sk"></span><span class="sk" style="width:80%"></span><span class="sk" style="width:60%"></span><span class="ex">예시</span></div><div class="mc m-short ar-916" data-slot="hero-a-3"><span class="glow"></span><span class="play"></span><span class="cap">첫 3초 자막</span><span class="bar"></span><span class="ex">예시</span></div><div class="mc m-rep ar-43" data-slot="hero-a-4"><small>WEEKLY REPORT</small><div class="bars"><i></i><i></i><i></i><i></i><i></i></div><span class="ex">예시</span></div><div class="mc m-card ar-11" data-slot="hero-a-5"><small>CARD 01 / 06</small><div class="tt">핵심은<br>한 장에</div><div class="dots"><i></i><i></i><i></i><i></i></div><span class="ex">예시</span></div><div class="mc m-build ar-45" data-slot="hero-a-1"><small>MODEL HOUSE</small><div class="tt">OPEN</div><p>방문 예약 접수</p><div class="bld"><i></i><i></i><i></i><i></i><i></i></div><span class="ex">예시</span></div><div class="mc m-search ar-43" data-slot="hero-a-2"><span class="ad">광고</span><h4>분양 모델하우스 방문 예약</h4><span class="u">example.co.kr</span><span class="sk"></span><span class="sk" style="width:80%"></span><span class="sk" style="width:60%"></span><span class="ex">예시</span></div><div class="mc m-short ar-916" data-slot="hero-a-3"><span class="glow"></span><span class="play"></span><span class="cap">첫 3초 자막</span><span class="bar"></span><span class="ex">예시</span></div><div class="mc m-rep ar-43" data-slot="hero-a-4"><small>WEEKLY REPORT</small><div class="bars"><i></i><i></i><i></i><i></i><i></i></div><span class="ex">예시</span></div><div class="mc m-card ar-11" data-slot="hero-a-5"><small>CARD 01 / 06</small><div class="tt">핵심은<br>한 장에</div><div class="dots"><i></i><i></i><i></i><i></i></div><span class="ex">예시</span></div></div><div class="col down slow" aria-hidden="true"><div class="mc m-clinic ar-11" data-slot="hero-b-1"><div class="plus"></div><h4>첫 방문 전에<br>확인할 것 3가지</h4><span class="tag">블로그</span><span class="sk"></span><span class="sk" style="width:70%"></span><span class="ex">예시</span></div><div class="mc m-shop ar-35" data-slot="hero-b-2"><div class="pic"></div><span class="sk"></span><span class="sk" style="width:55%"></span><span class="buy">구매하기</span><span class="ex">예시</span></div><div class="mc m-lp ar-34" data-slot="hero-b-3"><div class="br"><i></i><i></i><i></i></div><div class="hr"><b>상담 신청이<br>목적인 한 페이지</b><span>상담 신청</span></div><div class="fm"><i></i><i></i></div><span class="ex">예시</span></div><div class="mc m-ig ar-11" data-slot="hero-b-4"><div class="hd"><span class="av"></span><span class="sk"></span></div><div class="g"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="ex">예시</span></div><div class="mc m-yt ar-169" data-slot="hero-b-5"><div class="tt">echo</div><span class="play"></span><span class="skip">광고 건너뛰기</span><span class="ex">예시</span></div><div class="mc m-clinic ar-11" data-slot="hero-b-1"><div class="plus"></div><h4>첫 방문 전에<br>확인할 것 3가지</h4><span class="tag">블로그</span><span class="sk"></span><span class="sk" style="width:70%"></span><span class="ex">예시</span></div><div class="mc m-shop ar-35" data-slot="hero-b-2"><div class="pic"></div><span class="sk"></span><span class="sk" style="width:55%"></span><span class="buy">구매하기</span><span class="ex">예시</span></div><div class="mc m-lp ar-34" data-slot="hero-b-3"><div class="br"><i></i><i></i><i></i></div><div class="hr"><b>상담 신청이<br>목적인 한 페이지</b><span>상담 신청</span></div><div class="fm"><i></i><i></i></div><span class="ex">예시</span></div><div class="mc m-ig ar-11" data-slot="hero-b-4"><div class="hd"><span class="av"></span><span class="sk"></span></div><div class="g"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="ex">예시</span></div><div class="mc m-yt ar-169" data-slot="hero-b-5"><div class="tt">echo</div><span class="play"></span><span class="skip">광고 건너뛰기</span><span class="ex">예시</span></div></div><div class="col" aria-hidden="true"><div class="mc m-ig ar-11" data-slot="hero-c-1"><div class="hd"><span class="av"></span><span class="sk"></span></div><div class="g"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="ex">예시</span></div><div class="mc m-build ar-34" data-slot="hero-c-2"><small>MODEL HOUSE</small><div class="tt">OPEN</div><p>방문 예약 접수</p><div class="bld"><i></i><i></i><i></i><i></i><i></i></div><span class="ex">예시</span></div><div class="mc m-rep ar-43" data-slot="hero-c-3"><small>WEEKLY REPORT</small><div class="bars"><i></i><i></i><i></i><i></i><i></i></div><span class="ex">예시</span></div><div class="mc m-card ar-45" data-slot="hero-c-4"><small>CARD 01 / 06</small><div class="tt">핵심은<br>한 장에</div><div class="dots"><i></i><i></i><i></i><i></i></div><span class="ex">예시</span></div><div class="mc m-short ar-916" data-slot="hero-c-5"><span class="glow"></span><span class="play"></span><span class="cap">첫 3초 자막</span><span class="bar"></span><span class="ex">예시</span></div><div class="mc m-ig ar-11" data-slot="hero-c-1"><div class="hd"><span class="av"></span><span class="sk"></span></div><div class="g"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="ex">예시</span></div><div class="mc m-build ar-34" data-slot="hero-c-2"><small>MODEL HOUSE</small><div class="tt">OPEN</div><p>방문 예약 접수</p><div class="bld"><i></i><i></i><i></i><i></i><i></i></div><span class="ex">예시</span></div><div class="mc m-rep ar-43" data-slot="hero-c-3"><small>WEEKLY REPORT</small><div class="bars"><i></i><i></i><i></i><i></i><i></i></div><span class="ex">예시</span></div><div class="mc m-card ar-45" data-slot="hero-c-4"><small>CARD 01 / 06</small><div class="tt">핵심은<br>한 장에</div><div class="dots"><i></i><i></i><i></i><i></i></div><span class="ex">예시</span></div><div class="mc m-short ar-916" data-slot="hero-c-5"><span class="glow"></span><span class="play"></span><span class="cap">첫 3초 자막</span><span class="bar"></span><span class="ex">예시</span></div></div></div>
+   <div class="chips" aria-hidden="true"><span class="chip c1"><i></i>분양 · 이커머스 · 병원 주력</span><span class="chip c2"><i></i>기획부터 성과 보고까지 한 팀</span><span class="chip c3"><i></i>광고 계정은 고객 명의로</span></div>
   </div>
-  <div class="wrap"><div class="stage"><div class="echo" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span><svg class="mark echo-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="18" fill="#B7B2FF"/><rect x="9.5" y="25" width="9.5" height="14" rx="3.5" fill="#000"/><path d="M18.5 24.6 42.6 14.6v34.8L18.5 39.4Z" fill="#000" stroke="#000" stroke-width="5" stroke-linejoin="round"/><circle cx="28.4" cy="30.4" r="3.15" fill="#B7B2FF"/><circle cx="36.2" cy="30.4" r="3.15" fill="#B7B2FF"/><path d="M49.6 25.4a9 9 0 0 1 0 13.2" fill="none" stroke="#000" stroke-width="4.6" stroke-linecap="round"/><path d="M54.6 20.4a16 16 0 0 1 0 23.2" fill="none" stroke="#000" stroke-width="4.6" stroke-linecap="round" opacity=".45"/></svg></div>
-      <ul class="orbit" aria-label="주로 다루는 광고 채널"><li class="o o1">네이버 검색광고</li><li class="o o2">메타 광고</li><li class="o o3">유튜브</li><li class="o o4">인스타그램</li><li class="o o5">네이버 블로그</li><li class="o o6">카카오</li></ul></div></div>
-</section><section class="sec" id="about" aria-labelledby="about-t">
-  <div class="wrap">
-    <div class="panel panel-lav about">
-      <div class="about-main">
-        <h2 id="about-t"><span class="h-ic"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="18" fill="#B7B2FF"/><rect x="9.5" y="25" width="9.5" height="14" rx="3.5" fill="#000"/><path d="M18.5 24.6 42.6 14.6v34.8L18.5 39.4Z" fill="#000" stroke="#000" stroke-width="5" stroke-linejoin="round"/><circle cx="28.4" cy="30.4" r="3.15" fill="#B7B2FF"/><circle cx="36.2" cy="30.4" r="3.15" fill="#B7B2FF"/><path d="M49.6 25.4a9 9 0 0 1 0 13.2" fill="none" stroke="#000" stroke-width="4.6" stroke-linecap="round"/><path d="M54.6 20.4a16 16 0 0 1 0 23.2" fill="none" stroke="#000" stroke-width="4.6" stroke-linecap="round" opacity=".45"/></svg></span>에코챔버는 이런 팀입니다</h2>
-        <div class="prose"><p>에코챔버(echo-chamber)는 광고 대행사입니다. 이름은 소리를 시험하는 방, 반향실에서 가져왔습니다. 소리가 어떻게 울리는지 먼저 확인하듯, 메시지를 세상에 내보내기 전에 먼저 울려 보고 다듬는다는 뜻을 담았습니다.</p><p>우리는 브랜딩, 디자인, 마케팅 기획, 영상, 웹, 검색 최적화, 광고 운영을 각각 전담하는 팀이 한 프로젝트에 함께 붙는 방식으로 일합니다. 담당이 나뉘어도 브랜드의 말투와 시각 방향은 하나로 이어집니다.</p><p>할 수 있는 일은 분명하게, 할 수 없는 일은 미리 말씀드립니다.</p></div>
-      </div>
-      <ol class="promises"><li class="card reveal"><span class="num">01</span><h3>조사부터 시작합니다.</h3><p>같은 업종의 잘 된 사례를 먼저 살피고, 우리 고객에게 맞게 바꿉니다. 남의 문구를 그대로 가져오지 않습니다.</p></li><li class="card reveal"><span class="num">02</span><h3>결과를 부풀리지 않습니다.</h3><p>성과 수치를 약속하지 않고, 매체에서 확인된 숫자만 보고합니다.</p></li><li class="card reveal"><span class="num">03</span><h3>규정을 먼저 봅니다.</h3><p>의료, 보험, 식품, 화장품처럼 규제가 있는 업종은 제작 전에 금지 표현을 점검합니다.</p></li></ol>
-    </div>
+ </div>
+ <div class="scrollhint" aria-hidden="true">SCROLL</div>
+ <button class="pause" id="pause" type="button" aria-pressed="false">움직임 멈춤</button>
+</section><div class="rail" aria-label="에코챔버 서비스">
+ <div class="rail-lab"><b>ECHO-CHAMBER</b> SERVICES <span>· 기획부터 영상, 웹, 광고 운영까지 한 팀이 책임집니다</span></div>
+ <div class="strip " aria-hidden="true"><span><b>브랜딩·기획</b><em>BRANDING</em></span><span><b>아트디렉션</b><em>ART DIRECTION</em></span><span><b>마케팅 기획</b><em>PLANNING</em></span><span><b>퍼포먼스 광고</b><em>PERFORMANCE</em></span><span><b>대본·스토리보드</b><em>STORYBOARD</em></span><span><b>영상 제작</b><em>VIDEO</em></span><span><b>카드뉴스·인스타그램</b><em>INSTAGRAM</em></span><span><b>웹·랜딩페이지</b><em>WEB</em></span><span><b>검색 최적화</b><em>SEO·AEO·GEO</em></span><span><b>블로그 콘텐츠</b><em>BLOG</em></span><span><b>광고 규정 점검</b><em>COMPLIANCE</em></span><span><b>브랜딩·기획</b><em>BRANDING</em></span><span><b>아트디렉션</b><em>ART DIRECTION</em></span><span><b>마케팅 기획</b><em>PLANNING</em></span><span><b>퍼포먼스 광고</b><em>PERFORMANCE</em></span><span><b>대본·스토리보드</b><em>STORYBOARD</em></span><span><b>영상 제작</b><em>VIDEO</em></span><span><b>카드뉴스·인스타그램</b><em>INSTAGRAM</em></span><span><b>웹·랜딩페이지</b><em>WEB</em></span><span><b>검색 최적화</b><em>SEO·AEO·GEO</em></span><span><b>블로그 콘텐츠</b><em>BLOG</em></span><span><b>광고 규정 점검</b><em>COMPLIANCE</em></span></div>
+<div class="strip rev" aria-hidden="true"><span><b>영상 제작</b><em>VIDEO</em></span><span><b>카드뉴스·인스타그램</b><em>INSTAGRAM</em></span><span><b>웹·랜딩페이지</b><em>WEB</em></span><span><b>검색 최적화</b><em>SEO·AEO·GEO</em></span><span><b>블로그 콘텐츠</b><em>BLOG</em></span><span><b>광고 규정 점검</b><em>COMPLIANCE</em></span><span><b>브랜딩·기획</b><em>BRANDING</em></span><span><b>아트디렉션</b><em>ART DIRECTION</em></span><span><b>마케팅 기획</b><em>PLANNING</em></span><span><b>퍼포먼스 광고</b><em>PERFORMANCE</em></span><span><b>대본·스토리보드</b><em>STORYBOARD</em></span><span><b>영상 제작</b><em>VIDEO</em></span><span><b>카드뉴스·인스타그램</b><em>INSTAGRAM</em></span><span><b>웹·랜딩페이지</b><em>WEB</em></span><span><b>검색 최적화</b><em>SEO·AEO·GEO</em></span><span><b>블로그 콘텐츠</b><em>BLOG</em></span><span><b>광고 규정 점검</b><em>COMPLIANCE</em></span><span><b>브랜딩·기획</b><em>BRANDING</em></span><span><b>아트디렉션</b><em>ART DIRECTION</em></span><span><b>마케팅 기획</b><em>PLANNING</em></span><span><b>퍼포먼스 광고</b><em>PERFORMANCE</em></span><span><b>대본·스토리보드</b><em>STORYBOARD</em></span></div>
+</div><section class="sec about" id="about"><div class="wrap g">
+ <div>
+  <span class="label">ABOUT ECHO-CHAMBER</span>
+  <h2 class="h2">소리를 먼저<br>울려 보는 방,<br><span class="gt">에코챔버</span></h2>
+  <p class="d">에코챔버(echo-chamber)는 광고 대행사입니다. 이름은 소리를 시험하는 방, 반향실에서 가져왔습니다. 소리가 어떻게 울리는지 먼저 확인하듯, 메시지를 세상에 내보내기 전에 먼저 울려 보고 다듬는다는 뜻을 담았습니다.</p>
+  <p class="d">할 수 있는 일은 분명하게, 할 수 없는 일은 미리 말씀드립니다.</p>
+ </div>
+ <div class="pcards"><div class="pc"><div class="big">Research</div><h3>조사부터 시작합니다</h3><p>같은 업종의 잘 된 사례를 먼저 살피고 우리 고객에 맞게 바꿉니다.</p></div><div class="pc"><div class="big">Honest</div><h3>결과를 부풀리지 않습니다</h3><p>성과 수치를 약속하지 않고, 매체에서 확인된 숫자만 보고합니다.</p></div><div class="pc"><div class="big">Rules</div><h3>규정을 먼저 봅니다</h3><p>의료·보험·식품·화장품은 제작 전에 금지 표현을 점검합니다.</p></div><div class="pc"><div class="big">One Team</div><h3>한 팀으로 이어 갑니다</h3><p>브랜딩부터 광고 운영까지 전담 팀이 한 프로젝트에 함께 붙습니다.</p></div></div>
+</div></section><section class="services" id="services"><div class="wrap">
+ <div class="top"><div><span class="label">WHAT WE DO</span><h2 class="h2">우리가 하는 일</h2></div><p>광고 규정 점검은 사전 점검이며 최종 심의 판정은 해당 기관과 고객사 법무의 몫입니다.</p></div>
+ <div class="panel"><div class="sg"><article class="sc"><span class="n">01</span><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg></div><h3>브랜딩·사업 기획</h3><p>브랜드의 이름, 약속, 말투, 시각 방향을 정하고 사업의 성장 단계를 설계합니다.</p><ul class="tags"><li>브랜드 기준 문서</li><li>메시지 체계</li><li>브랜드 말투 기준서</li></ul><a class="sc-link" href="#contact" data-service="sv-01">이 일로 상담 신청</a></article><article class="sc"><span class="n">02</span><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg></div><h3>아트디렉션·디자인</h3><p>로고 방향부터 대표 이미지, 광고 비주얼의 일관된 톤을 잡습니다.</p><ul class="tags"><li>로고 시안</li><li>컬러·서체 가이드</li><li>키비주얼</li></ul><a class="sc-link" href="#contact" data-service="sv-02">이 일로 상담 신청</a></article><article class="sc"><span class="n">03</span><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18" cy="17" r="2.5"/></svg></div><h3>마케팅 기획</h3><p>타깃, 채널, 예산 배분, 콘텐츠 일정을 한 장의 실행 계획으로 만듭니다.</p><ul class="tags"><li>마케팅 플랜</li><li>채널별 예산표</li><li>월간 콘텐츠 캘린더</li></ul><a class="sc-link" href="#contact" data-service="sv-03">이 일로 상담 신청</a></article><article class="sc"><span class="n">04</span><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></div><h3>퍼포먼스 광고</h3><p>메타, 유튜브, 네이버, 구글 광고를 계획하고 운영하며 목표별로 보고합니다.</p><ul class="tags"><li>집행 계획서</li><li>소재와 문구 세트</li><li>주간·월간 성과 보고서</li></ul><a class="sc-link" href="#contact" data-service="sv-04">이 일로 상담 신청</a></article><article class="sc"><span class="n">05</span><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 4v16"/></svg></div><h3>광고 대본·스토리보드</h3><p>영상 광고의 첫 3초부터 마지막 행동 유도까지 장면 단위로 설계합니다.</p><ul class="tags"><li>15초·30초 대본</li><li>장면별 스토리보드</li><li>자막 문구</li></ul><a class="sc-link" href="#contact" data-service="sv-05">이 일로 상담 신청</a></article><article class="sc"><span class="n">06</span><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M17 10l4-2v8l-4-2"/></svg></div><h3>영상 제작</h3><p>편집과 AI 실사 생성을 조합해 숏폼과 광고 영상을 만듭니다.</p><ul class="tags"><li>세로 숏폼</li><li>15초 광고 영상</li><li>자막·모션그래픽 영상</li></ul><a class="sc-link" href="#contact" data-service="sv-06">이 일로 상담 신청</a></article><article class="sc"><span class="n">07</span><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><circle cx="12" cy="11" r="3"/><circle cx="16" cy="7" r=".6"/></svg></div><h3>카드뉴스·인스타그램</h3><p>카드뉴스를 만들고 피드, 릴스, 스토리를 기획해 계정 운영 계획을 세웁니다.</p><ul class="tags"><li>카드뉴스 세트</li><li>월간 피드 계획</li><li>릴스 시나리오</li></ul><a class="sc-link" href="#contact" data-service="sv-07">이 일로 상담 신청</a></article><article class="sc"><span class="n">08</span><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h8"/></svg></div><h3>웹디자인·랜딩페이지</h3><p>상담 신청이 목적인 랜딩페이지와 소개 사이트를 설계하고 만듭니다.</p><ul class="tags"><li>랜딩페이지</li><li>모바일 화면</li><li>문의 폼 구성</li></ul><a class="sc-link" href="#contact" data-service="sv-08">이 일로 상담 신청</a></article><article class="sc"><span class="n">09</span><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></div><h3>검색 최적화 (SEO·AEO·GEO)</h3><p>검색과 AI 답변에서 브랜드가 정확하게 찾히도록 사이트와 콘텐츠를 정비합니다.</p><ul class="tags"><li>SEO 점검표</li><li>키워드 지도</li><li>AI 검색 대응 문서</li></ul><a class="sc-link" href="#contact" data-service="sv-09">이 일로 상담 신청</a></article><article class="sc"><span class="n">10</span><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg></div><h3>블로그 콘텐츠</h3><p>네이버 블로그와 워드프레스용 글을 기획하고 작성해 발행 준비까지 합니다.</p><ul class="tags"><li>주제 기획서</li><li>원고</li><li>발행 일정표</li></ul><a class="sc-link" href="#contact" data-service="sv-10">이 일로 상담 신청</a></article><article class="sc"><span class="n">11</span><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>광고 규정 사전 점검</h3><p>의료, 보험, 식품, 화장품 광고의 금지 표현과 필수 안내 문구를 제작 전에 점검합니다.</p><ul class="tags"><li>점검 결과 표</li><li>수정안</li><li>심의 필요 여부 안내</li></ul><a class="sc-link" href="#contact" data-service="sv-11">이 일로 상담 신청</a></article><article class="sc end"><div><span class="n" style="color:#6b7280">+</span><h3 style="margin-top:16px">필요한 일만 골라<br>맡기셔도 됩니다</h3><p style="margin-top:10px">필요한 일만 골라 맡기셔도 되고, 처음부터 끝까지 맡기셔도 됩니다.</p></div><a class="cta" href="#contact">상담 신청</a></article></div></div>
+</div></section><div class="media" aria-label="다루는 매체"><span class="label lab">CHANNELS</span><div class="mrow" aria-hidden="true"><span>네이버 검색광고</span><span>메타 광고</span><span>유튜브</span><span>인스타그램</span><span>구글 광고</span><span>네이버 블로그</span><span>워드프레스</span><span>네이버 검색광고</span><span>메타 광고</span><span>유튜브</span><span>인스타그램</span><span>구글 광고</span><span>네이버 블로그</span><span>워드프레스</span><span>네이버 검색광고</span><span>메타 광고</span><span>유튜브</span><span>인스타그램</span><span>구글 광고</span><span>네이버 블로그</span><span>워드프레스</span><span>네이버 검색광고</span><span>메타 광고</span><span>유튜브</span><span>인스타그램</span><span>구글 광고</span><span>네이버 블로그</span><span>워드프레스</span></div><p class="sr" style="position:absolute;left:-9999px">다루는 매체: 네이버 검색광고, 메타 광고, 유튜브, 인스타그램, 구글 광고, 네이버 블로그, 워드프레스</p></div><section class="promise" id="promise"><div class="wrap">
+ <div class="head"><span class="label">OUR PROMISE</span><h2 class="h2">맡기기 전에 드리는 약속</h2></div>
+ <div class="pg"><div class="pi"><span class="num" aria-hidden="true">01</span><div class="eb">RESEARCH FIRST</div><h3>조사부터 시작합니다.</h3><p>같은 업종의 잘 된 사례를 먼저 살피고, 우리 고객에게 맞게 바꿉니다. 남의 문구를 그대로 가져오지 않습니다.</p></div><div class="pi"><span class="num" aria-hidden="true">02</span><div class="eb">NO INFLATED CLAIMS</div><h3>결과를 부풀리지 않습니다.</h3><p>성과 수치를 약속하지 않고, 매체에서 확인된 숫자만 보고합니다.</p></div><div class="pi"><span class="num" aria-hidden="true">03</span><div class="eb">RULES BEFORE LAUNCH</div><h3>규정을 먼저 봅니다.</h3><p>의료, 보험, 식품, 화장품처럼 규제가 있는 업종은 제작 전에 금지 표현을 점검합니다.</p></div></div>
+</div></section><div class="scene" id="work" aria-label="업종별 광고 시안 예시">
+ <div class="rail-lab"><b>INDUSTRIES</b> 분양·부동산 · 이커머스·쇼핑몰 · 병원·의원 <span>· 업종별 광고 시안 예시</span></div>
+ <div class="srow " aria-hidden="true"><div class="mc m-build " data-slot="scene-build-1"><small>MODEL HOUSE</small><div class="tt">OPEN</div><p>방문 예약 접수</p><div class="bld"><i></i><i></i><i></i><i></i><i></i></div><span class="ex">예시</span></div><div class="mc m-clinic " data-slot="scene-clinic-1"><div class="plus"></div><h4>첫 방문 전에<br>확인할 것 3가지</h4><span class="tag">블로그</span><span class="sk"></span><span class="sk" style="width:70%"></span><span class="ex">예시</span></div><div class="mc m-shop " data-slot="scene-shop-1"><div class="pic"></div><span class="sk"></span><span class="sk" style="width:55%"></span><span class="buy">구매하기</span><span class="ex">예시</span></div><div class="mc m-search " data-slot="scene-search-1"><span class="ad">광고</span><h4>분양 모델하우스 방문 예약</h4><span class="u">example.co.kr</span><span class="sk"></span><span class="sk" style="width:80%"></span><span class="sk" style="width:60%"></span><span class="ex">예시</span></div><div class="mc m-lp " data-slot="scene-lp-1"><div class="br"><i></i><i></i><i></i></div><div class="hr"><b>상담 신청이<br>목적인 한 페이지</b><span>상담 신청</span></div><div class="fm"><i></i><i></i></div><span class="ex">예시</span></div><div class="mc m-ig " data-slot="scene-ig-1"><div class="hd"><span class="av"></span><span class="sk"></span></div><div class="g"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="ex">예시</span></div><div class="mc m-build " data-slot="scene-build-1"><small>MODEL HOUSE</small><div class="tt">OPEN</div><p>방문 예약 접수</p><div class="bld"><i></i><i></i><i></i><i></i><i></i></div><span class="ex">예시</span></div><div class="mc m-clinic " data-slot="scene-clinic-1"><div class="plus"></div><h4>첫 방문 전에<br>확인할 것 3가지</h4><span class="tag">블로그</span><span class="sk"></span><span class="sk" style="width:70%"></span><span class="ex">예시</span></div><div class="mc m-shop " data-slot="scene-shop-1"><div class="pic"></div><span class="sk"></span><span class="sk" style="width:55%"></span><span class="buy">구매하기</span><span class="ex">예시</span></div><div class="mc m-search " data-slot="scene-search-1"><span class="ad">광고</span><h4>분양 모델하우스 방문 예약</h4><span class="u">example.co.kr</span><span class="sk"></span><span class="sk" style="width:80%"></span><span class="sk" style="width:60%"></span><span class="ex">예시</span></div><div class="mc m-lp " data-slot="scene-lp-1"><div class="br"><i></i><i></i><i></i></div><div class="hr"><b>상담 신청이<br>목적인 한 페이지</b><span>상담 신청</span></div><div class="fm"><i></i><i></i></div><span class="ex">예시</span></div><div class="mc m-ig " data-slot="scene-ig-1"><div class="hd"><span class="av"></span><span class="sk"></span></div><div class="g"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="ex">예시</span></div></div>
+<div class="srow rev" aria-hidden="true"><div class="mc m-rep " data-slot="scene-report-1"><small>WEEKLY REPORT</small><div class="bars"><i></i><i></i><i></i><i></i><i></i></div><span class="ex">예시</span></div><div class="mc m-short " data-slot="scene-short-1"><span class="glow"></span><span class="play"></span><span class="cap">첫 3초 자막</span><span class="bar"></span><span class="ex">예시</span></div><div class="mc m-card " data-slot="scene-card-1"><small>CARD 01 / 06</small><div class="tt">핵심은<br>한 장에</div><div class="dots"><i></i><i></i><i></i><i></i></div><span class="ex">예시</span></div><div class="mc m-yt " data-slot="scene-yt-1"><div class="tt">echo</div><span class="play"></span><span class="skip">광고 건너뛰기</span><span class="ex">예시</span></div><div class="mc m-clinic " data-slot="scene-clinic-2"><div class="plus"></div><h4>첫 방문 전에<br>확인할 것 3가지</h4><span class="tag">블로그</span><span class="sk"></span><span class="sk" style="width:70%"></span><span class="ex">예시</span></div><div class="mc m-build " data-slot="scene-build-2"><small>MODEL HOUSE</small><div class="tt">OPEN</div><p>방문 예약 접수</p><div class="bld"><i></i><i></i><i></i><i></i><i></i></div><span class="ex">예시</span></div><div class="mc m-rep " data-slot="scene-report-1"><small>WEEKLY REPORT</small><div class="bars"><i></i><i></i><i></i><i></i><i></i></div><span class="ex">예시</span></div><div class="mc m-short " data-slot="scene-short-1"><span class="glow"></span><span class="play"></span><span class="cap">첫 3초 자막</span><span class="bar"></span><span class="ex">예시</span></div><div class="mc m-card " data-slot="scene-card-1"><small>CARD 01 / 06</small><div class="tt">핵심은<br>한 장에</div><div class="dots"><i></i><i></i><i></i><i></i></div><span class="ex">예시</span></div><div class="mc m-yt " data-slot="scene-yt-1"><div class="tt">echo</div><span class="play"></span><span class="skip">광고 건너뛰기</span><span class="ex">예시</span></div><div class="mc m-clinic " data-slot="scene-clinic-2"><div class="plus"></div><h4>첫 방문 전에<br>확인할 것 3가지</h4><span class="tag">블로그</span><span class="sk"></span><span class="sk" style="width:70%"></span><span class="ex">예시</span></div><div class="mc m-build " data-slot="scene-build-2"><small>MODEL HOUSE</small><div class="tt">OPEN</div><p>방문 예약 접수</p><div class="bld"><i></i><i></i><i></i><i></i><i></i></div><span class="ex">예시</span></div></div>
+</div><section class="why"><div class="wm" aria-hidden="true">WHY</div><div class="wrap in">
+ <span class="label">WHY ECHO-CHAMBER</span>
+ <h2 class="h2">에코챔버에 맡기는 이유</h2>
+ <div class="yg"><div class="yc"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="17" cy="9" r="3"/><path d="M3 20c0-3 2.5-5 5-5s5 2 5 5M13 20c.3-2.4 2-4 4-4s4 1.6 4 4"/></svg></div><h3>분야별 전담 팀이 한 프로젝트에</h3><p>브랜딩, 디자인, 영상, 웹, 검색 최적화, 광고 운영 담당이 나뉘어도 말투와 시각 방향은 하나로 이어집니다.</p></div><div class="yc"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></div><h3>만들기 전에 먼저 조사</h3><p>같은 업종의 국내외 사례를 출처와 확인 날짜까지 남기고, 구조와 원리만 응용합니다.</p></div><div class="yc"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg></div><h3>광고 계정은 고객 명의로</h3><p>계정과 결제수단은 고객이 갖고, 우리는 운영 권한을 받아 일합니다.</p></div><div class="yc"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v5M12 16v.5"/></svg></div><h3>하지 않는 일을 먼저 말씀</h3><p>성과 수치 약속, 현장 촬영, 앱 개발처럼 맡지 않는 일은 계약 전에 알려 드립니다.</p></div></div>
+</div></section><section class="sec glance"><div class="wrap">
+ <div class="top"><div><span class="label">AT A GLANCE</span><h2 class="h2">광고대행사 에코챔버<br>한눈에 보기</h2></div>
+ <p>에코챔버는 분양·부동산, 이커머스, 병원 광고를 주력으로 하는 광고대행사입니다. 맡길 수 있는 일과 맡지 않는 일, 진행 순서를 한곳에 모았습니다.</p></div>
+ <dl class="dl"><div class="dr"><dt>상호</dt><dd>에코챔버 (echo-chamber)</dd></div><div class="dr"><dt>하는 일</dt><dd>브랜딩·마케팅 기획, 퍼포먼스 광고, 숏폼·광고 영상, 웹·랜딩페이지, 검색 최적화, 블로그, 광고 규정 사전 점검 — <b>서비스 11개</b></dd></div><div class="dr"><dt>주력 업종</dt><dd><b>분양·부동산</b> · <b>이커머스·쇼핑몰</b> · <b>병원·의원</b>. 그 밖의 업종도 상담합니다.</dd></div><div class="dr"><dt>다루는 매체</dt><dd>네이버 검색광고 · 메타 광고 · 유튜브 · 인스타그램 · 구글 · 네이버 블로그</dd></div><div class="dr"><dt>진행 방식</dt><dd><b>6단계</b> — 브리프 · 벤치마킹 · 전략 · 제작 · 집행 · 성과 보고. 단계마다 고객 확인 시간이 있습니다.</dd></div><div class="dr"><dt>광고 계정</dt><dd>광고 계정과 결제수단은 고객 명의로 유지됩니다.</dd></div><div class="dr"><dt>하지 않는 일</dt><dd>현장 촬영·인쇄·옥외 집행, 앱 개발, 결제·재고 연동 쇼핑몰 구축</dd></div><div class="dr"><dt>연락</dt><dd><a href="#contact">프로젝트 상담 신청</a> · 영업일 기준 2일 안에 연락드립니다</dd></div></dl>
+</div></section><section class="sec faq" id="faq"><div class="wrap g">
+ <div><span class="label">FAQ</span><h2 class="h2">광고대행사 선택 전<br>자주 묻는 질문</h2></div>
+ <div><details open><summary>어떤 업종과 일하나요?<i aria-hidden="true"></i></summary><p>업종 제한은 없습니다. 의료, 보험, 식품, 화장품처럼 규제가 있는 업종은 규정 사전 점검을 함께 진행합니다.</p></details><details><summary>일부 서비스만 맡길 수 있나요?<i aria-hidden="true"></i></summary><p>가능합니다. 로고만, 랜딩페이지만, 광고 운영만 맡기셔도 됩니다.</p></details><details><summary>광고비는 어떻게 결제하나요?<i aria-hidden="true"></i></summary><p>광고 계정은 고객 명의로 만들고 결제수단도 고객이 등록합니다. 대행 수수료는 별도로 안내드립니다.</p></details><details><summary>비용은 어떻게 정해지나요?<i aria-hidden="true"></i></summary><p>범위와 기간에 따라 견적을 드립니다. 상담 신청 시 예산 범위를 알려 주시면 맞는 구성을 제안합니다.</p></details><details><summary>성과를 보장해 주나요?<i aria-hidden="true"></i></summary><p>보장하지 않습니다. 목표는 함께 정하고, 결과는 매체 데이터 그대로 보고합니다.</p></details><details><summary>AI로 만든 영상은 티가 나지 않나요?<i aria-hidden="true"></i></summary><p>사람 피부, 손, 글자, 조명이 어색한 결과물은 전달하지 않고 다시 만듭니다. AI로 만든 사실은 표시가 필요한 경우 안내드립니다.</p></details><details><summary>영상은 한 달에 몇 편까지 가능한가요?<i aria-hidden="true"></i></summary><p>품질 단계와 길이에 따라 다릅니다. 상담 때 일정과 편수를 함께 정합니다.</p></details><details><summary>상표나 저작권 문제는 어떻게 하나요?<i aria-hidden="true"></i></summary><p>유사 상표 확인을 권해 드립니다. 등록 가능 여부 판단은 변리사 상담이 필요합니다.</p></details><details><summary>상담 신청 후 어떻게 진행되나요?<i aria-hidden="true"></i></summary><p>영업일 기준 2일 안에 연락드리고, 15~20분 정도 브리프를 듣는 통화나 미팅을 잡습니다.</p></details></div>
+</div></section><section class="ctas" id="contact"><div class="wrap">
+ <span class="label">GET STARTED</span>
+ <h2><span>프로젝트 이야기를</span><span class="gt">먼저 들려 주세요</span></h2>
+ <p>어떤 일을 맡기고 싶으신지 편하게 적어 주세요. 정해지지 않은 항목은 비워 두셔도 됩니다.</p>
+ <div class="ct-grid">
+  <div class="ct-side">
+   <h3>프로젝트 상담 신청</h3>
+   <p>영업일 기준 2일 안에 남겨 주신 연락처로 답변드립니다.</p>
+   <div data-quick-slot></div>
   </div>
-</section><section class="sec" id="industries" aria-labelledby="ind-t">
-  <div class="wrap">
-    <div class="sec-head"><h2 id="ind-t">이런 업종의 광고를 맡습니다</h2><p class="sec-intro">업종마다 고객이 결정하는 방식과 지켜야 할 광고 규정이 다릅니다. 업종에 맞는 채널과 문구로 시작합니다.</p></div>
-    <div class="ind-grid"><article class="ind card reveal">
-      <i class="ic ic-lg ic-build"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V8l6-4v17M10 21V10l10 3v8M4 21h17M13.5 15h3M13.5 18h3"/></svg></i>
-      <h3>분양·부동산</h3>
-      <p>모델하우스 방문 예약과 관심 고객 문의를 모으는 광고를 만듭니다. 분양 조건은 공고문과 같은 표현으로 씁니다.</p>
-      <ul class="tags"><li>네이버 검색광고</li><li>메타 광고</li><li>랜딩페이지</li></ul>
-    </article><article class="ind card reveal">
-      <i class="ic ic-lg ic-bag"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12.5H6.2L5 8Zm4 0V6.5a3 3 0 0 1 6 0V8"/></svg></i>
-      <h3>이커머스·쇼핑몰</h3>
-      <p>상품 상세페이지, 숏폼, 퍼포먼스 광고를 한 흐름으로 묶어 구매까지 이어지게 합니다.</p>
-      <ul class="tags"><li>메타 광고</li><li>인스타그램</li><li>상세페이지</li></ul>
-    </article><article class="ind card reveal">
-      <i class="ic ic-lg ic-plus"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></i>
-      <h3>병원·의원</h3>
-      <p>의료광고 금지 표현과 심의 대상 여부를 제작 전에 점검하고, 블로그와 검색 노출로 신뢰를 쌓습니다.</p>
-      <ul class="tags"><li>네이버 블로그</li><li>검색 최적화</li><li>규정 점검</li></ul>
-    </article></div>
-    <p class="ind-more"><span>그 밖의 업종</span><em>보험·금융</em><em>식품</em><em>화장품</em><em>교육·학원</em><em>음식점·카페</em><em>인테리어·건설</em><em>헬스·뷰티</em></p>
-  </div>
-</section><section class="sec sec-soft" id="services" aria-labelledby="sv-t">
-  <div class="wrap">
-    <div class="sec-head"><h2 id="sv-t">우리가 하는 일 <span class="count">11</span></h2><p class="sec-intro">필요한 일만 골라 맡기셔도 되고, 처음부터 끝까지 맡기셔도 됩니다.</p></div>
-    <div class="svc-grid"><details class="svc card reveal">
-  <summary>
-    <span class="num">01</span>
-    <span class="svc-name">브랜딩·사업 기획</span>
-    <span class="svc-sum">브랜드의 이름, 약속, 말투, 시각 방향을 정하고 사업의 성장 단계를 설계합니다.</span>
-    <span class="svc-tags"><span>브랜드 기준 문서</span><span>메시지 체계</span><span>브랜드 말투 기준서</span></span>
-    <span class="svc-more"><span class="svc-more-t">자세히 보기</span><span class="plus" aria-hidden="true"></span></span>
-  </summary>
-  <div class="svc-detail">
-    <div><p class="svc-h">산출물</p><ul><li>브랜드 기준 문서</li><li>포지셔닝·메시지 체계</li><li>브랜드 말투 기준서</li><li>사업 성장 단계 설계서</li></ul></div>
-    <div><p class="svc-h">진행 순서</p><ol><li>브리프 인터뷰</li><li>시장·경쟁사 벤치마킹</li><li>포지셔닝·메시지</li><li>말투·비주얼 방향</li><li>기준 문서 납품</li></ol></div>
-    <p class="svc-cta"><a class="btn btn-ink btn-sm" href="#contact" data-service="sv-01">이 일로 상담 신청</a></p>
-  </div>
-</details><details class="svc card reveal">
-  <summary>
-    <span class="num">02</span>
-    <span class="svc-name">아트디렉션·디자인</span>
-    <span class="svc-sum">로고 방향부터 대표 이미지, 광고 비주얼의 일관된 톤을 잡습니다.</span>
-    <span class="svc-tags"><span>로고 시안</span><span>컬러·서체 가이드</span><span>키비주얼</span></span>
-    <span class="svc-more"><span class="svc-more-t">자세히 보기</span><span class="plus" aria-hidden="true"></span></span>
-  </summary>
-  <div class="svc-detail">
-    <div><p class="svc-h">산출물</p><ul><li>로고 방향 문서와 시안 3~4개</li><li>컬러·서체 가이드</li><li>대표 이미지</li><li>광고 키비주얼</li></ul></div>
-    <div><p class="svc-h">진행 순서</p><ol><li>방향 문서</li><li>견적·승인</li><li>시안 제작</li><li>흑백·축소 점검</li><li>수정</li><li>최종 파일</li></ol></div>
-    <p class="svc-cta"><a class="btn btn-ink btn-sm" href="#contact" data-service="sv-02">이 일로 상담 신청</a></p>
-  </div>
-</details><details class="svc card reveal">
-  <summary>
-    <span class="num">03</span>
-    <span class="svc-name">마케팅 기획</span>
-    <span class="svc-sum">타깃, 채널, 예산 배분, 콘텐츠 일정을 한 장의 실행 계획으로 만듭니다.</span>
-    <span class="svc-tags"><span>마케팅 플랜</span><span>채널별 예산표</span><span>월간 콘텐츠 캘린더</span></span>
-    <span class="svc-more"><span class="svc-more-t">자세히 보기</span><span class="plus" aria-hidden="true"></span></span>
-  </summary>
-  <div class="svc-detail">
-    <div><p class="svc-h">산출물</p><ul><li>마케팅 플랜 문서</li><li>채널별 예산표</li><li>월간 콘텐츠 캘린더</li><li>성과 목표(KPI) 표</li></ul></div>
-    <div><p class="svc-h">진행 순서</p><ol><li>목표·현황 확인</li><li>벤치마킹</li><li>채널·예산 설계</li><li>일정</li><li>승인 후 실행</li></ol></div>
-    <p class="svc-cta"><a class="btn btn-ink btn-sm" href="#contact" data-service="sv-03">이 일로 상담 신청</a></p>
-  </div>
-</details><details class="svc card reveal">
-  <summary>
-    <span class="num">04</span>
-    <span class="svc-name">퍼포먼스 광고</span>
-    <span class="svc-sum">메타, 유튜브, 네이버, 구글 광고를 계획하고 운영하며 목표별로 보고합니다.</span>
-    <span class="svc-tags"><span>집행 계획서</span><span>소재와 문구 세트</span><span>주간·월간 성과 보고서</span></span>
-    <span class="svc-more"><span class="svc-more-t">자세히 보기</span><span class="plus" aria-hidden="true"></span></span>
-  </summary>
-  <div class="svc-detail">
-    <div><p class="svc-h">산출물</p><ul><li>광고 집행 계획서</li><li>소재·문구 세트</li><li>타깃·입찰 설정안</li><li>주간·월간 성과 보고서</li></ul></div>
-    <div><p class="svc-h">진행 순서</p><ol><li>계정·픽셀 점검</li><li>소재 제작</li><li>집행</li><li>주간 점검·소재 교체</li><li>월간 보고·다음 달 제안</li></ol></div>
-    <p class="svc-cta"><a class="btn btn-ink btn-sm" href="#contact" data-service="sv-04">이 일로 상담 신청</a></p>
-  </div>
-</details><details class="svc card reveal">
-  <summary>
-    <span class="num">05</span>
-    <span class="svc-name">광고 대본·스토리보드</span>
-    <span class="svc-sum">영상 광고의 첫 3초부터 마지막 행동 유도까지 장면 단위로 설계합니다.</span>
-    <span class="svc-tags"><span>15초·30초 대본</span><span>장면별 스토리보드</span><span>자막 문구</span></span>
-    <span class="svc-more"><span class="svc-more-t">자세히 보기</span><span class="plus" aria-hidden="true"></span></span>
-  </summary>
-  <div class="svc-detail">
-    <div><p class="svc-h">산출물</p><ul><li>15초·30초 광고 대본</li><li>장면별 스토리보드</li><li>자막·내레이션 문구</li></ul></div>
-    <div><p class="svc-h">진행 순서</p><ol><li>벤치마킹</li><li>콘셉트 3안</li><li>선택안 대본</li><li>스토리보드</li><li>영상 제작 인계</li></ol></div>
-    <p class="svc-cta"><a class="btn btn-ink btn-sm" href="#contact" data-service="sv-05">이 일로 상담 신청</a></p>
-  </div>
-</details><details class="svc card reveal">
-  <summary>
-    <span class="num">06</span>
-    <span class="svc-name">영상 제작</span>
-    <span class="svc-sum">편집과 AI 실사 생성을 조합해 숏폼과 광고 영상을 만듭니다.</span>
-    <span class="svc-tags"><span>세로 숏폼</span><span>15초 광고 영상</span><span>자막·모션그래픽 영상</span></span>
-    <span class="svc-more"><span class="svc-more-t">자세히 보기</span><span class="plus" aria-hidden="true"></span></span>
-  </summary>
-  <div class="svc-detail">
-    <div><p class="svc-h">산출물</p><ul><li>숏폼(9:16) 영상</li><li>15초 단위 광고 영상</li><li>자막·모션그래픽 영상</li></ul></div>
-    <div><p class="svc-h">진행 순서</p><ol><li>대본 확인</li><li>견적·승인(AI 생성 시)</li><li>첫 장면 이미지 확정</li><li>영상 생성·편집</li><li>품질 점검</li><li>납품</li></ol></div>
-    <p class="svc-cta"><a class="btn btn-ink btn-sm" href="#contact" data-service="sv-06">이 일로 상담 신청</a></p>
-  </div>
-</details><details class="svc card reveal">
-  <summary>
-    <span class="num">07</span>
-    <span class="svc-name">카드뉴스·인스타그램</span>
-    <span class="svc-sum">카드뉴스를 만들고 피드, 릴스, 스토리를 기획해 계정 운영 계획을 세웁니다.</span>
-    <span class="svc-tags"><span>카드뉴스 세트</span><span>월간 피드 계획</span><span>릴스 시나리오</span></span>
-    <span class="svc-more"><span class="svc-more-t">자세히 보기</span><span class="plus" aria-hidden="true"></span></span>
-  </summary>
-  <div class="svc-detail">
-    <div><p class="svc-h">산출물</p><ul><li>카드뉴스 세트(1080×1350)</li><li>월간 피드 계획</li><li>릴스·스토리 시나리오</li><li>캡션·해시태그</li></ul></div>
-    <div><p class="svc-h">진행 순서</p><ol><li>계정 분석</li><li>월간 주제</li><li>제작</li><li>캡션</li><li>발행 준비(업로드는 고객 계정 권한 필요)</li></ol></div>
-    <p class="svc-cta"><a class="btn btn-ink btn-sm" href="#contact" data-service="sv-07">이 일로 상담 신청</a></p>
-  </div>
-</details><details class="svc card reveal">
-  <summary>
-    <span class="num">08</span>
-    <span class="svc-name">웹디자인·랜딩페이지</span>
-    <span class="svc-sum">상담 신청이 목적인 랜딩페이지와 소개 사이트를 설계하고 만듭니다.</span>
-    <span class="svc-tags"><span>랜딩페이지</span><span>모바일 화면</span><span>문의 폼 구성</span></span>
-    <span class="svc-more"><span class="svc-more-t">자세히 보기</span><span class="plus" aria-hidden="true"></span></span>
-  </summary>
-  <div class="svc-detail">
-    <div><p class="svc-h">산출물</p><ul><li>랜딩페이지 디자인과 구현 파일</li><li>모바일 대응</li><li>문의 폼 구성안</li></ul></div>
-    <div><p class="svc-h">진행 순서</p><ol><li>목적·타깃</li><li>와이어프레임</li><li>디자인</li><li>구현</li><li>속도·모바일 점검</li><li>인계</li></ol></div>
-    <p class="svc-cta"><a class="btn btn-ink btn-sm" href="#contact" data-service="sv-08">이 일로 상담 신청</a></p>
-  </div>
-</details><details class="svc card reveal">
-  <summary>
-    <span class="num">09</span>
-    <span class="svc-name">검색 최적화 (SEO·AEO·GEO)</span>
-    <span class="svc-sum">검색과 AI 답변에서 브랜드가 정확하게 찾히도록 사이트와 콘텐츠를 정비합니다.</span>
-    <span class="svc-tags"><span>SEO 점검표</span><span>키워드 지도</span><span>AI 검색 대응 문서</span></span>
-    <span class="svc-more"><span class="svc-more-t">자세히 보기</span><span class="plus" aria-hidden="true"></span></span>
-  </summary>
-  <div class="svc-detail">
-    <div><p class="svc-h">산출물</p><ul><li>사이트 SEO 점검표</li><li>키워드·콘텐츠 지도</li><li>구조화 데이터</li><li>AI 검색 대응 문서</li></ul></div>
-    <div><p class="svc-h">진행 순서</p><ol><li>현황 진단</li><li>키워드 설계</li><li>수정안</li><li>콘텐츠 계획</li><li>점검 보고</li></ol></div>
-    <p class="svc-cta"><a class="btn btn-ink btn-sm" href="#contact" data-service="sv-09">이 일로 상담 신청</a></p>
-  </div>
-</details><details class="svc card reveal">
-  <summary>
-    <span class="num">10</span>
-    <span class="svc-name">블로그 콘텐츠</span>
-    <span class="svc-sum">네이버 블로그와 워드프레스용 글을 기획하고 작성해 발행 준비까지 합니다.</span>
-    <span class="svc-tags"><span>주제 기획서</span><span>원고</span><span>발행 일정표</span></span>
-    <span class="svc-more"><span class="svc-more-t">자세히 보기</span><span class="plus" aria-hidden="true"></span></span>
-  </summary>
-  <div class="svc-detail">
-    <div><p class="svc-h">산출물</p><ul><li>블로그 글(주제 기획서, 원고, 이미지 구성안)</li><li>발행 일정표</li></ul></div>
-    <div><p class="svc-h">진행 순서</p><ol><li>키워드·주제</li><li>원고</li><li>규정 점검(해당 업종)</li><li>발행 준비</li></ol></div>
-    <p class="svc-cta"><a class="btn btn-ink btn-sm" href="#contact" data-service="sv-10">이 일로 상담 신청</a></p>
-  </div>
-</details><details class="svc card reveal">
-  <summary>
-    <span class="num">11</span>
-    <span class="svc-name">광고 규정 사전 점검</span>
-    <span class="svc-sum">의료, 보험, 식품, 화장품 광고의 금지 표현과 필수 안내 문구를 제작 전에 점검합니다.</span>
-    <span class="svc-tags"><span>점검 결과 표</span><span>수정안</span><span>심의 필요 여부 안내</span></span>
-    <span class="svc-more"><span class="svc-more-t">자세히 보기</span><span class="plus" aria-hidden="true"></span></span>
-  </summary>
-  <div class="svc-detail">
-    <div><p class="svc-h">산출물</p><ul><li>업종별 점검 결과 표(금지 표현, 수정안, 필수 안내 문구)</li><li>사전 심의 필요 여부 안내</li></ul></div>
-    <div><p class="svc-h">진행 순서</p><ol><li>업종 확인</li><li>초안 점검</li><li>수정안 제시</li><li>심의 필요 시 외부 기관 안내</li></ol></div>
-    <p class="svc-cta"><a class="btn btn-ink btn-sm" href="#contact" data-service="sv-11">이 일로 상담 신청</a></p>
-  </div>
-</details></div>
-    <p class="fine">광고 규정 점검은 사전 점검이며 최종 심의 판정은 해당 기관과 고객사 법무의 몫입니다.</p>
-  </div>
-</section><section class="sec" id="process" aria-labelledby="pr-t">
-  <div class="wrap">
-    <div class="sec-head"><h2 id="pr-t">브리프에서 성과 보고까지, 여섯 단계</h2><p class="sec-intro">어떤 서비스를 맡기셔도 같은 순서로 진행합니다. 각 단계 끝에는 고객께서 확인하시는 시간이 있습니다.</p></div>
-    <ol class="steps"><li class="step card reveal"><span class="num">01</span><h3>브리프</h3><p>사업, 타깃, 목표, 예산, 일정, 하지 말아야 할 것을 정리합니다.</p><p class="step-get"><b>받는 것</b>한 장 요약 브리프</p></li><li class="step card reveal"><span class="num">02</span><h3>벤치마킹</h3><p>같은 업종과 비슷한 고민을 잘 푼 국내외 사례를 조사하고 이유를 분석합니다.</p><p class="step-get"><b>받는 것</b>사례 분석표(출처·확인 날짜 포함)</p></li><li class="step card reveal"><span class="num">03</span><h3>전략</h3><p>포지셔닝, 핵심 메시지, 채널과 예산 배분을 정합니다.</p><p class="step-get"><b>받는 것</b>전략 문서와 우선순위</p></li><li class="step card reveal"><span class="num">04</span><h3>제작</h3><p>대본, 디자인, 영상, 웹, 글을 만듭니다. 규제 업종은 이 단계에서 규정을 점검합니다.</p><p class="step-get"><b>받는 것</b>시안과 점검 결과</p></li><li class="step card reveal"><span class="num">05</span><h3>집행</h3><p>승인된 소재로 광고와 콘텐츠를 내보냅니다. 광고 계정은 고객 명의로 유지합니다.</p><p class="step-get"><b>받는 것</b>집행 계획과 일정</p></li><li class="step card reveal"><span class="num">06</span><h3>성과 보고</h3><p>매체에서 확인된 데이터를 정리하고 다음 달에 바꿀 점을 제안합니다.</p><p class="step-get"><b>받는 것</b>주간·월간 보고서</p></li></ol>
-    <aside class="note-box"><h3>AI 도구에 대해</h3><p>제작 과정에서 AI 도구를 사용합니다. AI로 만든 영상과 이미지는 품질 기준을 통과한 것만 전달하며, 해당 사실을 표시해야 하는 경우 함께 안내드립니다.</p></aside>
-  </div>
-</section><section class="sec sec-soft" id="reviews" aria-labelledby="rv-t">
-  <div class="wrap">
-    <div class="sec-head"><h2 id="rv-t">고객 이야기</h2><p class="sec-intro">업종과 상황이 다른 분들의 한마디입니다.</p></div>
-    
-    <p class="sample-notice" role="note">현재 표시된 후기는 사이트 구성을 위한 예시이며 실제 고객 후기가 아닙니다. 실제 후기가 쌓이면 교체합니다.</p>
-    <div class="slider" id="slider" data-nosnippet role="region" aria-roledescription="carousel" aria-label="고객 후기">
-      <div class="track" id="track" tabindex="0" aria-label="후기 목록. 좌우 방향키로 이동합니다."><article class="rcard" role="group" aria-roledescription="slide" aria-label="1 / 8">
-  <div class="rmedia"><div class="ph ph-0" role="img" aria-label="피부과 이미지 준비 중"><span class="ph-name">피부과</span></div></div>
-  <div class="rbody">
-    <div class="rtags"><span class="badge">피부과</span><span class="badge badge-sample">예시</span></div>
-    <p class="rservice">광고 규정 사전 점검 · 블로그 콘텐츠</p>
-    <blockquote class="rquote">의료광고는 어디까지 써도 되는지 늘 조심스러웠는데, 글을 올리기 전에 금지 표현을 표로 짚어 주셔서 부담이 줄었습니다. 수정 이유를 하나씩 설명해 주시니 저희 직원들도 기준을 이해하게 됐습니다. 심의가 필요한 부분은 해당 기관에 확인하라고 분명히 안내받았습니다.</blockquote>
-    <p class="rwho">김○○ 원장 · ○○피부과의원 · 서울 강남</p>
-  </div>
-</article><article class="rcard" role="group" aria-roledescription="slide" aria-label="2 / 8">
-  <div class="rmedia"><div class="ph ph-1" role="img" aria-label="카페 이미지 준비 중"><span class="ph-name">카페</span></div></div>
-  <div class="rbody">
-    <div class="rtags"><span class="badge">카페</span><span class="badge badge-sample">예시</span></div>
-    <p class="rservice">브랜딩 · 인스타그램 운영 기획</p>
-    <blockquote class="rquote">가게 이름과 분위기는 있었는데 말로 설명하기가 어려웠습니다. 브랜드 말투 기준서를 받고 나서 메뉴판부터 인스타그램 문구까지 같은 목소리로 쓰게 됐습니다. 한 달 치 피드 계획이 미리 나와 있어서 매일 무엇을 올릴지 고민하는 시간이 줄었습니다.</blockquote>
-    <p class="rwho">이○○ 대표 · ○○커피로스터스 · 서울 성수</p>
-  </div>
-</article><article class="rcard" role="group" aria-roledescription="slide" aria-label="3 / 8">
-  <div class="rmedia"><div class="ph ph-2" role="img" aria-label="보험대리점 이미지 준비 중"><span class="ph-name">보험대리점</span></div></div>
-  <div class="rbody">
-    <div class="rtags"><span class="badge">보험대리점</span><span class="badge badge-sample">예시</span></div>
-    <p class="rservice">랜딩페이지 · 메타 광고 · 광고 규정 사전 점검</p>
-    <blockquote class="rquote">상담 신청을 받는 페이지를 새로 만들었고, 보험 광고에서 빼야 할 표현과 꼭 넣어야 할 안내 문구를 함께 정리해 주셨습니다. 광고 문구를 여러 안으로 만들어 어떤 문구가 반응이 있는지 주 단위로 보고받았습니다. 결과를 장담하지 않고 있는 그대로 알려 주셔서 오히려 믿음이 갔습니다.</blockquote>
-    <p class="rwho">박○○ 대표 · ○○보험금융서비스 · 경기 성남</p>
-  </div>
-</article><article class="rcard" role="group" aria-roledescription="slide" aria-label="4 / 8">
-  <div class="rmedia"><div class="ph ph-3" role="img" aria-label="학원 이미지 준비 중"><span class="ph-name">학원</span></div></div>
-  <div class="rbody">
-    <div class="rtags"><span class="badge">학원</span><span class="badge badge-sample">예시</span></div>
-    <p class="rservice">카드뉴스 · 네이버 블로그</p>
-    <blockquote class="rquote">학부모님께 보내는 안내문이 늘 딱딱했는데 카드뉴스로 바꾸니 읽는 분이 많아졌다고 느꼈습니다. 블로그 글은 수업 방식과 상담 절차를 차분하게 설명하는 방향으로 써 주셨습니다. 과장된 합격 홍보 문구를 쓰지 않는다는 원칙도 처음에 분명히 말씀해 주셨습니다.</blockquote>
-    <p class="rwho">최○○ 원장 · ○○수학학원 · 대구 수성구</p>
-  </div>
-</article><article class="rcard" role="group" aria-roledescription="slide" aria-label="5 / 8">
-  <div class="rmedia"><div class="ph ph-0" role="img" aria-label="쇼핑몰 이미지 준비 중"><span class="ph-name">쇼핑몰</span></div></div>
-  <div class="rbody">
-    <div class="rtags"><span class="badge">쇼핑몰</span><span class="badge badge-sample">예시</span></div>
-    <p class="rservice">퍼포먼스 광고 · 영상 제작</p>
-    <blockquote class="rquote">광고 보고서를 주 단위로 받아서 어떤 소재를 접고 어떤 소재를 키울지 이유를 알고 결정할 수 있었습니다. 상품 영상은 짧은 세로 영상으로 여러 개 만들어 주셨고, 광고 계정과 결제는 저희 명의로 그대로 두었습니다. 숫자를 부풀리지 않고 보고해 주는 점이 가장 좋았습니다.</blockquote>
-    <p class="rwho">정○○ 대표 · ○○리빙몰 · 경기 고양</p>
-  </div>
-</article><article class="rcard" role="group" aria-roledescription="slide" aria-label="6 / 8">
-  <div class="rmedia"><div class="ph ph-1" role="img" aria-label="인테리어 이미지 준비 중"><span class="ph-name">인테리어</span></div></div>
-  <div class="rbody">
-    <div class="rtags"><span class="badge">인테리어</span><span class="badge badge-sample">예시</span></div>
-    <p class="rservice">웹디자인 · SEO</p>
-    <blockquote class="rquote">시공 사진은 많은데 보여줄 홈페이지가 없었습니다. 상담 신청이 쉬운 소개 사이트를 만들어 주셨고, 검색에서 시공 사례가 잘 찾히도록 페이지 구조도 함께 정리해 주셨습니다. 모바일에서 사진이 빠르게 열리는 부분까지 확인해 주셔서 믿고 맡길 수 있었습니다.</blockquote>
-    <p class="rwho">한○○ 대표 · ○○인테리어 · 부산 해운대</p>
-  </div>
-</article><article class="rcard" role="group" aria-roledescription="slide" aria-label="7 / 8">
-  <div class="rmedia"><div class="ph ph-2" role="img" aria-label="헬스장 이미지 준비 중"><span class="ph-name">헬스장</span></div></div>
-  <div class="rbody">
-    <div class="rtags"><span class="badge">헬스장</span><span class="badge badge-sample">예시</span></div>
-    <p class="rservice">광고 대본 · 숏폼 영상</p>
-    <blockquote class="rquote">홍보 영상을 어떻게 시작해야 할지 몰랐는데, 첫 3초를 먼저 정하고 장면별 대본을 받으니 촬영본을 어떻게 쓸지 정리됐습니다. 저희가 찍은 영상을 편집하고 자막을 입히는 방식으로 진행했습니다. 회원 모집 문구는 과장 없이 시설과 프로그램 설명에 집중해서 만들어 주셨습니다.</blockquote>
-    <p class="rwho">강○○ 관장 · ○○피트니스 · 인천 송도</p>
-  </div>
-</article><article class="rcard" role="group" aria-roledescription="slide" aria-label="8 / 8">
-  <div class="rmedia"><div class="ph ph-3" role="img" aria-label="지역 식당 이미지 준비 중"><span class="ph-name">지역 식당</span></div></div>
-  <div class="rbody">
-    <div class="rtags"><span class="badge">지역 식당</span><span class="badge badge-sample">예시</span></div>
-    <p class="rservice">네이버 검색광고 · 블로그</p>
-    <blockquote class="rquote">광고를 직접 해 보다가 비용만 나간 적이 있어서 걱정이 많았습니다. 어떤 키워드를 쓰고 하루 예산을 어떻게 둘지 이유와 함께 설명해 주셔서 이해하며 진행할 수 있었습니다. 블로그 글은 저희 가게 음식 이야기를 담백하게 풀어 주셔서 손님께 보여 드리기에도 좋았습니다.</blockquote>
-    <p class="rwho">윤○○ 사장 · ○○식당 · 전북 전주</p>
-  </div>
-</article></div>
-      <div class="slider-ctl">
-        <div class="slider-count" aria-hidden="true"><span id="cur">01</span> / <span id="tot">08</span></div>
-        <div class="progress" aria-hidden="true"><span id="bar"></span></div>
-        <div class="dots" id="dots" role="group" aria-label="후기 선택"></div>
-        <div class="slider-btns">
-          <button class="sbtn" id="prev" type="button" aria-label="이전 후기"><span aria-hidden="true">←</span></button>
-          <button class="sbtn" id="next" type="button" aria-label="다음 후기"><span aria-hidden="true">→</span></button>
-        </div>
-      </div>
-    </div>
-  </div>
-</section><section class="sec" id="faq" aria-labelledby="fq-t">
-  <div class="wrap two">
-    <div class="limits-box panel panel-soft" id="limits" aria-labelledby="lm-t">
-      <h2 id="lm-t">먼저 말씀드립니다</h2>
-      <p class="sec-intro">맡기기 전에 알아야 할 한계를 먼저 적었습니다.</p>
-      <dl class="limits"><div><dt>성과 수치</dt><dd>매출, 문의 수, 순위를 약속하지 않습니다. 목표는 함께 정하고 결과는 있는 그대로 보고합니다.</dd></div><div><dt>광고 계정과 결제</dt><dd>광고 계정과 결제수단은 고객 명의로 유지됩니다. 저희는 운영 권한을 받아 일합니다.</dd></div><div><dt>언론 보도</dt><dd>보도 게재는 언론사의 결정입니다. 보도 게재를 약속하지 않습니다.</dd></div><div><dt>광고 심의</dt><dd>의료, 보험 광고는 규정 사전 점검까지 합니다. 최종 심의는 해당 기관의 몫입니다.</dd></div><div><dt>촬영·인쇄·옥외</dt><dd>현장 촬영과 인쇄, 옥외 광고 집행은 직접 하지 않습니다. 디자인 파일과 편집은 제공합니다.</dd></div><div><dt>앱·쇼핑몰 시스템</dt><dd>앱 개발과 결제·재고 연동 쇼핑몰 구축은 하지 않습니다. 랜딩페이지와 소개 사이트는 만듭니다.</dd></div><div><dt>AI 영상</dt><dd>월 제작 가능 편수가 정해져 있어 일정을 먼저 협의합니다.</dd></div></dl>
-    </div>
-    <div>
-      <h2 id="fq-t">자주 묻는 질문</h2>
-      <div class="faq"><details><summary><span>어떤 업종과 일하나요?</span><span class="plus" aria-hidden="true"></span></summary><p>업종 제한은 없습니다. 의료, 보험, 식품, 화장품처럼 규제가 있는 업종은 규정 사전 점검을 함께 진행합니다.</p></details><details><summary><span>일부 서비스만 맡길 수 있나요?</span><span class="plus" aria-hidden="true"></span></summary><p>가능합니다. 로고만, 랜딩페이지만, 광고 운영만 맡기셔도 됩니다.</p></details><details><summary><span>광고비는 어떻게 결제하나요?</span><span class="plus" aria-hidden="true"></span></summary><p>광고 계정은 고객 명의로 만들고 결제수단도 고객이 등록합니다. 대행 수수료는 별도로 안내드립니다.</p></details><details><summary><span>비용은 어떻게 정해지나요?</span><span class="plus" aria-hidden="true"></span></summary><p>범위와 기간에 따라 견적을 드립니다. 상담 신청 시 예산 범위를 알려 주시면 맞는 구성을 제안합니다.</p></details><details><summary><span>성과를 보장해 주나요?</span><span class="plus" aria-hidden="true"></span></summary><p>보장하지 않습니다. 목표는 함께 정하고, 결과는 매체 데이터 그대로 보고합니다.</p></details><details><summary><span>AI로 만든 영상은 티가 나지 않나요?</span><span class="plus" aria-hidden="true"></span></summary><p>사람 피부, 손, 글자, 조명이 어색한 결과물은 전달하지 않고 다시 만듭니다. AI로 만든 사실은 표시가 필요한 경우 안내드립니다.</p></details><details><summary><span>영상은 한 달에 몇 편까지 가능한가요?</span><span class="plus" aria-hidden="true"></span></summary><p>품질 단계와 길이에 따라 다릅니다. 상담 때 일정과 편수를 함께 정합니다.</p></details><details><summary><span>상표나 저작권 문제는 어떻게 하나요?</span><span class="plus" aria-hidden="true"></span></summary><p>유사 상표 확인을 권해 드립니다. 등록 가능 여부 판단은 변리사 상담이 필요합니다.</p></details><details><summary><span>상담 신청 후 어떻게 진행되나요?</span><span class="plus" aria-hidden="true"></span></summary><p>영업일 기준 2일 안에 연락드리고, 15~20분 정도 브리프를 듣는 통화나 미팅을 잡습니다.</p></details></div>
-    </div>
-  </div>
-</section><section class="sec" id="contact" aria-labelledby="ct-t">
-  <div class="wrap">
-    <div class="panel panel-lav contact">
-      <div class="contact-side">
-        <h2 id="ct-t"><span class="h-ic"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="18" fill="#B7B2FF"/><rect x="9.5" y="25" width="9.5" height="14" rx="3.5" fill="#000"/><path d="M18.5 24.6 42.6 14.6v34.8L18.5 39.4Z" fill="#000" stroke="#000" stroke-width="5" stroke-linejoin="round"/><circle cx="28.4" cy="30.4" r="3.15" fill="#B7B2FF"/><circle cx="36.2" cy="30.4" r="3.15" fill="#B7B2FF"/><path d="M49.6 25.4a9 9 0 0 1 0 13.2" fill="none" stroke="#000" stroke-width="4.6" stroke-linecap="round"/><path d="M54.6 20.4a16 16 0 0 1 0 23.2" fill="none" stroke="#000" stroke-width="4.6" stroke-linecap="round" opacity=".45"/></svg></span>프로젝트 상담 신청</h2>
-        <p class="sec-intro">어떤 일을 맡기고 싶으신지 편하게 적어 주세요. 정해지지 않은 항목은 비워 두셔도 됩니다.</p>
-        <div data-quick-slot></div>
-      </div>
-
-      <form class="form card" id="form" novalidate autocomplete="on" data-success="신청이 접수되었습니다. 영업일 기준 2일 안에 남겨 주신 연락처로 답변드립니다." data-token="">
+  
+<form class="form card" id="form" novalidate autocomplete="on" data-success="신청이 접수되었습니다. 영업일 기준 2일 안에 남겨 주신 연락처로 답변드립니다." data-token="">
         <fieldset class="f-group"><legend>어떤 일을 맡기고 싶으세요? <em>필수</em></legend><p class="hint">해당하는 것을 모두 골라 주세요</p><div class="chks"><label class="chk"><input type="checkbox" name="services" value="브랜딩·사업 기획" data-id="sv-01"><span>브랜딩·사업 기획</span></label><label class="chk"><input type="checkbox" name="services" value="아트디렉션·디자인" data-id="sv-02"><span>아트디렉션·디자인</span></label><label class="chk"><input type="checkbox" name="services" value="마케팅 기획" data-id="sv-03"><span>마케팅 기획</span></label><label class="chk"><input type="checkbox" name="services" value="퍼포먼스 광고" data-id="sv-04"><span>퍼포먼스 광고</span></label><label class="chk"><input type="checkbox" name="services" value="광고 대본·스토리보드" data-id="sv-05"><span>광고 대본·스토리보드</span></label><label class="chk"><input type="checkbox" name="services" value="영상 제작" data-id="sv-06"><span>영상 제작</span></label><label class="chk"><input type="checkbox" name="services" value="카드뉴스·인스타그램" data-id="sv-07"><span>카드뉴스·인스타그램</span></label><label class="chk"><input type="checkbox" name="services" value="웹디자인·랜딩페이지" data-id="sv-08"><span>웹디자인·랜딩페이지</span></label><label class="chk"><input type="checkbox" name="services" value="검색 최적화 (SEO·AEO·GEO)" data-id="sv-09"><span>검색 최적화 (SEO·AEO·GEO)</span></label><label class="chk"><input type="checkbox" name="services" value="블로그 콘텐츠" data-id="sv-10"><span>블로그 콘텐츠</span></label><label class="chk"><input type="checkbox" name="services" value="광고 규정 사전 점검" data-id="sv-11"><span>광고 규정 사전 점검</span></label><label class="chk"><input type="checkbox" name="services" value="잘 모르겠어요"><span>잘 모르겠어요</span></label></div><p class="err" data-err="services" role="alert"></p></fieldset>
         <div class="f-row">
           <div class="f"><label for="f-name">이름 <em>필수</em></label><input id="f-name" name="name" type="text" maxlength="40" autocomplete="name" placeholder="홍길동" required><p class="err" data-err="name"></p></div>
@@ -378,25 +132,16 @@
         <button class="btn btn-ink btn-lg btn-block" type="submit" id="submitBtn"><span id="submitTxt">상담 신청하기</span><span class="arr" aria-hidden="true">→</span></button>
         <p class="form-msg" id="formMsg" role="status" aria-live="polite" tabindex="-1"></p>
       </form>
-
-    </div>
-  </div>
-</section></main><footer class="foot">
-  <div class="wrap">
-    <div class="foot-panel">
-      <div class="foot-top">
-        <div class="foot-brand"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="18" fill="#B7B2FF"/><rect x="9.5" y="25" width="9.5" height="14" rx="3.5" fill="#000"/><path d="M18.5 24.6 42.6 14.6v34.8L18.5 39.4Z" fill="#000" stroke="#000" stroke-width="5" stroke-linejoin="round"/><circle cx="28.4" cy="30.4" r="3.15" fill="#B7B2FF"/><circle cx="36.2" cy="30.4" r="3.15" fill="#B7B2FF"/><path d="M49.6 25.4a9 9 0 0 1 0 13.2" fill="none" stroke="#000" stroke-width="4.6" stroke-linecap="round"/><path d="M54.6 20.4a16 16 0 0 1 0 23.2" fill="none" stroke="#000" stroke-width="4.6" stroke-linecap="round" opacity=".45"/></svg><span>echo-chamber</span></div>
-        <p class="foot-slogan">메시지를 울리는 팀, 에코챔버.</p>
-      </div>
-      <div class="foot-mid">
-        <nav class="foot-nav" aria-label="푸터 메뉴"><a href="#services">서비스</a><a href="#industries">업종</a><a href="#process">일하는 방식</a><a href="#reviews">고객 이야기</a><a href="#faq">자주 묻는 질문</a><a href="#contact">상담 신청</a></nav>
-        <ul class="foot-contact" data-foot-slot></ul>
-      </div>
-      <div class="foot-bottom"><p data-biz-slot>상호 echo-chamber(에코챔버)</p><p>© 2026 echo-chamber. All rights reserved.</p><p>고객 이야기의 후기는 현재 예시입니다.</p></div>
-    </div>
-  </div>
-</footer>
-<a class="mbar" id="mbar" href="#contact">프로젝트 상담 신청<span aria-hidden="true">→</span></a>
+ </div>
+</div></section></main><footer class="foot"><div class="wrap">
+ <div class="fg">
+  <div><a class="logo" href="#top"><span class="logo-mark"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="18" fill="#B7B2FF"/><rect x="9.5" y="25" width="9.5" height="14" rx="3.5" fill="#000"/><path d="M18.5 24.6 42.6 14.6v34.8L18.5 39.4Z" fill="#000" stroke="#000" stroke-width="5" stroke-linejoin="round"/><circle cx="28.4" cy="30.4" r="3.15" fill="#B7B2FF"/><circle cx="36.2" cy="30.4" r="3.15" fill="#B7B2FF"/><path d="M49.6 25.4a9 9 0 0 1 0 13.2" fill="none" stroke="#000" stroke-width="4.6" stroke-linecap="round"/><path d="M54.6 20.4a16 16 0 0 1 0 23.2" fill="none" stroke="#000" stroke-width="4.6" stroke-linecap="round" opacity=".45"/></svg></span>echo-chamber</a><p class="tagline">메시지를 울리는 팀, 에코챔버.</p></div>
+  <div><h4>SERVICE</h4><ul><li><a href="#services">서비스 11개</a></li><li><a href="#promise">일하는 방식</a></li><li><a href="#work">업종별 시안</a></li></ul></div>
+  <div><h4>COMPANY</h4><ul><li><a href="#about">회사 소개</a></li><li><a href="#faq">자주 묻는 질문</a></li></ul></div>
+  <div><h4>CONTACT</h4><ul><li><a href="#contact">프로젝트 상담 신청</a></li></ul><ul class="foot-contact" data-foot-slot></ul></div>
+ </div>
+ <div class="fb"><span data-biz-slot>상호 echo-chamber(에코챔버)</span><span>© 2026 echo-chamber. All rights reserved.</span><span>화면의 광고 카드는 예시 모형이며 실제 작업물이 아닙니다.</span></div>
+</div></footer>
 <script src="assets/site.js" defer></script>
 <script src="assets/firebase-config.js"></script>
 <script type="module" src="assets/firebase-inquiry.js"></script>
