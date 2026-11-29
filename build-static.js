@@ -22,7 +22,8 @@ const out = (name, text) => fs.writeFileSync(path.join(ROOT, name), text);
 // 파일 내용에서 만든 짧은 해시를 주소 끝(?v=…)에 붙여, 내용이 바뀐 파일은 항상 새로 받게 합니다.
 const hashOf = (file) => require('crypto').createHash('sha1').update(fs.readFileSync(file)).digest('hex').slice(0, 10);
 function versioned(html, baseDir) {
-  return html.replace(/(href|src)="([^"?#:]+\.(?:css|js))(?:\?v=[0-9a-f]+)?"/g, (m, attr, ref) => {
+  // 홈페이지 편집 모드가 나중에 불러오는 data-upload·data-editor 주소에도 같은 버전을 붙입니다.
+  return html.replace(/(href|src|data-upload|data-editor)="([^"?#:]+\.(?:css|js))(?:\?v=[0-9a-f]+)?"/g, (m, attr, ref) => {
     const file = path.resolve(baseDir, ref);
     if (!file.startsWith(ROOT) || !fs.existsSync(file)) return m;
     return `${attr}="${ref}?v=${hashOf(file)}"`;
@@ -37,7 +38,7 @@ const fbOn = ['apiKey', 'projectId', 'appId'].every((k) => new RegExp(k + "\\s*:
 // site-settings.js: 관리자(/manage)에서 저장한 연락처·사업자 정보를 홈페이지에 바로 반영합니다.
 // site-content.js: 관리자에서 고친 홈페이지 문구(첫 화면·소개·서비스·약속·질문)를 바로 반영합니다.
 // site-cards.js: 관리자 "슬라이드 카드"에서 정한 카드(순번·크기·주소·게시/정지)로 카드 벽과 시안 띠를 다시 채웁니다.
-const FB_TAGS = '<script src="assets/firebase-config.js"></script>\n<script type="module" src="assets/firebase-inquiry.js"></script>\n<script src="assets/site-settings.js" defer></script>\n<script src="assets/site-content.js" defer></script>\n<script src="assets/card-rules.js" defer></script>\n<script src="assets/site-cards.js" defer></script>\n';
+const FB_TAGS = '<script src="assets/firebase-config.js"></script>\n<script type="module" src="assets/firebase-inquiry.js"></script>\n<script src="assets/site-settings.js" defer></script>\n<script src="assets/site-content.js" defer></script>\n<script src="assets/card-rules.js" defer></script>\n<script src="assets/site-cards.js" data-upload="assets/card-upload.js" data-editor="assets/site-cards-edit.js" defer></script>\n';
 let html = relative(renderIndex(tpl('index.template.html'), site, SITE_URL, { static: true, firebase: fbOn }).replace('__FORMTOKEN__', ''));
 if (fbOn) html = html.replace('</body>', FB_TAGS + '</body>');
 if (/\{\{\w+\}\}/.test(html)) throw new Error('빌드 실패: 채워지지 않은 자리표시({{…}})가 남았습니다.');

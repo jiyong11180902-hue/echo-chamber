@@ -56,8 +56,58 @@
     return 'image';
   }
 
+  var TITLE_MAX = 80;
+  var LINK_MAX = 500;
+
+  // 저장된 카드 한 장을 정리합니다(맞지 않는 값은 기본값). 쓸 수 없는 카드는 null.
+  function normCard(c, area, i) {
+    if (!c || typeof c !== 'object' || KINDS.indexOf(c.kind) < 0) return null;
+    var n = {
+      id: String(c.id || '').slice(0, 60), kind: c.kind, mock: typeof c.mock === 'string' ? c.mock : '',
+      src: typeof c.src === 'string' ? c.src : '', ratio: area === 'hero' ? (ratioOk(c.ratio) ? c.ratio : '45') : '',
+      wide: area === 'scene' && c.wide === true, order: typeof c.order === 'number' && c.order % 1 === 0 ? c.order : i + 1,
+      published: c.published === true, link: typeof c.link === 'string' ? c.link : '', title: typeof c.title === 'string' ? c.title : ''
+    };
+    if (!n.id) return null;
+    if (n.kind !== 'mock' && !safeSrc(n.kind, n.src)) return null;
+    return n;
+  }
+
+  // 저장할 모양(필요한 값만, 종류에 맞게).
+  function packCard(c, area) {
+    return {
+      id: c.id, kind: c.kind, mock: c.kind === 'mock' ? c.mock : '', src: c.kind === 'mock' ? '' : c.src,
+      ratio: area === 'hero' ? c.ratio : '', wide: area === 'scene' ? !!c.wide : false, order: c.order,
+      published: !!c.published, link: c.link || '', title: c.title || ''
+    };
+  }
+
+  // 순번 순서(같은 순번이면 목록 순서).
+  function sortCards(list) {
+    return list.map(function (c, i) { return { c: c, i: i }; })
+      .sort(function (a, b) { return (Number(a.c.order) || 0) - (Number(b.c.order) || 0) || a.i - b.i; })
+      .map(function (x) { return x.c; });
+  }
+
+  // 카드 한 장 검사. 문제가 있으면 안내 문장, 없으면 빈 문자열.
+  function checkCard(c, area) {
+    if (typeof c.order !== 'number' || c.order % 1 !== 0 || c.order < 1 || c.order > 999) return '순번은 1~999 사이 숫자로 넣어 주세요.';
+    if (c.link && !safeLink(c.link)) return '클릭 주소는 https:// 로 시작하는 주소(또는 #contact 같은 홈페이지 안 위치)로 넣어 주세요.';
+    if ((c.link || '').length > LINK_MAX) return '클릭 주소가 너무 깁니다.';
+    if ((c.title || '').length > TITLE_MAX) return '설명은 ' + TITLE_MAX + '자 이하로 써 주세요.';
+    if (area === 'hero' && !ratioOk(c.ratio)) return '크기를 다시 골라 주세요.';
+    if (c.kind !== 'mock' && !safeSrc(c.kind, c.src)) return '이미지·동영상 주소가 올바르지 않습니다.';
+    return '';
+  }
+
   g.ECHO_CARDS = {
-    RATIOS: RATIOS, KINDS: KINDS, MAX_CARDS: MAX_CARDS, MEDIA_DIR: MEDIA_DIR, MEDIA_PATH: MEDIA_PATH,
-    ratioOk: ratioOk, youtubeId: youtubeId, safeSrc: safeSrc, safeLink: safeLink, guessKind: guessKind
+    RATIOS: RATIOS, KINDS: KINDS, MAX_CARDS: MAX_CARDS, MEDIA_DIR: MEDIA_DIR, MEDIA_PATH: MEDIA_PATH, TITLE_MAX: TITLE_MAX, LINK_MAX: LINK_MAX,
+    ratioOk: ratioOk, youtubeId: youtubeId, safeSrc: safeSrc, safeLink: safeLink, guessKind: guessKind,
+    normCard: normCard, packCard: packCard, sortCards: sortCards, checkCard: checkCard,
+    MOCK_LABEL: {
+      'm-build': '분양 모델하우스', 'm-search': '검색 광고', 'm-short': '숏폼 영상', 'm-rep': '성과 리포트', 'm-card': '카드뉴스',
+      'm-clinic': '병원 블로그', 'm-shop': '쇼핑몰 상세', 'm-lp': '랜딩페이지', 'm-ig': '인스타그램', 'm-yt': '유튜브'
+    },
+    KIND_LABEL: { mock: '예시 모형', image: '이미지', video: '동영상', youtube: '유튜브' }
   };
 })(window);

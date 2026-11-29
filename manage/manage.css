@@ -128,9 +128,9 @@ button, input, select { font: inherit; color: inherit; }
 .cf span { font-size: 12px; font-weight: 700; color: var(--mute); }
 .cf input, .cf select { width: 100%; }
 .cf-n { grid-area: n; }
-.card-row > .cf:nth-of-type(2) { grid-area: size; }
-.card-row > .cf-wide:nth-of-type(3) { grid-area: link; }
-.card-row > .cf-wide:nth-of-type(4) { grid-area: title; }
+.cf-size { grid-area: size; }
+.cf-link { grid-area: link; }
+.cf-title { grid-area: title; }
 .cact { grid-area: act; display: flex; gap: 6px; justify-content: flex-end; }
 .pub { min-height: 36px; padding: 6px 12px; border: 0; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer; background: #E4E1EC; color: var(--mute); }
 .pub.on { background: var(--lime); color: var(--ink); }

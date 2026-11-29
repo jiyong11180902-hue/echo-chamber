@@ -4,6 +4,8 @@
  * - 게시된 카드만 순번대로 넣습니다. 정지한 카드는 칸 자체가 빠지고, 추가한 카드만큼 칸이 늘어납니다.
  * - 흐르는 효과가 끊기지 않도록 줄마다 같은 카드 묶음을 한 번 더 이어 붙입니다.
  * - 값은 모두 DOM 속성으로만 넣고, 주소는 card-rules.js 규칙을 통과한 것만 씁니다.
+ * - 관리자 페이지에 로그인한 브라우저(echo.admin 표시)에서만 편집 모드(site-cards-edit.js)를 불러옵니다.
+ *   이 표시는 버튼을 보일지 정하는 용도이고, 실제 저장 권한은 Firebase 규칙이 관리자 계정인지 검사합니다.
  */
 (function () {
   'use strict';
@@ -11,6 +13,7 @@
   var R = window.ECHO_CARDS;
   if (!R || !cfg.apiKey || !cfg.projectId || !window.fetch) return;
 
+  var me = document.currentScript;
   var url = 'https://firestore.googleapis.com/v1/projects/' + encodeURIComponent(cfg.projectId) +
     '/databases/(default)/documents/site/cards?key=' + encodeURIComponent(cfg.apiKey);
 
@@ -23,8 +26,36 @@
 
   fetch(url, { cache: 'no-store' })
     .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (doc) { if (doc && doc.fields) apply(decodeFields(doc.fields)); })
-    .catch(function (err) { if (window.console) console.warn('[site-cards]', err); });
+    .then(function (doc) { if (doc && doc.fields) { saved = decodeFields(doc.fields); apply(saved); } })
+    .catch(function (err) { if (window.console) console.warn('[site-cards]', err); })
+    .then(loadEditor);
+
+  var saved = null;
+  var previews = {};
+
+  // 관리자 브라우저에서만 편집 모드를 불러옵니다(일반 방문자는 내려받지 않음).
+  function loadEditor() {
+    var flag = '';
+    try { flag = localStorage.getItem('echo.admin') || ''; } catch (e) { flag = ''; }
+    if (flag !== '1' || !me) return;
+    var up = me.getAttribute('data-upload'), ed = me.getAttribute('data-editor');
+    if (!up || !ed) return;
+    var sc = document.createElement('script');
+    sc.src = up;
+    sc.onload = function () {
+      import(new URL(ed, document.baseURI).href).catch(function (err) { if (window.console) console.warn('[site-cards] editor', err); });
+    };
+    document.head.appendChild(sc);
+  }
+
+  // 편집 모드가 쓰는 창구: 지금 저장된 목록, 다시 그리기, 예시 카드 틀.
+  window.ECHO_CARDS_VIEW = {
+    saved: function () { return saved; },
+    setSaved: function (d) { saved = d; },
+    apply: function (d, opts) { apply(d, opts); },
+    preview: function (src, objectUrl) { previews[src] = objectUrl; },
+    hasTemplate: function (id) { return !!templates[id]; }
+  };
 
   function decode(v) {
     if (!v || typeof v !== 'object') return null;
@@ -43,18 +74,21 @@
   }
 
   // 게시된 카드만, 순번 순서로(같은 순번이면 목록 순서대로).
-  function published(list) {
+  function published(list, all) {
     return (Array.isArray(list) ? list : [])
       .map(function (c, i) { return { c: c, i: i }; })
-      .filter(function (x) { return x.c && typeof x.c === 'object' && x.c.published === true; })
+      .filter(function (x) { return x.c && typeof x.c === 'object' && (all || x.c.published === true); })
       .sort(function (a, b) { return (Number(a.c.order) || 0) - (Number(b.c.order) || 0) || a.i - b.i; })
       .map(function (x) { return x.c; })
       .slice(0, R.MAX_CARDS);
   }
 
-  function apply(d) {
-    if (Array.isArray(d.hero)) fillWall(published(d.hero));
-    if (Array.isArray(d.scene)) fillScene(published(d.scene));
+  // opts.editing: 편집 모드(정지한 카드도 흐리게 보이고, 눌러도 주소로 이동하지 않음).
+  var editing = false;
+  function apply(d, opts) {
+    editing = !!(opts && opts.editing);
+    if (Array.isArray(d.hero)) fillWall(published(d.hero, editing));
+    if (Array.isArray(d.scene)) fillScene(published(d.scene, editing));
     watchVideos();
   }
 
@@ -75,6 +109,7 @@
     } else {
       var src = R.safeSrc(kind, c.src);
       if (!src) return null;
+      if (previews[src]) src = previews[src];
       card = document.createElement('div');
       card.className = 'mc media';
       if (kind === 'image') {
@@ -101,6 +136,12 @@
     }
     if (ratio) card.className += ' ar-' + ratio;
     if (area === 'scene' && c.wide === true) card.className += ' w2';
+    if (editing) {
+      card.setAttribute('data-card', c.id);
+      card.setAttribute('data-area', area);
+      if (c.published !== true) card.className += ' ce-off';
+      return card;
+    }
     if (!link) return card;
     var a = document.createElement('a');
     a.className = 'mc-link';
@@ -123,6 +164,7 @@
     var out = [];
     var per = Math.max(min, Math.ceil(items.length / rows));
     for (var r = 0; r < rows; r++) out.push([]);
+    if (!items.length) return out;
     for (var i = 0; i < per * rows; i++) out[i % rows].push(items[i % items.length]);
     return out;
   }
@@ -143,7 +185,7 @@
     var cols = wallbox ? wallbox.querySelectorAll('.col') : [];
     if (!wallbox || !cols.length) return;
     var ok = items.filter(usable);
-    if (!ok.length) { wallbox.hidden = true; return; }
+    if (!ok.length && !editing) { wallbox.hidden = true; return; }
     wallbox.hidden = false;
     var parts = spread(ok, cols.length, 4);
     Array.prototype.forEach.call(cols, function (col, i) { refill(col, parts[i], 'hero'); });
@@ -154,7 +196,7 @@
     var rows = scene ? scene.querySelectorAll('.srow') : [];
     if (!scene || !rows.length) return;
     var ok = items.filter(usable);
-    if (!ok.length) { scene.hidden = true; return; }
+    if (!ok.length && !editing) { scene.hidden = true; return; }
     scene.hidden = false;
     // 카드가 적으면(3장 이하) 한 줄로만 흐르게 합니다.
     var useRows = ok.length <= 3 ? 1 : rows.length;

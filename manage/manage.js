@@ -89,6 +89,8 @@ async function enter(user) {
   show($('#who'), true);
   const ok = await loadInquiries();
   if (!ok) return;
+  // 홈페이지에서 "카드 편집" 버튼을 보이게 하는 표시입니다. 실제 저장 권한은 Firebase 규칙이 관리자 계정인지 검사합니다.
+  try { localStorage.setItem('echo.admin', '1'); } catch { /* 저장소 접근 불가 */ }
   show($('#appView'), true);
   loadSettings();
   loadContent();
@@ -96,6 +98,7 @@ async function enter(user) {
 }
 
 function leave() {
+  try { localStorage.removeItem('echo.admin'); } catch { /* 저장소 접근 불가 */ }
   state.items = [];
   state.selected = null;
   show($('#bootView'), false);
@@ -456,43 +459,18 @@ async function saveContent(ev) {
 
 // ───────────── 슬라이드 카드(첫 화면 카드 벽 · 업종별 시안 띠) ─────────────
 // 목록은 Firestore site/cards 에 저장하고, 직접 올린 파일은 GitHub 저장소 media/cards/ 에 넣습니다(무료).
-// GitHub 열쇠(토큰)는 이 브라우저(localStorage)에만 보관하고 저장소·Firestore 에는 넣지 않습니다.
+// 카드 규칙은 ../assets/card-rules.js, 파일 올리기는 ../assets/card-upload.js 를 홈페이지 편집 모드와 함께 씁니다.
 const CR = window.ECHO_CARDS;
-const GH = { owner: 'jiyong11180902-hue', repo: 'echo-chamber', branch: 'main', key: 'echo.ghToken' };
+const UP = window.ECHO_UPLOAD;
 const CARD_AREAS = [
   ['hero', '첫 화면 카드 벽', '맨 위 오른쪽에서 위아래로 흐르는 카드입니다. 크기는 카드 모양(가로:세로)입니다.'],
   ['scene', '업종별 시안 띠', '"INDUSTRIES" 아래에서 옆으로 흐르는 카드입니다. 크기는 보통/넓게 중에서 고릅니다.']
 ];
-const MOCK_LABEL = {
-  'm-build': '분양 모델하우스', 'm-search': '검색 광고', 'm-short': '숏폼 영상', 'm-rep': '성과 리포트', 'm-card': '카드뉴스',
-  'm-clinic': '병원 블로그', 'm-shop': '쇼핑몰 상세', 'm-lp': '랜딩페이지', 'm-ig': '인스타그램', 'm-yt': '유튜브'
-};
-const KIND_LABEL = { mock: '예시 모형', image: '이미지', video: '동영상', youtube: '유튜브' };
-const CARD_LIMIT = { title: 80, link: 500, imageIn: 30 * 1024 * 1024, imageOut: 5 * 1024 * 1024, video: 50 * 1024 * 1024, edge: 1600 };
-const cards = { hero: [], scene: [], base: null, savedMedia: new Set(), sessionMedia: new Set(), previews: new Map(), busy: 0 };
-
-const ghToken = () => { try { return localStorage.getItem(GH.key) || ''; } catch { return ''; } };
-async function gh(method, p, body) {
-  const r = await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}${p}`, {
-    method,
-    headers: Object.assign({ Authorization: `Bearer ${ghToken()}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' },
-      body ? { 'Content-Type': 'application/json' } : {}),
-    body: body ? JSON.stringify(body) : undefined
-  });
-  if (!r.ok) { const e = new Error(`github ${r.status}`); e.status = r.status; throw e; }
-  return r.status === 204 ? null : r.json();
-}
-const ghError = (err) => {
-  const st = err && err.status;
-  return st === 401 ? '열쇠가 맞지 않거나 기간이 끝났습니다. 새 열쇠를 발급해 붙여 넣어 주세요.'
-    : st === 403 || st === 404 ? '이 열쇠로는 홈페이지 저장소에 파일을 올릴 수 없습니다. 열쇠 권한(Contents: Read and write, 저장소 echo-chamber)을 확인해 주세요.'
-      : st === 409 || st === 422 ? '같은 이름의 파일이 이미 있거나 파일이 너무 큽니다. 다시 올려 주세요.'
-        : '업로드 서버에 연결하지 못했습니다. 인터넷 연결을 확인하고 다시 시도해 주세요.';
-};
+const cards = { hero: [], scene: [], base: null, media: [], previews: new Map(), busy: 0 };
 
 function showGhState() {
-  $('#ghState').textContent = ghToken()
-    ? '열쇠가 이 브라우저에 저장되어 있습니다. 이제 파일을 직접 올릴 수 있습니다.'
+  $('#ghState').textContent = UP.token()
+    ? '열쇠가 이 브라우저에 저장되어 있습니다. 이제 파일을 직접 올릴 수 있습니다. 홈페이지 편집 모드에서도 이 열쇠를 씁니다.'
     : '이미지·동영상 파일을 직접 올릴 때만 필요합니다. 주소로 추가하는 카드는 열쇠 없이도 됩니다.';
 }
 
@@ -500,22 +478,22 @@ function wireCards() {
   showGhState();
   $('#ghSave').addEventListener('click', async () => {
     const v = $('#ghToken').value.trim();
-    if (!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,255}$/.test(v)) { setMsg($('#ghMsg'), 'github_pat_ 로 시작하는 열쇠를 그대로 붙여 넣어 주세요.', 'bad'); return; }
-    const before = ghToken();
-    try { localStorage.setItem(GH.key, v); } catch { setMsg($('#ghMsg'), '이 브라우저에 열쇠를 저장하지 못했습니다.', 'bad'); return; }
+    if (!UP.tokenShapeOk(v)) { setMsg($('#ghMsg'), 'github_pat_ 로 시작하는 열쇠를 그대로 붙여 넣어 주세요.', 'bad'); return; }
+    const before = UP.token();
+    if (!UP.setToken(v)) { setMsg($('#ghMsg'), '이 브라우저에 열쇠를 저장하지 못했습니다.', 'bad'); return; }
     setMsg($('#ghMsg'), '열쇠를 확인하는 중입니다…');
     try {
-      await gh('GET', '');
+      await UP.check();
       $('#ghToken').value = '';
       setMsg($('#ghMsg'), '확인했습니다. 열쇠를 이 브라우저에 저장했습니다.', 'ok');
     } catch (err) {
-      try { if (before) localStorage.setItem(GH.key, before); else localStorage.removeItem(GH.key); } catch { /* 저장소 접근 불가 */ }
-      setMsg($('#ghMsg'), ghError(err), 'bad');
+      UP.setToken(before);
+      setMsg($('#ghMsg'), UP.errorText(err), 'bad');
     }
     showGhState();
   });
   $('#ghClear').addEventListener('click', () => {
-    try { localStorage.removeItem(GH.key); } catch { /* 저장소 접근 불가 */ }
+    UP.setToken('');
     $('#ghToken').value = '';
     setMsg($('#ghMsg'), '이 브라우저에서 열쇠를 지웠습니다.', 'ok');
     showGhState();
@@ -524,36 +502,18 @@ function wireCards() {
   $('#cardReset').addEventListener('click', () => {
     if (!cards.base) { setMsg($('#cardMsg'), '처음 목록을 불러오지 못했습니다.', 'bad'); return; }
     syncFromDom();
-    const kept = [];
-    ['hero', 'scene'].forEach((a) => cards[a].forEach((c) => { if (c.kind !== 'mock') kept.push(c); }));
-    cards.hero = cloneList(cards.base.hero);
-    cards.scene = cloneList(cards.base.scene);
+    const kept = ['hero', 'scene'].flatMap((a) => cards[a]).filter((c) => c.kind !== 'mock').length;
+    ['hero', 'scene'].forEach((a) => { cards[a] = (cards.base[a] || []).map((c, i) => CR.normCard(c, a, i)).filter(Boolean); });
     renderCards();
-    setMsg($('#cardMsg'), kept.length
-      ? `처음 목록(예시 카드)으로 되돌렸습니다. 직접 추가한 카드 ${kept.length}장은 목록에서 빠졌습니다. 저장을 눌러야 반영됩니다.`
+    setMsg($('#cardMsg'), kept
+      ? `처음 목록(예시 카드)으로 되돌렸습니다. 직접 추가한 카드 ${kept}장은 목록에서 빠졌습니다. 저장을 눌러야 반영됩니다.`
       : '처음 목록으로 되돌렸습니다. 저장을 눌러야 홈페이지에 반영됩니다.', 'ok');
   });
   $('#cardAreas').addEventListener('click', onCardClick);
   $('#cardAreas').addEventListener('change', onCardChange);
 }
 
-const cloneList = (l) => (Array.isArray(l) ? l : []).map((c) => Object.assign({}, c));
-
-// 저장된 카드 한 장을 관리 화면에서 쓰는 모양으로 정리합니다(맞지 않는 값은 기본값).
-function normCard(c, area, i) {
-  const kind = CR.KINDS.includes(c && c.kind) ? c.kind : '';
-  if (!kind) return null;
-  const n = {
-    id: String(c.id || '').slice(0, 60), kind, mock: typeof c.mock === 'string' ? c.mock : '',
-    src: typeof c.src === 'string' ? c.src : '', ratio: area === 'hero' ? (CR.ratioOk(c.ratio) ? c.ratio : '45') : '',
-    wide: area === 'scene' && c.wide === true, order: Number.isInteger(c.order) ? c.order : i + 1,
-    published: c.published === true, link: typeof c.link === 'string' ? c.link : '', title: typeof c.title === 'string' ? c.title : ''
-  };
-  if (!n.id) return null;
-  if (kind !== 'mock' && !CR.safeSrc(kind, n.src)) return null;
-  return n;
-}
-const sortCards = (l) => l.map((c, i) => ({ c, i })).sort((a, b) => a.c.order - b.c.order || a.i - b.i).map((x) => x.c);
+const mediaOf = () => ['hero', 'scene'].flatMap((a) => cards[a]).map((c) => c.src).filter((s) => CR.MEDIA_PATH.test(s));
 
 async function loadCards() {
   const { doc, getDoc } = state.api;
@@ -563,9 +523,9 @@ async function loadCards() {
     const saved = snap.exists() ? snap.data() : null;
     const src = saved || cards.base || { hero: [], scene: [] };
     ['hero', 'scene'].forEach((a) => {
-      cards[a] = sortCards((Array.isArray(src[a]) ? src[a] : []).map((c, i) => normCard(c, a, i)).filter(Boolean));
+      cards[a] = CR.sortCards((Array.isArray(src[a]) ? src[a] : []).map((c, i) => CR.normCard(c, a, i)).filter(Boolean));
     });
-    cards.savedMedia = new Set(['hero', 'scene'].flatMap((a) => cards[a]).filter((c) => CR.MEDIA_PATH.test(c.src)).map((c) => c.src));
+    cards.media = mediaOf();
     renderCards();
     $('#cardUpdatedAt').textContent = saved && saved.updatedAt ? `마지막 저장: ${when(saved.updatedAt)}` : '아직 저장한 적이 없습니다. 지금 보이는 목록은 현재 홈페이지 카드입니다.';
   } catch (err) {
@@ -586,7 +546,7 @@ function cardThumb(c) {
   const box = el('div', { class: 'cthumb' });
   if (c.kind === 'mock') {
     box.classList.add('mock');
-    box.appendChild(el('span', { text: MOCK_LABEL[c.mock] || '예시' }));
+    box.appendChild(el('span', { text: CR.MOCK_LABEL[c.mock] || '예시' }));
   } else if (c.kind === 'video') {
     const v = el('video', { muted: '', playsinline: '', preload: 'metadata' });
     v.muted = true;
@@ -605,24 +565,23 @@ function cardRow(c, area) {
   sizeSel.value = area === 'hero' ? c.ratio : (c.wide ? 'w' : 'n');
   const order = el('input', { name: 'order', type: 'number', min: '1', max: '999', step: '1', inputmode: 'numeric', 'aria-label': '순번' });
   order.value = String(c.order);
-  const link = el('input', { name: 'link', type: 'url', maxlength: String(CARD_LIMIT.link), placeholder: c.kind === 'youtube' ? '비워 두면 유튜브 영상으로 이동' : 'https://… (비워 두면 눌러도 이동 안 함)', 'aria-label': '클릭 시 이동할 주소' });
+  const link = el('input', { name: 'link', type: 'url', maxlength: String(CR.LINK_MAX), placeholder: c.kind === 'youtube' ? '비워 두면 유튜브 영상으로 이동' : 'https://… (비워 두면 눌러도 이동 안 함)', 'aria-label': '클릭 시 이동할 주소' });
   link.value = c.link;
-  const title = el('input', { name: 'title', type: 'text', maxlength: String(CARD_LIMIT.title), placeholder: '카드 설명 (선택)', 'aria-label': '카드 설명' });
+  const title = el('input', { name: 'title', type: 'text', maxlength: String(CR.TITLE_MAX), placeholder: '카드 설명 (선택)', 'aria-label': '카드 설명' });
   title.value = c.title;
   const pub = el('button', { type: 'button', class: 'pub' + (c.published ? ' on' : ''), 'data-act': 'pub', 'aria-pressed': String(c.published), text: c.published ? '게시 중' : '정지됨' });
-  const kids = [
+  return el('div', { class: 'card-row' + (c.published ? '' : ' off'), 'data-area': area, 'data-id': c.id }, [
     cardThumb(c),
     el('div', { class: 'cmeta' }, [
-      el('b', { text: KIND_LABEL[c.kind] + (c.kind === 'mock' ? ` · ${MOCK_LABEL[c.mock] || ''}` : '') }),
+      el('b', { text: CR.KIND_LABEL[c.kind] + (c.kind === 'mock' ? ` · ${CR.MOCK_LABEL[c.mock] || ''}` : '') }),
       el('small', { class: 'mute', text: c.kind === 'mock' ? '지금 홈페이지에 있는 예시 카드' : (CR.MEDIA_PATH.test(c.src) ? '직접 올린 파일' : c.src) })
     ]),
     el('label', { class: 'cf cf-n' }, [el('span', { text: '순번' }), order]),
-    el('label', { class: 'cf' }, [el('span', { text: '크기' }), sizeSel]),
-    el('label', { class: 'cf cf-wide' }, [el('span', { text: '클릭 시 이동할 주소' }), link]),
-    el('label', { class: 'cf cf-wide' }, [el('span', { text: '설명' }), title]),
+    el('label', { class: 'cf cf-size' }, [el('span', { text: '크기' }), sizeSel]),
+    el('label', { class: 'cf cf-link' }, [el('span', { text: '클릭 시 이동할 주소' }), link]),
+    el('label', { class: 'cf cf-title' }, [el('span', { text: '설명' }), title]),
     el('div', { class: 'cact' }, [pub].concat(c.kind === 'mock' ? [] : [el('button', { type: 'button', class: 'btn btn-soft btn-sm', 'data-act': 'del', text: '삭제' })]))
-  ];
-  return el('div', { class: 'card-row' + (c.published ? '' : ' off'), 'data-area': area, 'data-id': c.id }, kids);
+  ]);
 }
 
 function renderCards() {
@@ -668,13 +627,12 @@ function syncFromDom() {
   });
 }
 
-function nextOrder(area) { return cards[area].reduce((m, c) => Math.max(m, Number.isInteger(c.order) ? c.order : 0), 0) + 1; }
-const newId = (area) => `${area}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+const nextOrder = (area) => cards[area].reduce((m, c) => Math.max(m, Number.isInteger(c.order) ? c.order : 0), 0) + 1;
 
 function addCard(area, c) {
   syncFromDom();
   if (cards[area].length >= CR.MAX_CARDS) { setMsg($('#cardMsg'), `한 구역에는 카드를 ${CR.MAX_CARDS}장까지 넣을 수 있습니다.`, 'bad'); return false; }
-  cards[area].push(Object.assign({ id: newId(area), mock: '', ratio: area === 'hero' ? '45' : '', wide: false, order: nextOrder(area), published: true, link: '', title: '' }, c));
+  cards[area].push(Object.assign({ id: UP.newId(area), mock: '', ratio: area === 'hero' ? '45' : '', wide: false, order: nextOrder(area), published: true, link: '', title: '' }, c));
   renderCards();
   return true;
 }
@@ -689,7 +647,7 @@ function onCardClick(e) {
   if (!b) return;
   const act = b.dataset.act;
   if (act === 'pick') {
-    if (!ghToken()) { setMsg($('#cardMsg'), '파일을 올리려면 먼저 위의 "업로드 열쇠" 칸에 GitHub 열쇠를 넣어 주세요.', 'bad'); $('#ghToken').focus(); return; }
+    if (!UP.token()) { setMsg($('#cardMsg'), '파일을 올리려면 먼저 위의 "업로드 열쇠" 칸에 GitHub 열쇠를 넣어 주세요.', 'bad'); $('#ghToken').focus(); return; }
     $(`[data-file="${b.dataset.area}"]`).click();
   } else if (act === 'addurl') {
     const area = b.dataset.area;
@@ -697,7 +655,7 @@ function onCardClick(e) {
     const u = input.value.trim();
     const kind = CR.guessKind(u);
     if (!kind || !CR.safeSrc(kind, u)) { setMsg($('#cardMsg'), 'https:// 로 시작하는 이미지 주소, .mp4 동영상 주소, 유튜브 링크를 넣어 주세요.', 'bad'); input.focus(); return; }
-    if (addCard(area, { kind, src: u })) setMsg($('#cardMsg'), `${KIND_LABEL[kind]} 카드를 추가했습니다. 저장을 눌러야 홈페이지에 반영됩니다.`, 'ok');
+    if (addCard(area, { kind, src: u })) { input.value = ''; setMsg($('#cardMsg'), `${CR.KIND_LABEL[kind]} 카드를 추가했습니다. 저장을 눌러야 홈페이지에 반영됩니다.`, 'ok'); }
   } else if (act === 'pub') {
     const row = b.closest('.card-row');
     const c = cards[row.dataset.area].find((x) => x.id === row.dataset.id);
@@ -716,50 +674,20 @@ function onCardClick(e) {
   }
 }
 
-// 이미지는 긴 변 1600px 이하 webp 로 줄여서 올립니다(움직이는 gif 는 그대로).
-async function shrinkImage(file) {
-  if (file.type === 'image/gif') return { blob: file, ext: 'gif' };
-  const bmp = await createImageBitmap(file);
-  const k = Math.min(1, CARD_LIMIT.edge / Math.max(bmp.width, bmp.height));
-  const cv = document.createElement('canvas');
-  cv.width = Math.round(bmp.width * k); cv.height = Math.round(bmp.height * k);
-  cv.getContext('2d').drawImage(bmp, 0, 0, cv.width, cv.height);
-  bmp.close && bmp.close();
-  const blob = await new Promise((res) => cv.toBlob(res, 'image/webp', 0.85));
-  if (!blob) throw new Error('encode failed');
-  return { blob, ext: blob.type === 'image/webp' ? 'webp' : 'png' };
-}
-
-async function toBase64(blob) {
-  const bytes = new Uint8Array(await blob.arrayBuffer());
-  let bin = '';
-  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
-  return btoa(bin);
-}
-
 async function uploadCard(area, file) {
-  const isVideo = /^video\/(mp4|webm)$/.test(file.type);
-  const isImage = /^image\/(webp|jpeg|png|gif)$/.test(file.type);
-  if (!isVideo && !isImage) { setMsg($('#cardMsg'), '이미지(jpg·png·webp·gif) 또는 동영상(mp4·webm) 파일만 올릴 수 있습니다.', 'bad'); return; }
-  if (isVideo && file.size > CARD_LIMIT.video) { setMsg($('#cardMsg'), '동영상은 50MB 이하만 올릴 수 있습니다. 길이를 줄이거나 화질을 낮춰 다시 올려 주세요.', 'bad'); return; }
-  if (isImage && file.size > CARD_LIMIT.imageIn) { setMsg($('#cardMsg'), '이미지는 30MB 이하만 올릴 수 있습니다.', 'bad'); return; }
   if (cards[area].length >= CR.MAX_CARDS) { setMsg($('#cardMsg'), `한 구역에는 카드를 ${CR.MAX_CARDS}장까지 넣을 수 있습니다.`, 'bad'); return; }
   cards.busy++;
   $('#cardSave').disabled = true;
-  setMsg($('#cardMsg'), isVideo ? '동영상을 올리는 중입니다. 크기에 따라 1분 정도 걸릴 수 있습니다…' : '이미지를 줄이고 올리는 중입니다…');
+  setMsg($('#cardMsg'), /^video\//.test(file.type) ? '동영상을 올리는 중입니다. 크기에 따라 1분 정도 걸릴 수 있습니다…' : '이미지를 줄이고 올리는 중입니다…');
   try {
-    const out = isVideo ? { blob: file, ext: file.type === 'video/webm' ? 'webm' : 'mp4' } : await shrinkImage(file);
-    if (!isVideo && out.blob.size > CARD_LIMIT.imageOut) throw Object.assign(new Error('too big'), { local: '이미지를 줄여도 5MB가 넘습니다. 더 작은 이미지로 올려 주세요.' });
-    const id = newId(area);
-    const path = `${CR.MEDIA_DIR}${id}.${out.ext}`;
-    await gh('PUT', `/contents/${path}`, { message: `슬라이드 카드 파일 추가 (${path})`, content: await toBase64(out.blob), branch: GH.branch });
-    cards.sessionMedia.add(path);
-    cards.previews.set(path, URL.createObjectURL(out.blob));
-    addCard(area, { id, kind: isVideo ? 'video' : 'image', src: path });
+    const r = await UP.upload(area, file);
+    cards.media.push(r.path);
+    cards.previews.set(r.path, r.preview);
+    addCard(area, { id: r.id, kind: r.kind, src: r.path });
     setMsg($('#cardMsg'), '파일을 올렸습니다. 저장을 누르면 1~2분 뒤 홈페이지에 보입니다.', 'ok');
   } catch (err) {
     console.warn('[manage] upload card', err);
-    setMsg($('#cardMsg'), err.local || (err.status ? ghError(err) : '파일을 처리하지 못했습니다. 다른 파일로 다시 시도해 주세요.'), 'bad');
+    setMsg($('#cardMsg'), UP.errorText(err), 'bad');
   }
   cards.busy--;
   $('#cardSave').disabled = cards.busy > 0;
@@ -769,13 +697,7 @@ function validateCards() {
   const errs = [];
   CARD_AREAS.forEach(([area, name]) => {
     if (cards[area].length > CR.MAX_CARDS) errs.push(`${name}: 카드는 ${CR.MAX_CARDS}장까지입니다.`);
-    cards[area].forEach((c, i) => {
-      const label = `${name} ${i + 1}번째 카드`;
-      if (!Number.isInteger(c.order) || c.order < 1 || c.order > 999) errs.push(`${label}: 순번은 1~999 사이 숫자로 넣어 주세요.`);
-      if (c.link && !CR.safeLink(c.link)) errs.push(`${label}: 클릭 주소는 https:// 로 시작하는 주소(또는 #contact 같은 홈페이지 안 위치)로 넣어 주세요.`);
-      if (c.title.length > CARD_LIMIT.title) errs.push(`${label}: 설명은 ${CARD_LIMIT.title}자 이하로 써 주세요.`);
-      if (area === 'hero' && !CR.ratioOk(c.ratio)) errs.push(`${label}: 크기를 다시 골라 주세요.`);
-    });
+    cards[area].forEach((c, i) => { const e = CR.checkCard(c, area); if (e) errs.push(`${name} ${i + 1}번째 카드: ${e}`); });
   });
   return errs;
 }
@@ -788,16 +710,11 @@ async function saveCards() {
   const btn = $('#cardSave');
   btn.disabled = true;
   setMsg($('#cardMsg'), '저장하는 중입니다…');
-  const pack = (a) => sortCards(cards[a]).map((c) => ({
-    id: c.id, kind: c.kind, mock: c.kind === 'mock' ? c.mock : '', src: c.kind === 'mock' ? '' : c.src,
-    ratio: a === 'hero' ? c.ratio : '', wide: a === 'scene' ? c.wide : false, order: c.order,
-    published: c.published, link: c.link, title: c.title
-  }));
   try {
     const { doc, setDoc, serverTimestamp } = state.api;
-    const data = { hero: pack('hero'), scene: pack('scene') };
+    const data = { hero: CR.sortCards(cards.hero).map((c) => CR.packCard(c, 'hero')), scene: CR.sortCards(cards.scene).map((c) => CR.packCard(c, 'scene')) };
     await setDoc(doc(state.db, 'site', 'cards'), { ...data, updatedAt: serverTimestamp() });
-    ['hero', 'scene'].forEach((a) => { cards[a] = sortCards(cards[a]); });
+    ['hero', 'scene'].forEach((a) => { cards[a] = CR.sortCards(cards[a]); });
     renderCards();
     $('#cardUpdatedAt').textContent = `마지막 저장: ${new Date().toLocaleString('ko-KR')}`;
     const msg = await removeUnusedMedia(data);
@@ -813,20 +730,11 @@ async function saveCards() {
 
 // 저장한 목록에서 빠진 "직접 올린 파일"을 저장소에서 지웁니다. 실패해도 홈페이지에는 영향이 없습니다.
 async function removeUnusedMedia(data) {
-  const used = new Set(data.hero.concat(data.scene).map((c) => c.src).filter((s) => CR.MEDIA_PATH.test(s)));
-  const gone = [...new Set([...cards.savedMedia, ...cards.sessionMedia])].filter((p) => !used.has(p));
-  cards.savedMedia = used;
-  cards.sessionMedia = new Set();
+  const gone = UP.unusedMedia(cards.media, data);
+  cards.media = mediaOf();
   if (!gone.length) return '';
-  if (!ghToken()) return ` (지운 카드의 파일 ${gone.length}개는 열쇠가 없어 저장소에 남아 있습니다.)`;
-  let fail = 0;
-  for (const p of gone) {
-    try {
-      const meta = await gh('GET', `/contents/${p}?ref=${GH.branch}`);
-      await gh('DELETE', `/contents/${p}`, { message: `슬라이드 카드 파일 삭제 (${p})`, sha: meta.sha, branch: GH.branch });
-    } catch (err) {
-      if (err.status !== 404) { fail++; cards.savedMedia.add(p); console.warn('[manage] remove media', p, err); }
-    }
-  }
-  return fail ? ` (지운 카드의 파일 ${fail}개는 저장소에서 지우지 못했습니다. 다음 저장 때 다시 지웁니다.)` : '';
+  if (!UP.token()) { cards.media.push(...gone); return ` (지운 카드의 파일 ${gone.length}개는 열쇠가 없어 저장소에 남아 있습니다.)`; }
+  const failed = await UP.remove(gone);
+  cards.media.push(...failed);
+  return failed.length ? ` (지운 카드의 파일 ${failed.length}개는 저장소에서 지우지 못했습니다. 다음 저장 때 다시 지웁니다.)` : '';
 }
