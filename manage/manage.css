@@ -105,3 +105,40 @@ button, input, select { font: inherit; color: inherit; }
 .faq-row { display: grid; gap: 8px; padding: 12px 0; border-top: 1px dashed var(--line); justify-items: start; }
 .faq-row .f { width: 100%; }
 .sticky-save { position: sticky; bottom: 0; background: var(--white); padding: 12px 0; border-top: 1px solid var(--line); z-index: 2; }
+
+/* 슬라이드 카드 */
+.card-form { max-width: 1100px; }
+.gh-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.gh-row input, .cadd-url input, .cf input, .cf select { min-height: 44px; padding: 8px 12px; border-radius: 12px; border: 1.5px solid #E4E1EC; background: #FBFAFF; font-size: 15px; }
+.gh-row input { flex: 1 1 320px; }
+.gh-row input:focus, .cadd-url input:focus, .cf input:focus, .cf select:focus { outline: none; border-color: var(--ink); background: var(--white); }
+.ccount { font-weight: 700; font-size: 14px; }
+.card-list { display: grid; gap: 10px; }
+.card-row { display: grid; grid-template-columns: 96px minmax(140px, 1fr) 80px 150px; grid-template-areas: "th meta n size" "th link link link" "th title title act"; gap: 8px 12px; align-items: end; padding: 12px; border-radius: 16px; border: 1.5px solid var(--line); background: var(--white); }
+.card-row.off { background: var(--soft); }
+.card-row.off .cthumb { opacity: .45; filter: grayscale(1); }
+.cthumb { grid-area: th; position: relative; align-self: start; width: 96px; height: 120px; border-radius: 12px; overflow: hidden; background: #0d1020; }
+.cthumb img, .cthumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cthumb.mock { display: grid; place-items: center; padding: 8px; text-align: center; background: linear-gradient(150deg, var(--lav), var(--sky)); font-size: 12px; font-weight: 800; }
+.cplay { position: absolute; left: 50%; top: 50%; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; background: rgba(0, 0, 0, .6); }
+.cplay::after { content: ""; position: absolute; left: 12px; top: 9px; border-left: 9px solid #fff; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+.cmeta { grid-area: meta; display: grid; gap: 2px; align-self: center; min-width: 0; }
+.cmeta small { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cf { display: grid; gap: 4px; min-width: 0; }
+.cf span { font-size: 12px; font-weight: 700; color: var(--mute); }
+.cf input, .cf select { width: 100%; }
+.cf-n { grid-area: n; }
+.card-row > .cf:nth-of-type(2) { grid-area: size; }
+.card-row > .cf-wide:nth-of-type(3) { grid-area: link; }
+.card-row > .cf-wide:nth-of-type(4) { grid-area: title; }
+.cact { grid-area: act; display: flex; gap: 6px; justify-content: flex-end; }
+.pub { min-height: 36px; padding: 6px 12px; border: 0; border-radius: 10px; font-weight: 800; font-size: 13px; cursor: pointer; background: #E4E1EC; color: var(--mute); }
+.pub.on { background: var(--lime); color: var(--ink); }
+.cadd { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.cadd-url { display: flex; flex: 1 1 380px; gap: 8px; }
+.cadd-url input { flex: 1; min-width: 0; }
+@media (max-width: 760px) {
+  .card-row { grid-template-columns: 84px 1fr 1fr; grid-template-areas: "th meta meta" "th n size" "link link link" "title title title" "act act act"; }
+  .cthumb { width: 84px; height: 104px; }
+  .cadd-url { flex-basis: 100%; }
+}

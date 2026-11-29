@@ -36,7 +36,8 @@ const fbCfg = fs.readFileSync(path.join(ROOT, 'assets', 'firebase-config.js'), '
 const fbOn = ['apiKey', 'projectId', 'appId'].every((k) => new RegExp(k + "\\s*:\\s*'[^']+'").test(fbCfg));
 // site-settings.js: 관리자(/manage)에서 저장한 연락처·사업자 정보를 홈페이지에 바로 반영합니다.
 // site-content.js: 관리자에서 고친 홈페이지 문구(첫 화면·소개·서비스·약속·질문)를 바로 반영합니다.
-const FB_TAGS = '<script src="assets/firebase-config.js"></script>\n<script type="module" src="assets/firebase-inquiry.js"></script>\n<script src="assets/site-settings.js" defer></script>\n<script src="assets/site-content.js" defer></script>\n';
+// site-cards.js: 관리자 "슬라이드 카드"에서 정한 카드(순번·크기·주소·게시/정지)로 카드 벽과 시안 띠를 다시 채웁니다.
+const FB_TAGS = '<script src="assets/firebase-config.js"></script>\n<script type="module" src="assets/firebase-inquiry.js"></script>\n<script src="assets/site-settings.js" defer></script>\n<script src="assets/site-content.js" defer></script>\n<script src="assets/card-rules.js" defer></script>\n<script src="assets/site-cards.js" defer></script>\n';
 let html = relative(renderIndex(tpl('index.template.html'), site, SITE_URL, { static: true, firebase: fbOn }).replace('__FORMTOKEN__', ''));
 if (fbOn) html = html.replace('</body>', FB_TAGS + '</body>');
 if (/\{\{\w+\}\}/.test(html)) throw new Error('빌드 실패: 채워지지 않은 자리표시({{…}})가 남았습니다.');
@@ -56,6 +57,18 @@ out('robots.txt', `User-agent: *\nAllow: /\nDisallow: /manage/\nSitemap: ${SITE_
 out('llms.txt', renderLlmsTxt(site, SITE_URL));
 // 관리자 "홈페이지 문구" 편집 화면의 처음 값(빌드 당시 홈페이지에 들어간 문구).
 out('assets/site-content.json', JSON.stringify(editableContent(site), null, 1) + '\n');
+// 관리자 "슬라이드 카드" 탭의 처음 목록: 지금 홈페이지에 들어간 예시 모형 카드(첫 화면 카드 벽·업종별 시안 띠).
+// 같은 카드가 반복 재생용으로 두 번 들어 있으므로 data-slot 기준으로 한 번씩만 넣습니다.
+const FRAG = JSON.parse(tpl('partials/home-fragments.json'));
+const cardList = (fragment, area) => {
+  const seen = new Map();
+  for (const m of fragment.matchAll(/<div class="mc (m-[a-z]+)( ar-([0-9]+))?[^"]*" data-slot="([a-z0-9-]+)"/g)) {
+    if (!seen.has(m[4])) seen.set(m[4], { id: m[4], kind: 'mock', mock: m[1], ratio: area === 'hero' ? (m[3] || '45') : '', wide: false, published: true, link: '', title: '', src: '' });
+  }
+  if (!seen.size) throw new Error(`빌드 실패: ${area} 예시 카드를 찾지 못했습니다.`);
+  return [...seen.values()].map((c, i) => Object.assign(c, { order: i + 1 }));
+};
+out('assets/site-cards-default.json', JSON.stringify({ hero: cardList(FRAG.wall, 'hero'), scene: cardList(FRAG.scene, 'scene') }, null, 1) + '\n');
 
 let last = new Date().toISOString().slice(0, 10);
 try {

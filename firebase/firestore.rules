@@ -109,6 +109,23 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // 슬라이드 카드(관리자 "슬라이드 카드" 탭): 누구나 읽기, 관리자만 저장.
+    // 카드 한 장 안의 값(주소 형식 등)은 규칙으로 검사할 수 없어 관리자 화면과 홈페이지(card-rules.js)가 함께 검사합니다.
+    function isValidCards() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['hero', 'scene', 'updatedAt'])
+        && d.updatedAt == request.time
+        && (!('hero' in d) || (d.hero is list && d.hero.size() <= 40))
+        && (!('scene' in d) || (d.scene is list && d.scene.size() <= 40));
+    }
+
+    match /site/cards {
+      allow get: if true;
+      allow list: if false;
+      allow create, update: if isAdmin() && isValidCards();
+      allow delete: if false;
+    }
+
     // 그 밖의 모든 경로는 거부합니다.
     match /{document=**} {
       allow read, write: if false;
