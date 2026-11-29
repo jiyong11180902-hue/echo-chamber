@@ -64,7 +64,6 @@ function reviewCard(r, i, n, toneOf) {
 // opts.static: GitHub Pages 같은 정적 호스팅용. 서버가 없으므로 기본은 상담 신청서 대신 안내 카드만 보여 줍니다.
 // opts.firebase: 정적 호스팅이어도 Firebase(Firestore) 설정이 채워져 있으면 신청서를 보여 주고 Firestore로 접수합니다.
 const FRAG = require('./partials/home-fragments.json');
-const PROMISE_EB = ['RESEARCH FIRST', 'NO INFLATED CLAIMS', 'RULES BEFORE LAUNCH'];
 
 // 관리자(/manage)의 "홈페이지 문구" 편집 대상. 홈페이지는 빌드 때 이 값으로 그리고,
 // 관리자에서 저장한 값(Firestore site/content)이 있으면 assets/site-content.js 가 화면에서 바로 바꿉니다.
@@ -93,86 +92,102 @@ function renderBody(d, opts = {}) {
   const sv = allSv.filter((x) => x.published);
   const ed = editableContent(d);
 
-  const navItems = [['소개', '#about'], ['서비스', '#services'], ['업종', '#work'], ['일하는 방식', '#promise'], ['자주 묻는 질문', '#faq']];
+  const navItems = [['소개', '#about'], ['서비스', '#services'], ['일하는 방식', '#how'], ['업종', '#work'], ['자주 묻는 질문', '#faq']];
   const header = `<a class="skip" href="#main">본문 바로가기</a>
 <header class="nav" id="nav"><div class="in">
   <a class="logo" href="#top" aria-label="에코챔버 echo-chamber 처음으로">${upImg(s.logo) ? `<img src="${esc(s.logo)}" alt="" width="30" height="30">` : `<span class="logo-mark">${MARK('mark')}</span>`}echo-chamber</a>
   <nav class="menu" id="menu" aria-label="주 메뉴">${navItems.map(([t, h]) => `<a href="${h}">${t}</a>`).join('')}</nav>
-  <a class="cta" href="#contact">상담 신청</a>
+  <a class="cta" href="#contact">상담 신청 <span aria-hidden="true">→</span></a>
   <button class="burger" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="메뉴 열기"><i></i><i></i><i></i></button>
 </div></header>`;
 
-  // 첫 화면: 페이지 대표 제목(h1)은 검색용 한글 문장, 큰 영문 3줄은 장식(화면 낭독기에는 숨김)
+  // v4(2026-11-29): 밝은 종이색 첫 화면 + 한글 큰 문장 + 퍼져 나가는 울림 원(에코챔버 콘셉트).
+  // 페이지 대표 제목(h1)은 검색용 한글 문장, 큰 한글 문장은 장식(화면 낭독기에는 숨김).
+  const industries = ((c.industries && c.industries.items) || []).map((x) => (typeof x === 'string' ? x : x.name)).filter(Boolean);
+  const inds = (industries.length ? industries : ['분양·부동산', '이커머스·쇼핑몰', '병원·의원']).slice(0, 3);
+  const stepsN = c.process && c.process.steps ? c.process.steps.length : 6;
   const hero = `<section class="hero" id="top">
- <div class="in">
+ <div class="wrap hero-in">
   <div class="hcopy">
-   <div class="eyebrow" data-enter style="--i:0"><span class="ln"></span><span class="tx">AD AGENCY · BRAND TO PERFORMANCE</span><span class="status">상담 접수 중</span></div>
-   <h1 class="hco" data-enter style="--i:1">광고대행사 에코챔버 echo-chamber</h1>
-   <p class="hco-sub" data-enter style="--i:1">브랜딩 · 퍼포먼스 광고 · 숏폼 영상 · 웹 · 검색 최적화</p>
-   <p class="h1" aria-hidden="true" data-enter style="--i:2"><span class="l1">Amplify</span><span class="l2">Your Message &amp;</span><span class="l3 gt">Echo Clearly</span></p>
-   <p class="hp" data-enter style="--i:3"><b data-edit="heroLead">${esc(ed.heroLead)}</b> <span data-edit="heroSub">${esc(ed.heroSub)}</span></p>
-   <div class="stats" data-enter style="--i:4">
-    <div class="stat"><b>${sv.length}</b><span>서비스</span></div>
-    <div class="stat"><b>${(c.process && c.process.steps ? c.process.steps.length : 6)}<small>단계</small></b><span>진행 순서</span></div>
-    <div class="stat"><b>${((c.industries && c.industries.items) || []).length || 3}</b><span>주력 업종</span></div>
-   </div>
-   <div class="hero-ctas" data-enter style="--i:5"><a class="btn-w" href="#contact" data-edit="heroPrimary">${esc(ed.heroPrimary)}</a><a class="btn-g" href="#services" data-edit="heroSecondary">${esc(ed.heroSecondary)}</a></div>
+   <h1 class="hco" data-enter style="--i:0"><span class="dot" aria-hidden="true"></span>광고대행사 에코챔버 echo-chamber</h1>
+   <p class="hbig" aria-hidden="true" data-enter style="--i:1">작게 말해도<br><em>멀리 울리게.</em></p>
+   <p class="hp" data-enter style="--i:2"><b data-edit="heroLead">${esc(ed.heroLead)}</b> <span data-edit="heroSub">${esc(ed.heroSub)}</span></p>
+   <div class="hero-ctas" data-enter style="--i:3"><a class="btn-ink" href="#contact" data-edit="heroPrimary">${esc(ed.heroPrimary)}</a><a class="btn-line" href="#services" data-edit="heroSecondary">${esc(ed.heroSecondary)}</a></div>
   </div>
-  <div class="wallbox">
-   ${FRAG.wall}
-   ${FRAG.chips}
+  <div class="echo" aria-hidden="true">
+   <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span><span class="ring r4"></span>
+   <span class="core">${MARK('mark')}</span>
+   ${inds.map((t, i) => `<span class="tag t${i + 1}">${esc(t)}</span>`).join('')}
   </div>
  </div>
- <div class="scrollhint" aria-hidden="true">SCROLL</div>
- <button class="pause" id="pause" type="button" aria-pressed="false">움직임 멈춤</button>
+ <div class="wrap">
+  <ul class="facts" data-enter style="--i:4">
+   <li><b>${sv.length}</b><span>맡길 수 있는 서비스</span></li>
+   <li><b>${stepsN}단계</b><span>같은 순서로 진행</span></li>
+   <li><b>${inds.length}</b><span>주력 업종</span></li>
+   <li><b>고객 명의</b><span>광고 계정·결제수단</span></li>
+  </ul>
+ </div>
 </section>`;
 
-  const rail = `<div class="rail" aria-label="에코챔버 서비스">
- <div class="rail-lab"><b>ECHO-CHAMBER</b> SERVICES <span>· 기획부터 영상, 웹, 광고 운영까지 한 팀이 책임집니다</span></div>
- ${FRAG.strips}
-</div>`;
+  // 작업 예시 카드: 두 줄이 반대 방향으로 옆으로 흐릅니다(관리자 "슬라이드 카드"·편집 모드가 이 줄을 다시 채웁니다).
+  const mocks = (FRAG.wall.match(/<div class="mc [^"]*" data-slot="[^"]+">[\s\S]*?<span class="ex">예시<\/span><\/div>/g) || []);
+  const uniq = [...new Map(mocks.map((m) => [m.match(/data-slot="([^"]+)"/)[1], m])).values()];
+  const half = Math.ceil(uniq.length / 2);
+  // 넓은 화면에서도 줄이 끊기지 않게 한 묶음을 12장 이상으로 채운 뒤, 흐름 반복용으로 한 번 더 붙입니다.
+  const fill = (l) => { let r = l.slice(); while (l.length && r.length < 12) r = r.concat(l); return r; };
+  const row = (list, cls) => { const f = fill(list).join(''); return `<div class="col${cls}" aria-hidden="true">${f}${f}</div>`; };
+  const works = `<section class="works" aria-label="광고 시안 예시">
+ <div class="wrap works-head">
+  <div><span class="kicker">작업 예시</span><h2 class="h2">업종에 맞춰 만드는 광고 시안</h2></div>
+  <button class="pause" id="pause" type="button" aria-pressed="false">움직임 멈춤</button>
+ </div>
+ <div class="wallbox"><div class="wall">${row(uniq.slice(0, half), '')}${row(uniq.slice(half), ' rev')}</div></div>
+</section>`;
 
-  const about = `<section class="sec about" id="about"><div class="wrap g">
- <div>
-  <span class="label">ABOUT ECHO-CHAMBER</span>
-  <h2 class="h2">소리를 먼저<br>울려 보는 방,<br><span class="gt">에코챔버</span></h2>
-  <p class="d" data-edit="aboutP1"${ed.aboutP1 ? '' : ' hidden'}>${esc(ed.aboutP1)}</p>
-  <p class="d" data-edit="aboutP2"${ed.aboutP2 ? '' : ' hidden'}>${esc(ed.aboutP2)}</p>
+  const about = `<section class="sec about" id="about"><div class="wrap">
+ <div class="ab">
+  <div><span class="kicker">회사 소개</span><h2 class="h2">소리를 먼저 울려 보는 방,<br>에코챔버</h2></div>
+  <div class="ab-body">
+   <p class="d" data-edit="aboutP1"${ed.aboutP1 ? '' : ' hidden'}>${esc(ed.aboutP1)}</p>
+   <p class="d" data-edit="aboutP2"${ed.aboutP2 ? '' : ' hidden'}>${esc(ed.aboutP2)}</p>
+  </div>
  </div>
  ${FRAG.pcards}
 </div></section>`;
 
-  const svCards = sv.map((x, i) => `<article class="sc" data-svc="${esc(x.id)}"><span class="n">${pad(i + 1)}</span><div class="ic">${FRAG.icons[i] || FRAG.icons[0]}</div><h3 data-f="name">${esc(x.name)}</h3><p data-f="summary">${esc(x.summary)}</p><ul class="tags" data-f="tags">${(x.highlights || []).map((h) => `<li>${esc(h)}</li>`).join('')}</ul><a class="sc-link" href="#contact" data-service="${esc(x.id)}">이 일로 상담 신청</a></article>`).join('');
-  const services = `<section class="services" id="services"><div class="wrap">
- <div class="top"><div><span class="label">WHAT WE DO</span><h2 class="h2">${esc(c.services.title)}</h2></div><p>${esc(c.services.note)}</p></div>
- <div class="panel"><div class="sg">${svCards}<article class="sc end"><div><span class="n" style="color:#6b7280">+</span><h3 style="margin-top:16px">필요한 일만 골라<br>맡기셔도 됩니다</h3><p style="margin-top:10px">${esc(c.services.intro)}</p></div><a class="cta" href="#contact">상담 신청</a></article></div></div>
+  const channels = ['네이버 검색광고', '메타 광고', '유튜브', '인스타그램', '구글 광고', '네이버 블로그', '워드프레스'];
+  const svRows = sv.map((x, i) => `<article class="sc" data-svc="${esc(x.id)}"><span class="n">${pad(i + 1)}</span><h3 data-f="name">${esc(x.name)}</h3><div class="sc-body"><p data-f="summary">${esc(x.summary)}</p><ul class="tags" data-f="tags">${(x.highlights || []).map((h) => `<li>${esc(h)}</li>`).join('')}</ul></div><a class="sc-link" href="#contact" data-service="${esc(x.id)}">상담 신청 <span aria-hidden="true">→</span></a></article>`).join('');
+  const services = `<section class="sec services" id="services"><div class="wrap">
+ <div class="head"><div><span class="kicker">서비스</span><h2 class="h2">${esc(c.services.title)}</h2></div><p>${esc(c.services.intro)}</p></div>
+ <div class="sv-list">${svRows}</div>
+ <p class="sv-note">${esc(c.services.note)}</p>
+ <div class="channels"><span>다루는 매체</span><ul>${channels.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>
 </div></section>`;
 
+  const steps = (c.process && c.process.steps) || [];
   const promises = ((c.about && c.about.promises) || []).slice(0, 3);
-  const promise = `<section class="promise" id="promise"><div class="wrap">
- <div class="head"><span class="label">OUR PROMISE</span><h2 class="h2">맡기기 전에 드리는 약속</h2></div>
- <div class="pg">${promises.map((p, i) => `<div class="pi" data-promise="${i}"><span class="num" aria-hidden="true">${pad(i + 1)}</span><div class="eb">${PROMISE_EB[i] || ''}</div><h3 data-f="title">${esc(p.title)}</h3><p data-f="text">${esc(p.text)}</p></div>`).join('')}</div>
+  const how = `<section class="sec how" id="how"><div class="wrap">
+ <div class="head"><div><span class="kicker">일하는 방식</span><h2 class="h2">${esc((c.process && c.process.title) || '진행 순서')}</h2></div><p>${esc((c.process && c.process.intro) || '')}</p></div>
+ <ol class="steps">${steps.map((st, i) => `<li><span class="sn">${i + 1}</span><h3>${esc(st.name)}</h3><p>${esc(st.work)}</p>${st.gets ? `<small>받으시는 것 · ${esc(st.gets)}</small>` : ''}</li>`).join('')}</ol>
+ <div class="pr" id="promise">
+  <h3 class="pr-t">맡기기 전에 드리는 약속</h3>
+  <div class="pg">${promises.map((p, i) => `<div class="pi" data-promise="${i}"><span class="ck" aria-hidden="true"></span><div><h4 data-f="title">${esc(p.title)}</h4><p data-f="text">${esc(p.text)}</p></div></div>`).join('')}</div>
+ </div>
 </div></section>`;
 
-  const scene = `<div class="scene" id="work" aria-label="업종별 광고 시안 예시">
- <div class="rail-lab"><b>INDUSTRIES</b> 분양·부동산 · 이커머스·쇼핑몰 · 병원·의원 <span>· 업종별 광고 시안 예시</span></div>
+  const scene = `<section class="scene" id="work" aria-label="업종별 광고 시안 예시">
+ <div class="wrap scene-head"><span class="kicker">주력 업종</span><h2 class="h2">${inds.map(esc).join(' · ')}</h2><p>업종마다 고객이 묻는 것과 광고 규정이 다릅니다. 업종에 맞춘 시안 예시입니다.</p></div>
  ${FRAG.scene}
-</div>`;
+</section>`;
 
-  const why = `<section class="why"><div class="wm" aria-hidden="true">WHY</div><div class="wrap in">
- <span class="label">WHY ECHO-CHAMBER</span>
- <h2 class="h2">에코챔버에 맡기는 이유</h2>
+  const why = `<section class="sec why"><div class="wrap">
+ <div class="head"><div><span class="kicker">맡기는 이유</span><h2 class="h2">에코챔버에 맡기면<br>이렇게 다릅니다</h2></div></div>
  ${FRAG.why}
 </div></section>`;
 
-  const glance = `<section class="sec glance"><div class="wrap">
- <div class="top"><div><span class="label">AT A GLANCE</span><h2 class="h2">광고대행사 에코챔버<br>한눈에 보기</h2></div>
- <p>에코챔버는 분양·부동산, 이커머스, 병원 광고를 주력으로 하는 광고대행사입니다. 맡길 수 있는 일과 맡지 않는 일, 진행 순서를 한곳에 모았습니다.</p></div>
- ${FRAG.glance}
-</div></section>`;
-
-  const faq = `<section class="sec faq" id="faq"><div class="wrap g">
- <div><span class="label">FAQ</span><h2 class="h2">광고대행사 선택 전<br>자주 묻는 질문</h2></div>
+  const faq = `<section class="sec faq" id="faq"><div class="wrap narrow">
+ <div class="head center"><span class="kicker">자주 묻는 질문</span><h2 class="h2">광고대행사를 고르기 전에<br>많이 묻는 것들</h2></div>
  <div data-edit-faq>${c.faq.items.map((f, i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(f.q)}<i aria-hidden="true"></i></summary><p>${esc(f.a)}</p></details>`).join('')}</div>
 </div></section>`;
 
@@ -222,8 +237,8 @@ function renderBody(d, opts = {}) {
     : `<div class="form card static-note"><h3>상담은 이렇게 진행됩니다</h3><p>${esc(staticNote)}</p><p class="static-sub">남겨 주신 문의는 영업일 기준 2일 안에 답변드립니다.</p></div>`;
 
   const contact = `<section class="ctas" id="contact"><div class="wrap">
- <span class="label">GET STARTED</span>
- <h2><span>프로젝트 이야기를</span><span class="gt">먼저 들려 주세요</span></h2>
+ <span class="kicker">상담 신청</span>
+ <h2 class="h2">프로젝트 이야기를<br>먼저 들려 주세요</h2>
  <p data-edit="ctaIntro">${esc(ed.ctaIntro)}</p>
  <div class="ct-grid">
   <div class="ct-side">
@@ -250,14 +265,14 @@ function renderBody(d, opts = {}) {
   const footer = `<footer class="foot"><div class="wrap">
  <div class="fg">
   <div><a class="logo" href="#top"><span class="logo-mark">${MARK('mark')}</span>echo-chamber</a><p class="tagline">${esc(s.slogan)}</p></div>
-  <div><h4>SERVICE</h4><ul><li><a href="#services">서비스 ${sv.length}개</a></li><li><a href="#promise">일하는 방식</a></li><li><a href="#work">업종별 시안</a></li></ul></div>
-  <div><h4>COMPANY</h4><ul><li><a href="#about">회사 소개</a></li><li><a href="#faq">자주 묻는 질문</a></li></ul></div>
-  <div><h4>CONTACT</h4><ul><li><a href="#contact">프로젝트 상담 신청</a></li></ul><ul class="foot-contact" data-foot-slot>${footContact}</ul></div>
+  <div><h4>서비스</h4><ul><li><a href="#services">서비스 ${sv.length}개</a></li><li><a href="#how">일하는 방식</a></li><li><a href="#work">주력 업종</a></li></ul></div>
+  <div><h4>회사</h4><ul><li><a href="#about">회사 소개</a></li><li><a href="#faq">자주 묻는 질문</a></li></ul></div>
+  <div><h4>연락</h4><ul><li><a href="#contact">프로젝트 상담 신청</a></li></ul><ul class="foot-contact" data-foot-slot>${footContact}</ul></div>
  </div>
  <div class="fb"><span data-biz-slot>${biz}</span><span>© 2026 echo-chamber. All rights reserved.</span><span>화면의 광고 카드는 예시 모형이며 실제 작업물이 아닙니다.</span></div>
 </div></footer>`;
 
-  return `${header}<main id="main">${hero}${rail}${about}${services}${FRAG.media}${promise}${scene}${why}${glance}${faq}${contact}</main>${footer}`;
+  return `${header}<main id="main">${hero}${works}${about}${services}${how}${scene}${why}${faq}${contact}</main>${footer}`;
 }
 
 // 검색엔진 소유 확인 태그(값은 어드민에서 입력). 값이 없으면 태그를 내보내지 않습니다.

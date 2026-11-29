@@ -187,7 +187,7 @@
     var ok = items.filter(usable);
     if (!ok.length && !editing) { wallbox.hidden = true; return; }
     wallbox.hidden = false;
-    var parts = spread(ok, cols.length, 4);
+    var parts = spread(ok, cols.length, 10); // 옆으로 흐르는 줄이라 화면 너비보다 길게(줄마다 최소 10장)
     Array.prototype.forEach.call(cols, function (col, i) { refill(col, parts[i], 'hero'); });
   }
 
@@ -200,7 +200,7 @@
     scene.hidden = false;
     // 카드가 적으면(3장 이하) 한 줄로만 흐르게 합니다.
     var useRows = ok.length <= 3 ? 1 : rows.length;
-    var parts = spread(ok, useRows, 6);
+    var parts = spread(ok, useRows, 10);
     Array.prototype.forEach.call(rows, function (row, i) {
       if (i < useRows) refill(row, parts[i], 'scene');
       else { while (row.firstChild) row.removeChild(row.firstChild); row.hidden = true; }
