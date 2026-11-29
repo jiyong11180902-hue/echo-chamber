@@ -46,24 +46,22 @@
     function collect() {
       return {
         services: $$('input[name="services"]:checked', form).map((x) => x.value),
-        name: get('name'), company: get('company'), industry: get('industry'), phone: get('phone'), email: get('email'), url: get('url'),
-        budget: get('budget'), start: get('start'), message: get('message'),
+        name: get('name'), industry: get('industry'), phone: get('phone'), email: get('email'), message: get('message'),
         consent: form.elements.consent.checked, marketing: form.elements.marketing.checked,
         website: get('website'), _t: form.dataset.token
       };
     }
+    // 필수: 이름(회사·브랜드명), 업종, 연락처, 동의. 맡길 일·이메일·문의 내용은 선택.
     function validate(v) {
       const e = {};
-      if (!v.services.length) e.services = '필수 항목입니다.';
-      ['name', 'company', 'industry', 'message'].forEach((k) => { if (!v[k]) e[k] = '필수 항목입니다.'; });
+      ['name', 'industry'].forEach((k) => { if (!v[k]) e[k] = '필수 항목입니다.'; });
       const digits = v.phone.replace(/[\s-]/g, '');
       if (!v.phone) e.phone = '필수 항목입니다.'; else if (!/^\+?\d{8,13}$/.test(digits)) e.phone = '연락처 숫자만 입력해 주세요.';
-      if (!v.email) e.email = '필수 항목입니다.'; else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) e.email = '이메일 형식을 확인해 주세요.';
-      if (v.url && !/^https?:\/\/\S+$/i.test(v.url)) e.url = 'https:// 로 시작하는 주소를 입력해 주세요.';
+      if (v.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) e.email = '이메일 형식을 확인해 주세요.';
       if (!v.consent) e.consent = '개인정보 수집·이용 동의가 필요합니다.';
       return e;
     }
-    const names = ['services', 'name', 'company', 'industry', 'phone', 'email', 'url', 'message', 'consent'];
+    const names = ['name', 'industry', 'phone', 'services', 'email', 'message', 'consent'];
     form.addEventListener('submit', async (ev) => {
       ev.preventDefault();
       msg.className = 'form-msg'; msg.textContent = '';

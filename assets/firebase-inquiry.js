@@ -14,12 +14,11 @@ const FIREBASE_VERSION = '11.6.1';
 const SDK_BASE = `https://www.gstatic.com/firebasejs/${FIREBASE_VERSION}`;
 
 // firebase/firestore.rules 의 제한과 같은 값입니다. 바꿀 때는 두 곳을 함께 고칩니다.
-const LIMITS = { name: 40, company: 80, industry: 30, email: 120, url: 200, message: 2000, service: 60, services: 12 };
+const LIMITS = { name: 80, industry: 30, email: 120, message: 2000, service: 60, services: 12 };
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const URL_RE = /^https?:\/\/\S+$/i;
 const GENERIC_ERROR = '전송하지 못했습니다. 잠시 뒤 다시 시도해 주세요.';
 const FALLBACK_SUCCESS = '신청이 접수되었습니다. 영업일 기준 2일 안에 남겨 주신 연락처로 답변드립니다.';
-const FIELD_ORDER = ['services', 'name', 'company', 'industry', 'phone', 'email', 'url', 'message', 'consent'];
+const FIELD_ORDER = ['name', 'industry', 'phone', 'services', 'email', 'message', 'consent'];
 
 const cfg = window.ECHO_FIREBASE || {};
 const form = document.getElementById('form');
@@ -69,24 +68,20 @@ function setup(form, cfg) {
     txt.textContent = '보내는 중입니다…';
     try {
       const { db, api } = await ready;
+      // 필수: 이름(회사·브랜드명 포함), 업종, 연락처, 동의. 나머지는 값이 있을 때만 넣습니다.
       const payload = {
-        services: v.services,
         name: v.name,
-        company: v.company,
         industry: v.industry,
         phone: v.phone,
-        email: v.email,
-        message: v.message,
         consent: true,
         marketing: v.marketing,
         createdAt: api.serverTimestamp(),
         status: 'new',
         source: 'github-pages'
       };
-      // 선택 항목은 값이 있을 때만 넣습니다(규칙이 빈 키를 허용하지 않는 경우를 피하기 위해).
-      if (v.url) payload.url = v.url;
-      if (v.budget) payload.budget = v.budget;
-      if (v.start) payload.start = v.start;
+      if (v.services.length) payload.services = v.services;
+      if (v.email) payload.email = v.email;
+      if (v.message) payload.message = v.message;
 
       await api.addDoc(api.collection(db, 'inquiries'), payload);
 
@@ -121,13 +116,9 @@ function setup(form, cfg) {
     return {
       services: Array.from(form.querySelectorAll('input[name="services"]:checked')).map((x) => x.value.trim()),
       name: val('name'),
-      company: val('company'),
       industry: val('industry'),
       phone: val('phone'),
       email: val('email'),
-      url: val('url'),
-      budget: val('budget'),
-      start: val('start'),
       message: val('message'),
       consent: !!(consentEl && consentEl.checked),
       marketing: !!(marketingEl && marketingEl.checked),
@@ -137,12 +128,12 @@ function setup(form, cfg) {
 
   function validate(v) {
     const e = {};
-    if (!v.services.length) e.services = '필수 항목입니다.';
-    else if (v.services.length > LIMITS.services || v.services.some((s) => s.length > LIMITS.service)) {
+    // 필수: 이름(회사·브랜드명), 업종, 연락처. 맡길 일·이메일·문의 내용은 선택입니다.
+    if (v.services.length > LIMITS.services || v.services.some((s) => s.length > LIMITS.service)) {
       e.services = '선택 항목을 다시 확인해 주세요.';
     }
 
-    ['name', 'company', 'industry', 'message'].forEach((k) => {
+    ['name', 'industry'].forEach((k) => {
       if (!v[k]) e[k] = '필수 항목입니다.';
     });
 
@@ -150,13 +141,10 @@ function setup(form, cfg) {
     if (!v.phone) e.phone = '필수 항목입니다.';
     else if (!/^\+?\d{8,13}$/.test(digits)) e.phone = '연락처 숫자만 입력해 주세요.';
 
-    if (!v.email) e.email = '필수 항목입니다.';
-    else if (!EMAIL_RE.test(v.email)) e.email = '이메일 형식을 확인해 주세요.';
-
-    if (v.url && !URL_RE.test(v.url)) e.url = 'https:// 로 시작하는 주소를 입력해 주세요.';
+    if (v.email && !EMAIL_RE.test(v.email)) e.email = '이메일 형식을 확인해 주세요.';
 
     // 글자 수 제한(규칙과 같은 값)
-    ['name', 'company', 'industry', 'email', 'url', 'message'].forEach((k) => {
+    ['name', 'industry', 'email', 'message'].forEach((k) => {
       if (!e[k] && v[k].length > LIMITS[k]) e[k] = '입력 글자 수를 줄여 주세요.';
     });
 

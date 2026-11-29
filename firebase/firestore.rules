@@ -18,34 +18,28 @@ service cloud.firestore {
     // 공개 상담 신청 한 건이 허용된 형태인지 검사합니다.
     // 허용되지 않은 키(예: 허니팟 website)가 하나라도 있으면 거부합니다.
     // 주의: services 항목 하나하나의 글자 수(60자)는 규칙으로 검사할 수 없어 화면 스크립트(firebase-inquiry.js)에서 검사합니다.
+    // 2026-11-29 간소화: 필수는 이름(회사·브랜드명 포함)·업종·연락처·동의. 맡길 일·이메일·문의 내용은 선택.
     function isValidInquiry() {
       let d = request.resource.data;
       return d.keys().hasOnly([
-          'services', 'name', 'company', 'industry', 'phone', 'email', 'url',
-          'budget', 'start', 'message', 'consent', 'marketing',
-          'createdAt', 'status', 'source'
+          'services', 'name', 'industry', 'phone', 'email', 'message',
+          'consent', 'marketing', 'createdAt', 'status', 'source'
         ])
         && d.keys().hasAll([
-          'services', 'name', 'company', 'industry', 'phone', 'email',
-          'message', 'consent', 'marketing', 'createdAt', 'status', 'source'
+          'name', 'industry', 'phone', 'consent', 'marketing', 'createdAt', 'status', 'source'
         ])
-        && d.services is list && d.services.size() >= 1 && d.services.size() <= 12
-        && d.name is string && d.name.size() >= 1 && d.name.size() <= 40
-        && d.company is string && d.company.size() >= 1 && d.company.size() <= 80
+        && d.name is string && d.name.size() >= 1 && d.name.size() <= 80
         && d.industry is string && d.industry.size() >= 1 && d.industry.size() <= 30
         && d.phone is string && d.phone.size() >= 8 && d.phone.size() <= 20
         && d.phone.matches('^[+]?[0-9 -]+$')
-        && d.email is string && d.email.size() <= 120
-        && d.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$')
-        && d.message is string && d.message.size() >= 1 && d.message.size() <= 2000
+        && (!('services' in d) || (d.services is list && d.services.size() <= 12))
+        && (!('email' in d) || (d.email is string && d.email.size() <= 120 && d.email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$')))
+        && (!('message' in d) || (d.message is string && d.message.size() <= 2000))
         && d.consent == true
         && d.marketing is bool
         && d.createdAt == request.time
         && d.status == 'new'
-        && d.source == 'github-pages'
-        && (!('url' in d) || (d.url is string && (d.url == '' || (d.url.size() <= 200 && d.url.matches('(?i)^https?://\\S+$')))))
-        && (!('budget' in d) || (d.budget is string && d.budget.size() <= 40))
-        && (!('start' in d) || (d.start is string && d.start.size() <= 40));
+        && d.source == 'github-pages';
     }
 
     match /inquiries/{inquiryId} {

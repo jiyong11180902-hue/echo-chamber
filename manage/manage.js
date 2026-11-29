@@ -151,7 +151,7 @@ function renderList() {
     b.type = 'button';
     b.className = 'row' + (x.id === state.selected ? ' on' : '');
     const top = document.createElement('span'); top.className = 'row-top';
-    const name = document.createElement('b'); name.textContent = `${x.name || '(이름 없음)'} · ${x.company || ''}`;
+    const name = document.createElement('b'); name.textContent = [x.name || '(이름 없음)', x.company].filter(Boolean).join(' · ');
     const st = document.createElement('span'); st.className = `st st-${x.status}`; st.textContent = STATUS[x.status] || x.status || '';
     top.append(name, st);
     const sub = document.createElement('small'); sub.textContent = `${when(x.createdAt)} · ${x.industry || ''}`;
@@ -166,7 +166,7 @@ function renderDetail(x) {
   const box = $('#detail');
   box.textContent = '';
   if (!x) { const p = document.createElement('p'); p.className = 'mute'; p.textContent = '왼쪽 목록에서 신청서를 골라 주세요.'; box.appendChild(p); return; }
-  const h = document.createElement('h2'); h.textContent = `${x.name || ''} · ${x.company || ''}`;
+  const h = document.createElement('h2'); h.textContent = [x.name, x.company].filter(Boolean).join(' · ');
   const statusRow = document.createElement('div'); statusRow.className = 'status-row';
   const label = document.createElement('span'); label.className = 'mute small'; label.textContent = '상태 바꾸기';
   statusRow.appendChild(label);
@@ -214,7 +214,7 @@ async function changeStatus(x, status) {
 }
 
 function downloadCsv() {
-  const head = ['접수 시각', '상태', '이름', '회사·브랜드', '업종', '연락처', '이메일', '맡기고 싶은 일', '홈페이지·SNS', '월 예산', '시작 시기', '문의 내용', '새 소식 수신'];
+  const head = ['접수 시각', '상태', '이름·회사·브랜드', '회사(이전 양식)', '업종', '연락처', '이메일', '맡기고 싶은 일', '홈페이지·SNS', '월 예산', '시작 시기', '문의 내용', '새 소식 수신'];
   // 엑셀에서 수식으로 실행되지 않도록 = + - @ 로 시작하는 값 앞에 ' 를 붙입니다.
   const cell = (v) => { let s = String(v == null ? '' : v); if (/^[=+\-@]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
   const rows = state.items.map((x) => [when(x.createdAt), STATUS[x.status] || x.status, x.name, x.company, x.industry, x.phone, x.email,

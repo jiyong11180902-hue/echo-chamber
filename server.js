@@ -251,21 +251,17 @@ function sanitizeSettings(obj, existing) {
 function validateInquiry(b, content) {
   const errors = {};
   const c = content.contact || {};
+  // 필수: 이름(회사·브랜드명 포함), 업종, 연락처, 동의. 맡길 일·이메일·문의 내용은 선택. (firebase-inquiry.js·firestore.rules 와 같은 기준)
   const services = cleanLines(b.services, 12, 60);
-  if (!services.length) errors.services = '필수 항목입니다.';
-  const name = clean(b.name, 40); if (!name) errors.name = '필수 항목입니다.';
-  const company = clean(b.company, 80); if (!company) errors.company = '필수 항목입니다.';
+  const name = clean(b.name, 80); if (!name) errors.name = '필수 항목입니다.';
   const industry = clean(b.industry, 30); if (!industry || !(c.industries || []).includes(industry)) errors.industry = '필수 항목입니다.';
   const phone = clean(b.phone, 20); const digits = phone.replace(/[\s-]/g, '');
   if (!phone) errors.phone = '필수 항목입니다.'; else if (!/^\+?\d{8,13}$/.test(digits)) errors.phone = '연락처 숫자만 입력해 주세요.';
   const email = clean(b.email, 120);
-  if (!email) errors.email = '필수 항목입니다.'; else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = '이메일 형식을 확인해 주세요.';
-  const url = clean(b.url, 200); if (url && !/^https?:\/\/[^\s]+$/i.test(url)) errors.url = 'https:// 로 시작하는 주소를 입력해 주세요.';
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) errors.email = '이메일 형식을 확인해 주세요.';
   const msgRaw = String(b.message == null ? '' : b.message).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').replace(/\r/g, '').trim().slice(0, 2000);
-  if (!msgRaw) errors.message = '필수 항목입니다.';
   if (b.consent !== true) errors.consent = '개인정보 수집·이용 동의가 필요합니다.';
-  const budget = clean(b.budget, 30); const start = clean(b.start, 30);
-  return { errors, value: { services, name, company, industry, phone, email, url, budget: (c.budgets || []).includes(budget) ? budget : '', start: (c.starts || []).includes(start) ? start : '', message: msgRaw, marketing: b.marketing === true } };
+  return { errors, value: { services, name, company: '', industry, phone, email, url: '', budget: '', start: '', message: msgRaw, marketing: b.marketing === true } };
 }
 const csvCell = (v) => { let s = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
 function inquiriesCsv(list) {

@@ -174,28 +174,20 @@ function renderBody(d, opts = {}) {
   const formBlock = showForm
     ? `
 <form class="form card" id="form" novalidate autocomplete="on" data-success="${esc(c.contact.success)}" data-token="__FORMTOKEN__">
-        <fieldset class="f-group"><legend>어떤 일을 맡기고 싶으세요? <em>필수</em></legend><p class="hint">해당하는 것을 모두 골라 주세요</p><div class="chks">${svChecks}</div><p class="err" data-err="services" role="alert"></p></fieldset>
+        <div class="f"><label for="f-name">이름 / 회사·브랜드명 <em>필수</em></label><input id="f-name" name="name" type="text" maxlength="80" autocomplete="name" placeholder="예: 홍길동, 에코챔버" required><p class="err" data-err="name"></p></div>
         <div class="f-row">
-          <div class="f"><label for="f-name">이름 <em>필수</em></label><input id="f-name" name="name" type="text" maxlength="40" autocomplete="name" placeholder="홍길동" required><p class="err" data-err="name"></p></div>
-          <div class="f"><label for="f-company">회사·브랜드명 <em>필수</em></label><input id="f-company" name="company" type="text" maxlength="80" autocomplete="organization" placeholder="회사 또는 브랜드 이름" required><p class="err" data-err="company"></p></div>
-        </div>
-        <div class="f"><label for="f-industry">업종 <em>필수</em></label><select id="f-industry" name="industry" required>${opt(c.contact.industries, '업종을 골라 주세요')}</select><p class="err" data-err="industry"></p></div>
-        <div class="f-row">
+          <div class="f"><label for="f-industry">업종 <em>필수</em></label><select id="f-industry" name="industry" required>${opt(c.contact.industries, '업종을 골라 주세요')}</select><p class="err" data-err="industry"></p></div>
           <div class="f"><label for="f-phone">연락처 <em>필수</em></label><input id="f-phone" name="phone" type="tel" inputmode="tel" maxlength="20" autocomplete="tel" placeholder="010-0000-0000" required><p class="err" data-err="phone"></p></div>
-          <div class="f"><label for="f-email">이메일 <em>필수</em></label><input id="f-email" name="email" type="email" maxlength="120" autocomplete="email" placeholder="name@company.com" required><p class="err" data-err="email"></p></div>
         </div>
-        <div class="f"><label for="f-url">현재 홈페이지·SNS 주소 <span class="opt">선택</span></label><input id="f-url" name="url" type="url" inputmode="url" maxlength="200" placeholder="https://"><p class="err" data-err="url"></p></div>
-        <div class="f-row">
-          <div class="f"><label for="f-budget">월 광고 예산 범위 <span class="opt">선택</span></label><select id="f-budget" name="budget">${opt(c.contact.budgets, '대략적인 범위만 알려 주세요')}</select></div>
-          <div class="f"><label for="f-start">시작 희망 시기 <span class="opt">선택</span></label><select id="f-start" name="start">${opt(c.contact.starts, '선택해 주세요')}</select></div>
-        </div>
-        <div class="f"><label for="f-msg">문의 내용 <em>필수</em></label><textarea id="f-msg" name="message" rows="5" maxlength="2000" placeholder="지금 상황과 이루고 싶은 것을 적어 주세요" required></textarea><p class="err" data-err="message"></p></div>
+        <fieldset class="f-group"><legend>어떤 일을 맡기고 싶으세요? <span class="opt">선택</span></legend><p class="hint">해당하는 것을 골라 주세요</p><div class="chks">${svChecks}</div><p class="err" data-err="services" role="alert"></p></fieldset>
+        <div class="f"><label for="f-email">이메일 <span class="opt">선택</span></label><input id="f-email" name="email" type="email" maxlength="120" autocomplete="email" placeholder="name@company.com"><p class="err" data-err="email"></p></div>
+        <div class="f"><label for="f-msg">문의 내용 <span class="opt">선택</span></label><textarea id="f-msg" name="message" rows="4" maxlength="2000" placeholder="지금 상황과 이루고 싶은 것을 편하게 적어 주세요"></textarea><p class="err" data-err="message"></p></div>
         <div class="hp" aria-hidden="true"><label>이 칸은 비워 두세요<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
         <div class="consent">
           <label class="chk"><input type="checkbox" name="consent" required><span>개인정보 수집·이용에 동의합니다 <em>필수</em></span></label>
           <p class="err" data-err="consent"></p>
           <ul class="consent-text">
-            <li>수집 항목: 이름, 회사·브랜드명, 업종, 연락처, 이메일, 문의 내용(선택: 홈페이지 주소, 예산 범위, 시작 시기)</li>
+            <li>수집 항목: 이름 또는 회사·브랜드명, 업종, 연락처(선택: 맡기고 싶은 일, 이메일, 문의 내용)</li>
             <li>수집·이용 목적: 상담 문의 응대와 견적 안내</li>
             <li>보유 기간: ${retention}</li>
             <li>동의를 거부할 권리가 있으며, 거부하시면 상담 신청이 어렵습니다.</li>
