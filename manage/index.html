@@ -7,7 +7,7 @@
 <title>관리자 | 에코챔버</title>
 <link rel="icon" type="image/svg+xml" href="../assets/brand/favicon.svg">
 <link rel="stylesheet" href="../assets/fonts/fonts.css?v=9b8490caee">
-<link rel="stylesheet" href="manage.css?v=b78a691eec">
+<link rel="stylesheet" href="manage.css?v=7899c209c7">
 </head>
 <body>
 <header class="top">
@@ -33,6 +33,7 @@
   <div id="appView" hidden>
     <nav class="tabs" role="tablist" aria-label="관리 메뉴">
       <button class="tab" role="tab" id="tab-inq" aria-controls="inqView" aria-selected="true" type="button">상담 신청함 <b class="badge" id="newCount" hidden></b></button>
+      <button class="tab" role="tab" id="tab-txt" aria-controls="txtView" aria-selected="false" type="button">홈페이지 문구</button>
       <button class="tab" role="tab" id="tab-set" aria-controls="setView" aria-selected="false" type="button">연락처·회사 정보</button>
     </nav>
 
@@ -84,10 +85,29 @@
         <p class="mute small" id="updatedAt"></p>
       </form>
     </section>
+
+    <section id="txtView" role="tabpanel" aria-labelledby="tab-txt" hidden>
+      <form class="panel form" id="txtForm" novalidate>
+        <div class="txt-head">
+          <div>
+            <h2>홈페이지 문구 편집</h2>
+            <p class="mute">고친 뒤 맨 아래 <b>저장</b>을 누르면 홈페이지에 바로 반영됩니다. 홈페이지를 새로고침해서 확인하세요.</p>
+          </div>
+          <a class="btn btn-soft btn-sm" href="../" target="_blank" rel="noopener">홈페이지 열기</a>
+        </div>
+        <div id="txtFields"><p class="mute">불러오는 중입니다…</p></div>
+        <div class="save-row sticky-save">
+          <button class="btn btn-ink btn-lg" id="txtSave" type="submit">저장하고 홈페이지에 반영</button>
+          <button class="btn btn-soft btn-sm" id="txtReset" type="button">처음 문구로 되돌리기</button>
+          <p class="msg" id="txtMsg" role="status" aria-live="polite"></p>
+        </div>
+        <p class="mute small" id="txtUpdatedAt"></p>
+      </form>
+    </section>
   </div>
 </main>
 
 <script src="../assets/firebase-config.js?v=8d265d5413"></script>
-<script type="module" src="manage.js?v=16a8d418c4"></script>
+<script type="module" src="manage.js?v=24b7146ccd"></script>
 </body>
 </html>

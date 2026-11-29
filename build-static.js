@@ -6,7 +6,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { renderIndex, renderLlmsTxt, renderNotFound } = require('./render');
+const { renderIndex, renderLlmsTxt, renderNotFound, editableContent } = require('./render');
 
 const ROOT = __dirname;
 const SITE_URL = (process.env.SITE_URL || 'https://echo-chamber.co.kr').replace(/\/$/, '');
@@ -35,7 +35,8 @@ const relative = (h) => h.replace(/(href|src)="\/(assets|uploads)\//g, '$1="$2/'
 const fbCfg = fs.readFileSync(path.join(ROOT, 'assets', 'firebase-config.js'), 'utf8');
 const fbOn = ['apiKey', 'projectId', 'appId'].every((k) => new RegExp(k + "\\s*:\\s*'[^']+'").test(fbCfg));
 // site-settings.js: 관리자(/manage)에서 저장한 연락처·사업자 정보를 홈페이지에 바로 반영합니다.
-const FB_TAGS = '<script src="assets/firebase-config.js"></script>\n<script type="module" src="assets/firebase-inquiry.js"></script>\n<script src="assets/site-settings.js" defer></script>\n';
+// site-content.js: 관리자에서 고친 홈페이지 문구(첫 화면·소개·서비스·약속·질문)를 바로 반영합니다.
+const FB_TAGS = '<script src="assets/firebase-config.js"></script>\n<script type="module" src="assets/firebase-inquiry.js"></script>\n<script src="assets/site-settings.js" defer></script>\n<script src="assets/site-content.js" defer></script>\n';
 let html = relative(renderIndex(tpl('index.template.html'), site, SITE_URL, { static: true, firebase: fbOn }).replace('__FORMTOKEN__', ''));
 if (fbOn) html = html.replace('</body>', FB_TAGS + '</body>');
 if (/\{\{\w+\}\}/.test(html)) throw new Error('빌드 실패: 채워지지 않은 자리표시({{…}})가 남았습니다.');
@@ -53,6 +54,8 @@ if (/(href|src)="\/(assets|uploads)\//.test(notFound)) throw new Error('빌드 �
 out('404.html', versioned(notFound, ROOT));
 out('robots.txt', `User-agent: *\nAllow: /\nDisallow: /manage/\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 out('llms.txt', renderLlmsTxt(site, SITE_URL));
+// 관리자 "홈페이지 문구" 편집 화면의 처음 값(빌드 당시 홈페이지에 들어간 문구).
+out('assets/site-content.json', JSON.stringify(editableContent(site), null, 1) + '\n');
 
 let last = new Date().toISOString().slice(0, 10);
 try {

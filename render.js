@@ -66,9 +66,32 @@ function reviewCard(r, i, n, toneOf) {
 const FRAG = require('./partials/home-fragments.json');
 const PROMISE_EB = ['RESEARCH FIRST', 'NO INFLATED CLAIMS', 'RULES BEFORE LAUNCH'];
 
+// 관리자(/manage)의 "홈페이지 문구" 편집 대상. 홈페이지는 빌드 때 이 값으로 그리고,
+// 관리자에서 저장한 값(Firestore site/content)이 있으면 assets/site-content.js 가 화면에서 바로 바꿉니다.
+// 같은 값을 build-static.js 가 assets/site-content.json 으로 내보내 편집 화면의 처음 값으로 씁니다.
+const DEFAULT_HERO_LEAD = '메시지를 내보내기 전에 먼저 울려 보고 다듬습니다.';
+function editableContent(d) {
+  const s = d.settings || {};
+  const c = d.content || {};
+  const paras = (c.about && c.about.paragraphs) || [];
+  return {
+    heroLead: s.heroLead || DEFAULT_HERO_LEAD,
+    heroSub: s.heroSub || '',
+    heroPrimary: s.heroPrimary || '프로젝트 상담 신청',
+    heroSecondary: s.heroSecondary || '할 수 있는 일 보기',
+    aboutP1: paras[0] || '',
+    aboutP2: paras.length > 1 ? paras[paras.length - 1] : '',
+    services: (d.services || []).filter((x) => x.published).map((x) => ({ id: x.id, name: x.name, summary: x.summary, tags: (x.highlights || []).slice() })),
+    promises: ((c.about && c.about.promises) || []).slice(0, 3).map((p) => ({ title: p.title, text: p.text })),
+    faq: ((c.faq && c.faq.items) || []).map((f) => ({ q: f.q, a: f.a })),
+    ctaIntro: (c.contact && c.contact.intro) || ''
+  };
+}
+
 function renderBody(d, opts = {}) {
   const { settings: s, services: allSv, content: c } = d;
   const sv = allSv.filter((x) => x.published);
+  const ed = editableContent(d);
 
   const navItems = [['소개', '#about'], ['서비스', '#services'], ['업종', '#work'], ['일하는 방식', '#promise'], ['자주 묻는 질문', '#faq']];
   const header = `<a class="skip" href="#main">본문 바로가기</a>
@@ -87,13 +110,13 @@ function renderBody(d, opts = {}) {
    <h1 class="hco" data-enter style="--i:1">광고대행사 에코챔버 echo-chamber</h1>
    <p class="hco-sub" data-enter style="--i:1">브랜딩 · 퍼포먼스 광고 · 숏폼 영상 · 웹 · 검색 최적화</p>
    <p class="h1" aria-hidden="true" data-enter style="--i:2"><span class="l1">Amplify</span><span class="l2">Your Message &amp;</span><span class="l3 gt">Echo Clearly</span></p>
-   <p class="hp" data-enter style="--i:3"><b>메시지를 내보내기 전에 먼저 울려 보고 다듬습니다.</b> ${esc(s.heroSub)}</p>
+   <p class="hp" data-enter style="--i:3"><b data-edit="heroLead">${esc(ed.heroLead)}</b> <span data-edit="heroSub">${esc(ed.heroSub)}</span></p>
    <div class="stats" data-enter style="--i:4">
     <div class="stat"><b>${sv.length}</b><span>서비스</span></div>
     <div class="stat"><b>${(c.process && c.process.steps ? c.process.steps.length : 6)}<small>단계</small></b><span>진행 순서</span></div>
     <div class="stat"><b>${((c.industries && c.industries.items) || []).length || 3}</b><span>주력 업종</span></div>
    </div>
-   <div class="hero-ctas" data-enter style="--i:5"><a class="btn-w" href="#contact">${esc(s.heroPrimary || '프로젝트 상담 신청')}</a><a class="btn-g" href="#services">${esc(s.heroSecondary || '할 수 있는 일 보기')}</a></div>
+   <div class="hero-ctas" data-enter style="--i:5"><a class="btn-w" href="#contact" data-edit="heroPrimary">${esc(ed.heroPrimary)}</a><a class="btn-g" href="#services" data-edit="heroSecondary">${esc(ed.heroSecondary)}</a></div>
   </div>
   <div class="wallbox">
    ${FRAG.wall}
@@ -109,18 +132,17 @@ function renderBody(d, opts = {}) {
  ${FRAG.strips}
 </div>`;
 
-  const paras = (c.about && c.about.paragraphs) || [];
   const about = `<section class="sec about" id="about"><div class="wrap g">
  <div>
   <span class="label">ABOUT ECHO-CHAMBER</span>
   <h2 class="h2">소리를 먼저<br>울려 보는 방,<br><span class="gt">에코챔버</span></h2>
-  ${paras.length ? `<p class="d">${esc(paras[0])}</p>` : ''}
-  ${paras.length > 2 ? `<p class="d">${esc(paras[paras.length - 1])}</p>` : ''}
+  <p class="d" data-edit="aboutP1"${ed.aboutP1 ? '' : ' hidden'}>${esc(ed.aboutP1)}</p>
+  <p class="d" data-edit="aboutP2"${ed.aboutP2 ? '' : ' hidden'}>${esc(ed.aboutP2)}</p>
  </div>
  ${FRAG.pcards}
 </div></section>`;
 
-  const svCards = sv.map((x, i) => `<article class="sc"><span class="n">${pad(i + 1)}</span><div class="ic">${FRAG.icons[i] || FRAG.icons[0]}</div><h3>${esc(x.name)}</h3><p>${esc(x.summary)}</p><ul class="tags">${(x.highlights || []).map((h) => `<li>${esc(h)}</li>`).join('')}</ul><a class="sc-link" href="#contact" data-service="${esc(x.id)}">이 일로 상담 신청</a></article>`).join('');
+  const svCards = sv.map((x, i) => `<article class="sc" data-svc="${esc(x.id)}"><span class="n">${pad(i + 1)}</span><div class="ic">${FRAG.icons[i] || FRAG.icons[0]}</div><h3 data-f="name">${esc(x.name)}</h3><p data-f="summary">${esc(x.summary)}</p><ul class="tags" data-f="tags">${(x.highlights || []).map((h) => `<li>${esc(h)}</li>`).join('')}</ul><a class="sc-link" href="#contact" data-service="${esc(x.id)}">이 일로 상담 신청</a></article>`).join('');
   const services = `<section class="services" id="services"><div class="wrap">
  <div class="top"><div><span class="label">WHAT WE DO</span><h2 class="h2">${esc(c.services.title)}</h2></div><p>${esc(c.services.note)}</p></div>
  <div class="panel"><div class="sg">${svCards}<article class="sc end"><div><span class="n" style="color:#6b7280">+</span><h3 style="margin-top:16px">필요한 일만 골라<br>맡기셔도 됩니다</h3><p style="margin-top:10px">${esc(c.services.intro)}</p></div><a class="cta" href="#contact">상담 신청</a></article></div></div>
@@ -129,7 +151,7 @@ function renderBody(d, opts = {}) {
   const promises = ((c.about && c.about.promises) || []).slice(0, 3);
   const promise = `<section class="promise" id="promise"><div class="wrap">
  <div class="head"><span class="label">OUR PROMISE</span><h2 class="h2">맡기기 전에 드리는 약속</h2></div>
- <div class="pg">${promises.map((p, i) => `<div class="pi"><span class="num" aria-hidden="true">${pad(i + 1)}</span><div class="eb">${PROMISE_EB[i] || ''}</div><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></div>`).join('')}</div>
+ <div class="pg">${promises.map((p, i) => `<div class="pi" data-promise="${i}"><span class="num" aria-hidden="true">${pad(i + 1)}</span><div class="eb">${PROMISE_EB[i] || ''}</div><h3 data-f="title">${esc(p.title)}</h3><p data-f="text">${esc(p.text)}</p></div>`).join('')}</div>
 </div></section>`;
 
   const scene = `<div class="scene" id="work" aria-label="업종별 광고 시안 예시">
@@ -151,7 +173,7 @@ function renderBody(d, opts = {}) {
 
   const faq = `<section class="sec faq" id="faq"><div class="wrap g">
  <div><span class="label">FAQ</span><h2 class="h2">광고대행사 선택 전<br>자주 묻는 질문</h2></div>
- <div>${c.faq.items.map((f, i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(f.q)}<i aria-hidden="true"></i></summary><p>${esc(f.a)}</p></details>`).join('')}</div>
+ <div data-edit-faq>${c.faq.items.map((f, i) => `<details${i === 0 ? ' open' : ''}><summary>${esc(f.q)}<i aria-hidden="true"></i></summary><p>${esc(f.a)}</p></details>`).join('')}</div>
 </div></section>`;
 
   // ----- 상담 신청 (연락처 버튼 + 신청서) -----
@@ -202,7 +224,7 @@ function renderBody(d, opts = {}) {
   const contact = `<section class="ctas" id="contact"><div class="wrap">
  <span class="label">GET STARTED</span>
  <h2><span>프로젝트 이야기를</span><span class="gt">먼저 들려 주세요</span></h2>
- <p>${esc(c.contact.intro)}</p>
+ <p data-edit="ctaIntro">${esc(ed.ctaIntro)}</p>
  <div class="ct-grid">
   <div class="ct-side">
    <h3>${esc(c.contact.title)}</h3>
@@ -311,4 +333,4 @@ function renderNotFound(template, d) {
   return template.replace(/\{\{(\w+)\}\}/g, (m, k) => ({ TITLE: esc(n.title), TEXT: esc(n.text), BUTTON: esc(n.button) }[k] || ''));
 }
 
-module.exports = { renderIndex, renderLlmsTxt, renderNotFound, esc, tone };
+module.exports = { renderIndex, renderLlmsTxt, renderNotFound, editableContent, esc, tone };

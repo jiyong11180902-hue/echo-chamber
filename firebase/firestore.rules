@@ -88,6 +88,27 @@ service cloud.firestore {
       allow delete: if false;
     }
 
+    // 홈페이지 문구(관리자 "홈페이지 문구" 탭): 누구나 읽기, 관리자만 저장.
+    // 목록 안 각 항목의 글자 수는 규칙으로 검사할 수 없어 관리자 화면에서 검사하고, 홈페이지는 글자로만 표시합니다.
+    function isValidContent() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['heroLead', 'heroSub', 'heroPrimary', 'heroSecondary', 'aboutP1', 'aboutP2', 'ctaIntro', 'services', 'promises', 'faq', 'updatedAt'])
+        && d.updatedAt == request.time
+        && optStr(d, 'heroLead', 120) && optStr(d, 'heroSub', 400)
+        && optStr(d, 'heroPrimary', 30) && optStr(d, 'heroSecondary', 30)
+        && optStr(d, 'aboutP1', 800) && optStr(d, 'aboutP2', 800) && optStr(d, 'ctaIntro', 300)
+        && (!('services' in d) || (d.services is list && d.services.size() <= 20))
+        && (!('promises' in d) || (d.promises is list && d.promises.size() <= 3))
+        && (!('faq' in d) || (d.faq is list && d.faq.size() <= 30));
+    }
+
+    match /site/content {
+      allow get: if true;
+      allow list: if false;
+      allow create, update: if isAdmin() && isValidContent();
+      allow delete: if false;
+    }
+
     // 그 밖의 모든 경로는 거부합니다.
     match /{document=**} {
       allow read, write: if false;

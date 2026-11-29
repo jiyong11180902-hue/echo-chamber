@@ -91,3 +91,17 @@ button, input, select { font: inherit; color: inherit; }
   .detail dd { margin-bottom: 8px; }
   .who span { display: none; }
 }
+
+/* 홈페이지 문구 편집 */
+.txt-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.txt-head h2 { font-size: 20px; font-weight: 800; }
+.grp { border: 1px solid var(--line); border-radius: 18px; padding: 18px 18px 20px; margin: 0; display: grid; gap: 12px; }
+.grp legend { padding: 0 8px; font-weight: 800; font-size: 16px; }
+.grp textarea { width: 100%; padding: 10px 14px; border-radius: 12px; border: 1.5px solid #E4E1EC; background: #FBFAFF; font: inherit; font-size: 15px; line-height: 1.6; resize: vertical; }
+.grp textarea:focus { outline: none; border-color: var(--ink); background: var(--white); }
+.svc-row, .pr-row { display: grid; grid-template-columns: 34px 1fr; gap: 8px 12px; padding: 12px 0; border-top: 1px dashed var(--line); }
+.svc-row > .f, .pr-row > .f { grid-column: 2; }
+.svc-n { grid-row: 1 / span 3; font-weight: 800; color: var(--mute); padding-top: 30px; font-size: 13px; }
+.faq-row { display: grid; gap: 8px; padding: 12px 0; border-top: 1px dashed var(--line); justify-items: start; }
+.faq-row .f { width: 100%; }
+.sticky-save { position: sticky; bottom: 0; background: var(--white); padding: 12px 0; border-top: 1px solid var(--line); z-index: 2; }

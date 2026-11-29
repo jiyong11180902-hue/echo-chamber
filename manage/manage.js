@@ -68,11 +68,15 @@ function wireUi() {
   $('#reload').addEventListener('click', loadInquiries);
   $('#csv').addEventListener('click', downloadCsv);
   $('#setForm').addEventListener('submit', saveSettings);
+  $('#txtForm').addEventListener('submit', saveContent);
+  $('#txtReset').addEventListener('click', resetContent);
+  $('#txtFields').addEventListener('click', onContentClick);
 }
 
 function selectTab(id) {
   $$('.tab').forEach((t) => t.setAttribute('aria-selected', String(t.id === id)));
   show($('#inqView'), id === 'tab-inq');
+  show($('#txtView'), id === 'tab-txt');
   show($('#setView'), id === 'tab-set');
 }
 
@@ -85,6 +89,7 @@ async function enter(user) {
   if (!ok) return;
   show($('#appView'), true);
   loadSettings();
+  loadContent();
 }
 
 function leave() {
@@ -271,6 +276,176 @@ async function saveSettings(ev) {
     console.warn('[manage] save settings', err);
     setMsg($('#setMsg'), String(err && err.code || '').includes('permission-denied')
       ? '저장 권한이 없습니다. Firebase 보안 규칙에 사이트 설정 항목이 들어갔는지 확인해 주세요.'
+      : '저장하지 못했습니다. 잠시 뒤 다시 시도해 주세요.', 'bad');
+  }
+  btn.disabled = false;
+}
+
+/* ---------- 홈페이지 문구 편집 ---------- */
+// 저장 위치: Firestore site/content. 홈페이지(assets/site-content.js)가 읽어 바로 반영합니다.
+// 처음 값: 빌드할 때 만든 ../assets/site-content.json(지금 홈페이지에 들어간 문구).
+const CT = {
+  heroLead: 120, heroSub: 400, heroPrimary: 30, heroSecondary: 30, aboutP1: 800, aboutP2: 800, ctaIntro: 300,
+  svcName: 60, svcSummary: 300, svcTag: 40, svcTags: 8, prTitle: 80, prText: 300, faqQ: 200, faqA: 1000, faqMax: 30
+};
+let contentBase = null; // 처음 문구(되돌리기용)
+
+async function loadContent() {
+  const { doc, getDoc } = state.api;
+  try {
+    const base = await fetch('../assets/site-content.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+    contentBase = base;
+    const snap = await getDoc(doc(state.db, 'site', 'content'));
+    const saved = snap.exists() ? snap.data() : null;
+    renderContentFields(mergeContent(base || {}, saved || {}));
+    $('#txtUpdatedAt').textContent = saved && saved.updatedAt ? `마지막 저장: ${when(saved.updatedAt)}` : '아직 저장한 적이 없습니다. 지금 보이는 문구는 현재 홈페이지 문구입니다.';
+  } catch (err) {
+    console.warn('[manage] load content', err);
+    $('#txtFields').textContent = '';
+    setMsg($('#txtMsg'), '문구를 불러오지 못했습니다. 새로고침해 주세요.', 'bad');
+  }
+}
+
+// 저장된 값이 있으면 그것을, 없으면 처음 문구를 씁니다. 서비스는 처음 문구의 순서·id 를 기준으로 맞춥니다.
+function mergeContent(base, saved) {
+  const pick = (k) => (typeof saved[k] === 'string' ? saved[k] : base[k] || '');
+  const savedSvc = new Map((Array.isArray(saved.services) ? saved.services : []).map((s) => [s && s.id, s]));
+  return {
+    heroLead: pick('heroLead'), heroSub: pick('heroSub'), heroPrimary: pick('heroPrimary'), heroSecondary: pick('heroSecondary'),
+    aboutP1: pick('aboutP1'), aboutP2: pick('aboutP2'), ctaIntro: pick('ctaIntro'),
+    services: (base.services || []).map((b) => Object.assign({}, b, savedSvc.get(b.id) || {})),
+    promises: (Array.isArray(saved.promises) && saved.promises.length ? saved.promises : base.promises || []).slice(0, 3),
+    faq: Array.isArray(saved.faq) && saved.faq.length ? saved.faq : base.faq || []
+  };
+}
+
+function el(tag, attrs, kids) {
+  const n = document.createElement(tag);
+  Object.entries(attrs || {}).forEach(([k, v]) => { if (k === 'text') n.textContent = v; else n.setAttribute(k, v); });
+  (kids || []).forEach((c) => n.appendChild(c));
+  return n;
+}
+function field(label, name, value, max, multi) {
+  const input = el(multi ? 'textarea' : 'input', multi ? { name, maxlength: String(max), rows: multi === true ? '3' : String(multi) } : { name, type: 'text', maxlength: String(max) });
+  input.value = value || '';
+  return el('label', { class: 'f' + (multi ? ' wide' : '') }, [el('span', { text: label }), input, el('em', { class: 'err', 'data-err': name })]);
+}
+function group(title, desc, kids) {
+  const box = el('fieldset', { class: 'grp' }, [el('legend', { text: title })]);
+  if (desc) box.appendChild(el('p', { class: 'mute small', text: desc }));
+  kids.forEach((k) => box.appendChild(k));
+  return box;
+}
+function faqRow(q, a) {
+  const row = el('div', { class: 'faq-row' }, [
+    field('질문', 'faqQ', q, CT.faqQ),
+    field('답변', 'faqA', a, CT.faqA, 3),
+    el('button', { type: 'button', class: 'btn btn-soft btn-sm', 'data-act': 'faq-del', text: '이 질문 삭제' })
+  ]);
+  return row;
+}
+
+function renderContentFields(m) {
+  const box = $('#txtFields');
+  box.textContent = '';
+  box.appendChild(group('첫 화면', '큰 영문 제목 아래 들어가는 소개 문장과 버튼입니다.', [
+    field('굵은 첫 문장', 'heroLead', m.heroLead, CT.heroLead),
+    field('이어지는 설명', 'heroSub', m.heroSub, CT.heroSub, 3),
+    el('div', { class: 'grid2' }, [field('첫 번째 버튼', 'heroPrimary', m.heroPrimary, CT.heroPrimary), field('두 번째 버튼', 'heroSecondary', m.heroSecondary, CT.heroSecondary)])
+  ]));
+  box.appendChild(group('회사 소개', '"소리를 먼저 울려 보는 방, 에코챔버" 아래 문단입니다. 비워 두면 그 문단은 숨겨집니다.', [
+    field('첫 문단', 'aboutP1', m.aboutP1, CT.aboutP1, 4),
+    field('두 번째 문단', 'aboutP2', m.aboutP2, CT.aboutP2, 3)
+  ]));
+  box.appendChild(group('서비스', '서비스 카드의 이름·설명·태그입니다. 태그는 쉼표(,)로 구분해 주세요. 서비스 이름을 바꾸면 상담 신청서의 선택 항목 이름도 함께 바뀝니다.',
+    (m.services || []).map((s, i) => el('div', { class: 'svc-row', 'data-id': s.id }, [
+      el('span', { class: 'svc-n', text: String(i + 1).padStart(2, '0') }),
+      field('이름', 'svcName', s.name, CT.svcName),
+      field('설명', 'svcSummary', s.summary, CT.svcSummary, 2),
+      field('태그 (쉼표로 구분)', 'svcTags', (s.tags || []).join(', '), 400)
+    ]))));
+  box.appendChild(group('맡기기 전에 드리는 약속', '큰 숫자 01·02·03 아래 들어가는 제목과 설명입니다.',
+    (m.promises || []).map((p, i) => el('div', { class: 'pr-row', 'data-i': String(i) }, [
+      el('span', { class: 'svc-n', text: String(i + 1).padStart(2, '0') }),
+      field('제목', 'prTitle', p.title, CT.prTitle),
+      field('설명', 'prText', p.text, CT.prText, 2)
+    ]))));
+  const faqList = el('div', { id: 'faqList' }, (m.faq || []).map((f) => faqRow(f.q, f.a)));
+  box.appendChild(group('자주 묻는 질문', `질문과 답변을 고치거나 추가·삭제할 수 있습니다(최대 ${CT.faqMax}개).`, [
+    faqList, el('button', { type: 'button', class: 'btn btn-soft btn-sm', 'data-act': 'faq-add', text: '+ 질문 추가' })
+  ]));
+  box.appendChild(group('상담 신청 안내', '"프로젝트 이야기를 먼저 들려 주세요" 아래 문장입니다.', [
+    field('안내 문장', 'ctaIntro', m.ctaIntro, CT.ctaIntro, 2)
+  ]));
+}
+
+function onContentClick(e) {
+  const act = e.target && e.target.getAttribute('data-act');
+  if (act === 'faq-add') {
+    const list = $('#faqList');
+    if (list.children.length >= CT.faqMax) { setMsg($('#txtMsg'), `질문은 최대 ${CT.faqMax}개까지입니다.`, 'bad'); return; }
+    const row = faqRow('', '');
+    list.appendChild(row);
+    row.querySelector('input').focus();
+  } else if (act === 'faq-del') {
+    const row = e.target.closest('.faq-row');
+    if (row) row.remove();
+  }
+}
+
+function resetContent() {
+  if (!contentBase) { setMsg($('#txtMsg'), '처음 문구를 불러오지 못했습니다.', 'bad'); return; }
+  renderContentFields(mergeContent(contentBase, {}));
+  setMsg($('#txtMsg'), '처음 문구로 되돌렸습니다. 저장을 눌러야 홈페이지에 반영됩니다.', 'ok');
+}
+
+function readContent() {
+  const box = $('#txtFields');
+  const v = (name, root) => { const n = (root || box).querySelector(`[name="${name}"]`); return n ? n.value.trim() : ''; };
+  return {
+    heroLead: v('heroLead'), heroSub: v('heroSub'), heroPrimary: v('heroPrimary'), heroSecondary: v('heroSecondary'),
+    aboutP1: v('aboutP1'), aboutP2: v('aboutP2'), ctaIntro: v('ctaIntro'),
+    services: $$('.svc-row', box).map((r) => ({
+      id: r.getAttribute('data-id'), name: v('svcName', r), summary: v('svcSummary', r),
+      tags: v('svcTags', r).split(',').map((t) => t.trim()).filter(Boolean)
+    })),
+    promises: $$('.pr-row', box).map((r) => ({ title: v('prTitle', r), text: v('prText', r) })),
+    faq: $$('.faq-row', box).map((r) => ({ q: v('faqQ', r), a: v('faqA', r) })).filter((f) => f.q || f.a)
+  };
+}
+
+function validateContent(c) {
+  const errs = [];
+  const need = [['heroLead', '첫 화면 굵은 첫 문장'], ['heroPrimary', '첫 번째 버튼'], ['heroSecondary', '두 번째 버튼']];
+  need.forEach(([k, label]) => { if (!c[k]) errs.push(`${label}을(를) 입력해 주세요.`); });
+  c.services.forEach((s, i) => {
+    if (!s.name) errs.push(`서비스 ${i + 1}번 이름을 입력해 주세요.`);
+    if (s.tags.length > CT.svcTags) errs.push(`서비스 ${i + 1}번 태그는 ${CT.svcTags}개까지입니다.`);
+    if (s.tags.some((t) => t.length > CT.svcTag)) errs.push(`서비스 ${i + 1}번 태그 하나는 ${CT.svcTag}자 이하로 써 주세요.`);
+  });
+  c.promises.forEach((p, i) => { if (!p.title) errs.push(`약속 ${i + 1}번 제목을 입력해 주세요.`); });
+  c.faq.forEach((f, i) => { if (!f.q || !f.a) errs.push(`자주 묻는 질문 ${i + 1}번의 질문과 답변을 모두 입력해 주세요.`); });
+  if (c.faq.length > CT.faqMax) errs.push(`자주 묻는 질문은 최대 ${CT.faqMax}개까지입니다.`);
+  return errs;
+}
+
+async function saveContent(ev) {
+  ev.preventDefault();
+  const c = readContent();
+  const errs = validateContent(c);
+  if (errs.length) { setMsg($('#txtMsg'), errs[0], 'bad'); return; }
+  const btn = $('#txtSave');
+  btn.disabled = true;
+  setMsg($('#txtMsg'), '저장하는 중입니다…');
+  try {
+    const { doc, setDoc, serverTimestamp } = state.api;
+    await setDoc(doc(state.db, 'site', 'content'), { ...c, updatedAt: serverTimestamp() });
+    setMsg($('#txtMsg'), '저장했습니다. 홈페이지를 새로고침하면 바로 보입니다.', 'ok');
+    $('#txtUpdatedAt').textContent = `마지막 저장: ${new Date().toLocaleString('ko-KR')}`;
+  } catch (err) {
+    console.warn('[manage] save content', err);
+    setMsg($('#txtMsg'), String(err && err.code || '').includes('permission-denied')
+      ? '저장 권한이 없습니다. Firebase 보안 규칙에 홈페이지 문구 항목이 들어갔는지 확인해 주세요.'
       : '저장하지 못했습니다. 잠시 뒤 다시 시도해 주세요.', 'bad');
   }
   btn.disabled = false;
