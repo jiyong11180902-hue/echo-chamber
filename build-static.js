@@ -18,6 +18,17 @@ const site = { settings: read('settings', {}), services: read('services', []), r
 const tpl = (name) => fs.readFileSync(path.join(ROOT, name), 'utf8');
 const out = (name, text) => fs.writeFileSync(path.join(ROOT, name), text);
 
+// 캐시 무력화: Cloudflare가 CSS·JS를 4시간 동안 브라우저에 저장하게 하므로,
+// 파일 내용에서 만든 짧은 해시를 주소 끝(?v=…)에 붙여, 내용이 바뀐 파일은 항상 새로 받게 합니다.
+const hashOf = (file) => require('crypto').createHash('sha1').update(fs.readFileSync(file)).digest('hex').slice(0, 10);
+function versioned(html, baseDir) {
+  return html.replace(/(href|src)="([^"?#:]+\.(?:css|js))(?:\?v=[0-9a-f]+)?"/g, (m, attr, ref) => {
+    const file = path.resolve(baseDir, ref);
+    if (!file.startsWith(ROOT) || !fs.existsSync(file)) return m;
+    return `${attr}="${ref}?v=${hashOf(file)}"`;
+  });
+}
+
 // 기본 주소(https://아이디.github.io/echo-chamber/)처럼 하위 폴더에서도 열리도록 사이트 안 경로를 상대 경로로 바꿉니다.
 const relative = (h) => h.replace(/(href|src)="\/(assets|uploads)\//g, '$1="$2/').replace(/href="\/"/g, 'href="./"');
 // Firebase 설정(assets/firebase-config.js)의 apiKey·projectId 가 채워져 있으면 신청서를 켜고 Firestore 로 접수합니다.
@@ -29,13 +40,17 @@ let html = relative(renderIndex(tpl('index.template.html'), site, SITE_URL, { st
 if (fbOn) html = html.replace('</body>', FB_TAGS + '</body>');
 if (/\{\{\w+\}\}/.test(html)) throw new Error('빌드 실패: 채워지지 않은 자리표시({{…}})가 남았습니다.');
 if (/(href|src)="\/(assets|uploads)\//.test(html)) throw new Error('빌드 실패: 기본 주소에서 깨지는 절대 경로가 남았습니다.');
+html = versioned(html, ROOT);
 out('index.html', html);
+// 관리자 페이지(manage/index.html)도 같은 방식으로 버전을 붙입니다(원본을 고치는 것은 ?v= 값뿐).
+const managePath = path.join(ROOT, 'manage', 'index.html');
+if (fs.existsSync(managePath)) fs.writeFileSync(managePath, versioned(fs.readFileSync(managePath, 'utf8'), path.dirname(managePath)));
 // 404는 어느 깊이의 주소에서도 열리므로, 접속한 주소를 보고 사이트 기준 위치(base)를 정합니다.
 // 정식 도메인이면 "/", 기본 주소(아이디.github.io/저장소이름/...)면 "/저장소이름/".
 const BASE_SCRIPT = '<script>(function(){var s=location.pathname.split("/")[1];var b=/\\.github\\.io$/.test(location.hostname)&&s?"/"+s+"/":"/";document.write(\'<base href="\'+b+\'">\');})();</script>';
 const notFound = relative(renderNotFound(tpl('404.template.html'), site)).replace('<head>', `<head>\n${BASE_SCRIPT}`);
 if (/(href|src)="\/(assets|uploads)\//.test(notFound)) throw new Error('빌드 실패: 404.html에 절대 경로가 남았습니다.');
-out('404.html', notFound);
+out('404.html', versioned(notFound, ROOT));
 out('robots.txt', `User-agent: *\nAllow: /\nDisallow: /manage/\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 out('llms.txt', renderLlmsTxt(site, SITE_URL));
 
