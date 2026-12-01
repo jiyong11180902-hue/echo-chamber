@@ -489,3 +489,48 @@ a.mc-link:hover .mc{transform:translateY(-3px);box-shadow:0 18px 44px rgba(0,0,0
 
 .nf{background:var(--ink);color:#fff}
 @media (max-width:620px){.hero-ctas .btn-ink,.hero-ctas .btn-line{padding:0 16px;white-space:nowrap;font-size:15px}}
+
+/* 사진(v5, 2026-11-29): 첫 화면 사진 묶음 + 구역 사진. 사진은 Unsplash 무료 사진(푸터에 출처) */
+.ph{margin:0;overflow:hidden;border-radius:24px;background:var(--paper2)}
+.ph img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.ph:hover img{transform:scale(1.025)}
+.hvis{position:relative;aspect-ratio:1/1.02;width:100%;max-width:560px;justify-self:end}
+.hvis .echo{position:absolute;inset:-6%;max-width:none;width:auto;aspect-ratio:auto;z-index:0}
+.ph-main{position:absolute;left:8%;top:10%;width:84%;height:62%;z-index:1;box-shadow:0 30px 60px rgba(40,30,90,.18)}
+.ph-a,.ph-b{position:absolute;z-index:2;border:6px solid var(--white);border-radius:22px;box-shadow:0 18px 40px rgba(40,30,90,.16)}
+.ph-a{left:0;bottom:2%;width:46%;aspect-ratio:4/3}
+.ph-b{right:0;bottom:8%;width:42%;aspect-ratio:4/3}
+.hvis .badge-mark{position:absolute;z-index:3;left:50%;bottom:20%;width:64px;height:64px;transform:translateX(-50%);filter:drop-shadow(0 12px 24px rgba(120,110,220,.4))}
+.hvis .badge-mark .mark{width:100%;height:100%;display:block}
+.hvis .tag{z-index:4}
+.hvis .t1{left:2%;top:2%}.hvis .t2{right:-2%;top:30%}.hvis .t3{left:30%;bottom:-3%}
+.ab{align-items:center}
+.ab-body .h2{margin-bottom:6px}
+.ab-ph{aspect-ratio:4/3}
+.sv-ph{aspect-ratio:21/8;margin-bottom:clamp(28px,4vw,44px)}
+.sv-ph img{object-position:50% 40%}
+.pr{display:grid;grid-template-columns:1fr minmax(260px,.75fr);gap:0 clamp(24px,4vw,48px);align-items:center}
+.pr-ph{grid-column:2;grid-row:1 / span 2;aspect-ratio:4/3;align-self:stretch}
+.pr-t,.pr .pg{grid-column:1}
+.pr .pg{grid-template-columns:1fr}
+@media (max-width:900px){
+  .hvis{max-width:520px;justify-self:center;margin-top:12px}
+  .pr{grid-template-columns:1fr}
+  .pr-ph{grid-column:1;grid-row:auto;margin-bottom:22px}
+  .pr-t,.pr .pg{grid-column:1}
+}
+@media (max-width:620px){
+  .hvis{aspect-ratio:1/1.08}
+  .ph-main{left:4%;width:92%;top:12%;height:56%}
+  .ph-a,.ph-b{border-width:4px;border-radius:16px}
+  .sv-ph{aspect-ratio:16/9}
+  .hvis .badge-mark{width:52px;height:52px}
+}
+.hvis .tag{position:absolute;padding:9px 16px;border-radius:99px;background:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(20,18,28,.12),0 0 0 1px var(--line);font-size:14px;font-weight:800;white-space:nowrap;animation:float 6s ease-in-out infinite}
+.hvis .t2{animation-delay:2s}.hvis .t3{animation-delay:4s}
+.hvis .t1::before,.hvis .t2::before,.hvis .t3::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.hvis .t1::before{background:var(--lav)}.hvis .t2::before{background:var(--sky)}.hvis .t3::before{background:var(--lime)}
+.hvis .t1{left:0;top:4%}.hvis .t2{right:-3%;top:22%}.hvis .t3{left:auto;right:6%;bottom:0}
+.still .hvis .tag{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.hvis .tag{animation:none}}
+@media (max-width:620px){.hvis .tag{font-size:12.5px;padding:7px 12px}.hvis .t2{right:0}}

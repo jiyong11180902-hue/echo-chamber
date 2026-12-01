@@ -116,10 +116,13 @@ function renderBody(d, opts = {}) {
    <p class="hp" data-enter style="--i:2"><b data-edit="heroLead">${esc(ed.heroLead)}</b> <span data-edit="heroSub">${esc(ed.heroSub)}</span></p>
    <div class="hero-ctas" data-enter style="--i:3"><a class="btn-ink" href="#contact" data-edit="heroPrimary">${esc(ed.heroPrimary)}</a><a class="btn-line" href="#services" data-edit="heroSecondary">${esc(ed.heroSecondary)}</a></div>
   </div>
-  <div class="echo" aria-hidden="true">
-   <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span><span class="ring r4"></span>
-   <span class="core">${MARK('mark')}</span>
-   ${inds.map((t, i) => `<span class="tag t${i + 1}">${esc(t)}</span>`).join('')}
+  <div class="hvis">
+   <div class="echo" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span><span class="ring r4"></span></div>
+   <figure class="ph ph-main"><img src="assets/img/team.webp" alt="노트북 화면을 함께 보며 광고안을 고르는 팀" width="1400" height="934" fetchpriority="high"></figure>
+   <figure class="ph ph-a"><img src="assets/img/shoot.webp" alt="밝은 부엌에서 카메라로 콘텐츠를 촬영하는 장면" width="800" height="534" loading="lazy"></figure>
+   <figure class="ph ph-b"><img src="assets/img/design.webp" alt="색상표 옆에서 펜 태블릿으로 디자인하는 손" width="800" height="534" loading="lazy"></figure>
+   <span class="badge-mark" aria-hidden="true">${MARK('mark')}</span>
+   ${inds.map((t, i) => `<span class="tag t${i + 1}" aria-hidden="true">${esc(t)}</span>`).join('')}
   </div>
  </div>
  <div class="wrap">
@@ -149,11 +152,12 @@ function renderBody(d, opts = {}) {
 
   const about = `<section class="sec about" id="about"><div class="wrap">
  <div class="ab">
-  <div><span class="kicker">회사 소개</span><h2 class="h2">소리를 먼저 울려 보는 방,<br>에코챔버</h2></div>
   <div class="ab-body">
+   <span class="kicker">회사 소개</span><h2 class="h2">소리를 먼저 울려 보는 방,<br>에코챔버</h2>
    <p class="d" data-edit="aboutP1"${ed.aboutP1 ? '' : ' hidden'}>${esc(ed.aboutP1)}</p>
    <p class="d" data-edit="aboutP2"${ed.aboutP2 ? '' : ' hidden'}>${esc(ed.aboutP2)}</p>
   </div>
+  <figure class="ph ab-ph"><img src="assets/img/workshop.webp" alt="유리벽에 메모지를 붙이며 아이디어를 나누는 팀" width="1200" height="675" loading="lazy"></figure>
  </div>
  ${FRAG.pcards}
 </div></section>`;
@@ -162,6 +166,7 @@ function renderBody(d, opts = {}) {
   const svRows = sv.map((x, i) => `<article class="sc" data-svc="${esc(x.id)}"><span class="n">${pad(i + 1)}</span><h3 data-f="name">${esc(x.name)}</h3><div class="sc-body"><p data-f="summary">${esc(x.summary)}</p><ul class="tags" data-f="tags">${(x.highlights || []).map((h) => `<li>${esc(h)}</li>`).join('')}</ul></div><a class="sc-link" href="#contact" data-service="${esc(x.id)}">상담 신청 <span aria-hidden="true">→</span></a></article>`).join('');
   const services = `<section class="sec services" id="services"><div class="wrap">
  <div class="head"><div><span class="kicker">서비스</span><h2 class="h2">${esc(c.services.title)}</h2></div><p>${esc(c.services.intro)}</p></div>
+ <figure class="ph sv-ph"><img src="assets/img/report.webp" alt="노트북으로 광고 성과 그래프를 확인하는 모습" width="1400" height="1013" loading="lazy"></figure>
  <div class="sv-list">${svRows}</div>
  <p class="sv-note">${esc(c.services.note)}</p>
  <div class="channels"><span>다루는 매체</span><ul>${channels.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></div>
@@ -173,6 +178,7 @@ function renderBody(d, opts = {}) {
  <div class="head"><div><span class="kicker">일하는 방식</span><h2 class="h2">${esc((c.process && c.process.title) || '진행 순서')}</h2></div><p>${esc((c.process && c.process.intro) || '')}</p></div>
  <ol class="steps">${steps.map((st, i) => `<li><span class="sn">${i + 1}</span><h3>${esc(st.name)}</h3><p>${esc(st.work)}</p>${st.gets ? `<small>받으시는 것 · ${esc(st.gets)}</small>` : ''}</li>`).join('')}</ol>
  <div class="pr" id="promise">
+  <figure class="ph pr-ph"><img src="assets/img/journey.webp" alt="고객 여정 지도 위에 메모지를 붙이며 계획을 세우는 손" width="1100" height="734" loading="lazy"></figure>
   <h3 class="pr-t">맡기기 전에 드리는 약속</h3>
   <div class="pg">${promises.map((p, i) => `<div class="pi" data-promise="${i}"><span class="ck" aria-hidden="true"></span><div><h4 data-f="title">${esc(p.title)}</h4><p data-f="text">${esc(p.text)}</p></div></div>`).join('')}</div>
  </div>
@@ -271,7 +277,7 @@ function renderBody(d, opts = {}) {
   <div><h4>회사</h4><ul><li><a href="#about">회사 소개</a></li><li><a href="#faq">자주 묻는 질문</a></li></ul></div>
   <div><h4>연락</h4><ul><li><a href="#contact">프로젝트 상담 신청</a></li></ul><ul class="foot-contact" data-foot-slot>${footContact}</ul></div>
  </div>
- <div class="fb"><span data-biz-slot>${biz}</span><span>© 2026 echo-chamber. All rights reserved.</span><span>화면의 광고 카드는 예시 모형이며 실제 작업물이 아닙니다.</span></div>
+ <div class="fb"><span data-biz-slot>${biz}</span><span>© 2026 echo-chamber. All rights reserved.</span><span>화면의 광고 카드는 예시 모형이며 실제 작업물이 아닙니다. 사진: Unsplash</span></div>
 </div></footer>`;
 
   return `${header}<main id="main">${hero}${works}${about}${services}${how}${scene}${why}${faq}${contact}</main>${footer}`;
