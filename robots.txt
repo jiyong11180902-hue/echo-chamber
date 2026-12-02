@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /manage/
+Disallow: /admin/
 Sitemap: https://echo-chamber.co.kr/sitemap.xml

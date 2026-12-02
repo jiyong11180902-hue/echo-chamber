@@ -356,8 +356,11 @@ function buildJsonLd(d, siteUrl) {
   const orgId = siteUrl + '/#organization';
   const company = Object.assign({
     '@type': ['ProfessionalService', 'Organization'], '@id': orgId, name: '에코챔버', alternateName: 'echo-chamber', url: siteUrl,
-    description: s.metaDescription, slogan: s.slogan, knowsLanguage: 'ko-KR'
-  }, s.email ? { email: s.email } : {}, s.phone ? { telephone: s.phone } : {},
+    description: s.metaDescription, slogan: s.slogan, knowsLanguage: 'ko-KR',
+    logo: siteUrl + '/assets/brand/apple-touch-icon.png',
+    areaServed: { '@type': 'Country', name: '대한민국' },
+    knowsAbout: ['광고 대행', '소상공인 광고', '브랜딩', '숏폼 광고 제작', '네이버 블로그 마케팅', '검색 최적화', '퍼포먼스 광고']
+  }, s.bizNo ? { taxID: s.bizNo } : {}, s.email ? { email: s.email } : {}, s.phone ? { telephone: s.phone } : {},
   s.address ? { address: { '@type': 'PostalAddress', streetAddress: s.address, addressCountry: 'KR' } } : {},
   s.instagram ? { sameAs: [s.instagram] } : {},
   sv.length ? { hasOfferCatalog: { '@type': 'OfferCatalog', name: '에코챔버 서비스', itemListElement: sv.map((x) => ({ '@type': 'Offer', itemOffered: { '@id': `${siteUrl}/#service-${x.id}` } })) } } : {});

@@ -54,7 +54,7 @@ const BASE_SCRIPT = '<script>(function(){var s=location.pathname.split("/")[1];v
 const notFound = relative(renderNotFound(tpl('404.template.html'), site)).replace('<head>', `<head>\n${BASE_SCRIPT}`);
 if (/(href|src)="\/(assets|uploads)\//.test(notFound)) throw new Error('빌드 실패: 404.html에 절대 경로가 남았습니다.');
 out('404.html', versioned(notFound, ROOT));
-out('robots.txt', `User-agent: *\nAllow: /\nDisallow: /manage/\nSitemap: ${SITE_URL}/sitemap.xml\n`);
+out('robots.txt', `User-agent: *\nAllow: /\nDisallow: /manage/\nDisallow: /admin/\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 out('llms.txt', renderLlmsTxt(site, SITE_URL));
 // 관리자 "홈페이지 문구" 편집 화면의 처음 값(빌드 당시 홈페이지에 들어간 문구).
 out('assets/site-content.json', JSON.stringify(editableContent(site), null, 1) + '\n');
