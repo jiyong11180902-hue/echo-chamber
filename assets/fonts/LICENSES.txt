@@ -293,3 +293,5 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 
 
 Hanken Grotesk (hanken-grotesk-900.ttf) - SIL Open Font License 1.1, Hanken Design Co. (Google Fonts)
+
+Orbitron (assets/fonts/orbitron-latin.woff) - SIL OFL 1.1, see orbitron-OFL.txt

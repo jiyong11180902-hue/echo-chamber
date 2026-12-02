@@ -20,11 +20,11 @@
   window.matchMedia('(min-width: 901px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
 
   /* ----- 움직임 멈춤 버튼(카드 벽·흐르는 띠) ----- */
-  const pause = $('#pause');
-  if (pause) {
-    const setStill = (on) => { document.body.classList.toggle('still', on); pause.setAttribute('aria-pressed', String(on)); pause.textContent = on ? '움직임 재생' : '움직임 멈춤'; };
+  const pauses = $$('#pause, [data-pause]');
+  if (pauses.length) {
+    const setStill = (on) => { document.body.classList.toggle('still', on); pauses.forEach((b) => { b.setAttribute('aria-pressed', String(on)); b.textContent = on ? '움직임 재생' : '움직임 멈춤'; }); };
     if (reduce) setStill(true);
-    pause.addEventListener('click', () => setStill(!document.body.classList.contains('still')));
+    pauses.forEach((b) => b.addEventListener('click', () => setStill(!document.body.classList.contains('still'))));
   }
 
   /* ----- 서비스 카드: "이 일로 상담 신청" 누르면 신청서에 체크 ----- */

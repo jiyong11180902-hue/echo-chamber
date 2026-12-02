@@ -19,7 +19,7 @@ function jsonLd(obj) {
 }
 
 // ===== 확정 로고(E1 확성기 에코) — DESIGN.md 기준 =====
-const MARK = (cls = 'mark') => `<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect width="64" height="64" rx="18" fill="#B7B2FF"/><rect x="9.5" y="25" width="9.5" height="14" rx="3.5" fill="#000"/><path d="M18.5 24.6 42.6 14.6v34.8L18.5 39.4Z" fill="#000" stroke="#000" stroke-width="5" stroke-linejoin="round"/><circle cx="28.4" cy="30.4" r="3.15" fill="#B7B2FF"/><circle cx="36.2" cy="30.4" r="3.15" fill="#B7B2FF"/><path d="M49.6 25.4a9 9 0 0 1 0 13.2" fill="none" stroke="#000" stroke-width="4.6" stroke-linecap="round"/><path d="M54.6 20.4a16 16 0 0 1 0 23.2" fill="none" stroke="#000" stroke-width="4.6" stroke-linecap="round" opacity=".45"/></svg>`;
+const MARK = (cls = 'mark') => `<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M14 2H50L62 14V50L50 62H14L2 50V14Z" fill="#06100A" stroke="#39FF14" stroke-width="2.5"/><path d="M8 20h6M50 58h8" stroke="#FF2BD6" stroke-width="2" stroke-linecap="square"/><rect x="11" y="26" width="8.5" height="13" rx="2" fill="#39FF14"/><path d="M19.5 25.4 40.6 16.6v31.8L19.5 39.6Z" fill="#39FF14" stroke="#39FF14" stroke-width="4" stroke-linejoin="round"/><circle cx="27.8" cy="31.4" r="2.8" fill="#06100A"/><circle cx="34.4" cy="31.4" r="2.8" fill="#06100A"/><path d="M47 26.4a8 8 0 0 1 0 11.6" fill="none" stroke="#00F0FF" stroke-width="4" stroke-linecap="round"/><path d="M52 21.6a15 15 0 0 1 0 21.2" fill="none" stroke="#FF2BD6" stroke-width="4" stroke-linecap="round"/></svg>`;
 
 // 업종 칩 아이콘(선 아이콘). 색 칸은 CSS가 칠합니다.
 const ICONS = {
@@ -76,7 +76,7 @@ function editableContent(d) {
   return {
     heroLead: s.heroLead || DEFAULT_HERO_LEAD,
     heroSub: s.heroSub || '',
-    heroPrimary: s.heroPrimary || '프로젝트 상담 신청',
+    heroPrimary: s.heroPrimary || '무료 견적 신청',
     heroSecondary: s.heroSecondary || '할 수 있는 일 보기',
     aboutP1: paras[0] || '',
     aboutP2: paras.length > 1 ? paras[paras.length - 1] : '',
@@ -87,17 +87,48 @@ function editableContent(d) {
   };
 }
 
+// 2026-12-02 리디자인: 업종별 실사 사진(assets/img/ind/*.webp, Higgsfield 생성 실사 이미지). 소상공인 업종을 먼저 보여 줍니다.
+const IND_SMB = [
+  ['cafe', '카페', '인스타 릴스 · 플레이스 사진', '라테를 붓는 바리스타'],
+  ['restaurant', '음식점', '네이버 플레이스 · 블로그 체험단', '찌개와 반찬을 차려 내는 식당 사장님'],
+  ['bakery', '베이커리', '신메뉴 숏폼 · 지역 타깃 광고', '오븐에서 빵을 꺼내는 제빵사'],
+  ['salon', '미용실', '스타일 사진 · 예약 유도 광고', '손님 머리를 다듬는 미용사'],
+  ['nail', '네일숍', '디자인 카드뉴스 · 인스타 광고', '젤 네일을 칠하는 네일 아티스트'],
+  ['lash', '속눈썹·반영구', '시술 전후 안내 · 예약 문의 광고', '속눈썹 연장을 하는 시술자'],
+  ['skin', '피부관리', '관리 과정 영상 · 재방문 광고', '얼굴 관리를 받는 손님'],
+  ['flower', '꽃집', '기념일 시즌 광고 · 플레이스', '꽃다발을 만드는 플로리스트'],
+  ['academy', '학원', '학부모 대상 검색광고 · 블로그', '학생들에게 문제 풀이를 알려 주는 선생님'],
+  ['gym', '헬스·PT', '체험 등록 광고 · 숏폼', '회원의 운동을 지도하는 트레이너'],
+  ['pilates', '필라테스', '체험 수업 광고 · 인스타', '리포머 기구 수업을 하는 강사'],
+  ['shop', '온라인 쇼핑몰', '상품 상세 · 메타 전환 광고', '주문 상품을 상자에 포장하는 쇼핑몰 대표']
+];
+const IND_BIZ = [
+  ['clinic', '병원·의원', '의료광고 규정 점검 · 검색광고', '환자에게 설명하는 의사'],
+  ['estate', '분양·부동산', '모델하우스 방문 예약 광고', '단지 모형을 보여 주는 분양 상담사'],
+  ['factory', '제조기업', '회사 소개 영상 · B2B 홈페이지', '생산 라인에서 부품을 검사하는 직원'],
+  ['public', '관공서·공공기관', '정책 홍보 카드뉴스 · 영상', '민원 창구에서 어르신을 돕는 공무원']
+];
+const indCard = ([k, name, ads, alt], dup) => `<a class="ind-card" href="#contact" data-ind="${k}"${dup ? ' aria-hidden="true" tabindex="-1"' : ''}><figure><img src="assets/img/ind/${k}.webp" alt="${dup ? '' : esc(alt)}" width="900" height="1125" fetchpriority="low" decoding="async"></figure><div class="ind-tx"><b>${esc(name)}</b><span>${esc(ads)}</span></div><i class="ind-go" aria-hidden="true">→</i></a>`;
+
+// 업종 사진 슬라이드: 옆으로 계속 흐르도록 한 묶음을 8장 이상으로 채운 뒤 한 번 더 붙입니다(복제본은 화면 낭독기·탭 이동에서 제외).
+function indTrack(list, rev) {
+  let set = list.slice(); while (set.length < 8) set = set.concat(list);
+  const first = set.map((x, i) => indCard(x, i >= list.length)).join('');
+  const second = set.map((x) => indCard(x, true)).join('');
+  return `<div class="ind-track"><div class="ind-row${rev ? ' rev' : ''}" style="--n:${set.length}">${first}${second}</div></div>`;
+}
+
 function renderBody(d, opts = {}) {
   const { settings: s, services: allSv, content: c } = d;
   const sv = allSv.filter((x) => x.published);
   const ed = editableContent(d);
 
-  const navItems = [['소개', '#about'], ['서비스', '#services'], ['일하는 방식', '#how'], ['업종', '#work'], ['자주 묻는 질문', '#faq']];
+  const navItems = [['업종별 광고', '#industries'], ['서비스', '#services'], ['일하는 방식', '#how'], ['회사 소개', '#about'], ['자주 묻는 질문', '#faq']];
   const header = `<a class="skip" href="#main">본문 바로가기</a>
 <header class="nav" id="nav"><div class="in">
-  <a class="logo" href="#top" aria-label="에코챔버 echo-chamber 처음으로">${upImg(s.logo) ? `<img src="${esc(s.logo)}" alt="" width="30" height="30">` : `<span class="logo-mark">${MARK('mark')}</span>`}echo-chamber</a>
+  <a class="logo" href="#top" aria-label="에코챔버 echo-chamber 처음으로">${upImg(s.logo) ? `<img src="${esc(s.logo)}" alt="" width="30" height="30">` : `<span class="logo-mark">${MARK('mark')}</span>`}<span class="logo-tx" data-text="echo-chamber">echo-chamber</span></a>
   <nav class="menu" id="menu" aria-label="주 메뉴">${navItems.map(([t, h]) => `<a href="${h}">${t}</a>`).join('')}</nav>
-  <a class="cta" href="#contact">상담 신청 <span aria-hidden="true">→</span></a>
+  <a class="cta" href="#contact">무료 견적 신청 <span aria-hidden="true">→</span></a>
   <button class="burger" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="메뉴 열기"><i></i><i></i><i></i></button>
 </div></header>`;
 
@@ -106,34 +137,36 @@ function renderBody(d, opts = {}) {
   const industries = ((c.industries && c.industries.items) || []).map((x) => (typeof x === 'string' ? x : x.name)).filter(Boolean);
   const inds = (industries.length ? industries : ['분양·부동산', '이커머스·쇼핑몰', '병원·의원']).slice(0, 3);
   const stepsN = c.process && c.process.steps ? c.process.steps.length : 6;
-  const hero = `<section class="hero" id="top">
- <div class="hero-bg" aria-hidden="true"><span class="hg hg1"></span><span class="hg hg2"></span><span class="hg hg3"></span>
-  <svg class="hwaves" viewBox="0 0 1000 1000" focusable="false"><circle cx="500" cy="500" r="150" class="w-l"/><circle cx="500" cy="500" r="200" /><circle cx="500" cy="500" r="250" /><circle cx="500" cy="500" r="300" class="w-l"/><circle cx="500" cy="500" r="350" /><circle cx="500" cy="500" r="400" /><circle cx="500" cy="500" r="450" class="w-l"/></svg><span class="hgrain"></span></div>
- <div class="wrap hero-in">
-  <div class="hcopy">
-   <h1 class="hco" data-enter style="--i:0"><span class="dot" aria-hidden="true"></span>광고대행사 에코챔버 echo-chamber</h1>
-   <p class="hbig" aria-hidden="true" data-enter style="--i:1">작게 말해도<br><em>멀리 울리게.</em></p>
-   <p class="hp" data-enter style="--i:2"><b data-edit="heroLead">${esc(ed.heroLead)}</b> <span data-edit="heroSub">${esc(ed.heroSub)}</span></p>
-   <div class="hero-ctas" data-enter style="--i:3"><a class="btn-ink" href="#contact" data-edit="heroPrimary">${esc(ed.heroPrimary)}</a><a class="btn-line" href="#services" data-edit="heroSecondary">${esc(ed.heroSecondary)}</a></div>
+  const hero = `<section class="hx" id="top">
+ <div class="wrap hx-in">
+  <div class="hx-copy">
+   <h1 class="hx-co" data-enter style="--i:0"><span class="dot" aria-hidden="true"></span>광고대행사 에코챔버 echo-chamber</h1>
+   <p class="hx-big" aria-hidden="true" data-enter style="--i:1"><span class="hx-pre">동네 가게부터 기업까지,</span>손님이 <em>찾아오게</em><br>만드는 광고</p>
+   <p class="hx-p" data-enter style="--i:2"><b data-edit="heroLead">${esc(ed.heroLead)}</b> <span data-edit="heroSub">${esc(ed.heroSub)}</span></p>
   </div>
-  <div class="hvis">
-   <div class="echo" aria-hidden="true"><span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span><span class="ring r4"></span></div>
-   <figure class="ph ph-main"><img src="assets/img/team.webp" alt="노트북 화면을 함께 보며 광고안을 고르는 팀" width="1400" height="934" fetchpriority="high"></figure>
-   <figure class="ph ph-a"><img src="assets/img/shoot.webp" alt="밝은 부엌에서 카메라로 콘텐츠를 촬영하는 장면" width="800" height="534" loading="lazy"></figure>
-   <figure class="ph ph-b"><img src="assets/img/design.webp" alt="색상표 옆에서 펜 태블릿으로 디자인하는 손" width="800" height="534" loading="lazy"></figure>
-   <span class="badge-mark" aria-hidden="true">${MARK('mark')}</span>
-   ${inds.map((t, i) => `<span class="tag t${i + 1}" aria-hidden="true">${esc(t)}</span>`).join('')}
+  <div class="hx-vis" data-enter style="--i:2">
+   <figure class="hx-ph"><img src="assets/img/ind/hero.webp" alt="모니터에 띄운 광고 사진과 시안을 함께 검토하는 광고 제작팀" width="1600" height="1075" fetchpriority="high"></figure>
+   <div class="hx-note" aria-hidden="true"><span class="hx-mark">${MARK('mark')}</span><div><b>업종 맞춤 광고</b><small>카페 · 미용실 · 학원 · 병원 · 분양</small></div></div>
+   <ul class="hx-strip" aria-hidden="true">${['cafe', 'salon', 'nail', 'pilates'].map((k) => `<li><img src="assets/img/ind/${k}.webp" alt="" width="900" height="1125" loading="lazy"></li>`).join('')}</ul>
   </div>
  </div>
+ <div class="wrap hx-cta-c" data-enter style="--i:3"><a class="btn-lime btn-xl" href="#contact">무료 견적 신청 <span aria-hidden="true">→</span></a><p>업종과 상황만 알려 주시면 무료로 견적을 보내 드립니다.</p></div>
  <div class="wrap">
   <ul class="facts" data-enter style="--i:4">
+   <li><b>${IND_SMB.length + IND_BIZ.length}개</b><span>업종별 맞춤 광고 예시</span></li>
    <li><b>${sv.length}</b><span>맡길 수 있는 서비스</span></li>
    <li><b>${stepsN}단계</b><span>같은 순서로 진행</span></li>
-   <li><b>${inds.length}</b><span>주력 업종</span></li>
    <li><b>고객 명의</b><span>광고 계정·결제수단</span></li>
   </ul>
  </div>
 </section>`;
+
+  const industriesSec = `<section class="ind" id="industries"><div class="wrap">
+ <div class="ind-head"><div><span class="kicker">업종별 광고</span><button class="pause ind-pause" type="button" data-pause aria-pressed="false">움직임 멈춤</button><h2 class="h2">우리 가게, 우리 회사에<br>맞는 광고를 만듭니다</h2></div><p>업종마다 손님이 광고를 보는 곳과 결정하는 이유가 다릅니다. 가장 많이 맡기시는 동네 가게부터 병원·분양·기업·관공서까지, 업종에 맞는 채널과 문구로 시작합니다.</p></div>
+ <div class="ind-group"><h3 class="ind-gt"><span>01</span>동네 가게 · 소상공인</h3>${indTrack(IND_SMB, false)}</div>
+ <div class="ind-group"><h3 class="ind-gt"><span>02</span>병원 · 분양 · 기업 · 공공기관</h3>${indTrack(IND_BIZ, true)}</div>
+ <p class="ind-more">목록에 없는 업종도 맡습니다. <a href="#contact">우리 업종도 되는지 물어보기 <span aria-hidden="true">→</span></a></p>
+</div></section>`;
 
   // 작업 예시 카드: 두 줄이 반대 방향으로 옆으로 흐릅니다(관리자 "슬라이드 카드"·편집 모드가 이 줄을 다시 채웁니다).
   const mocks = (FRAG.wall.match(/<div class="mc [^"]*" data-slot="[^"]+">[\s\S]*?<span class="ex">예시<\/span><\/div>/g) || []);
@@ -185,7 +218,7 @@ function renderBody(d, opts = {}) {
 </div></section>`;
 
   const scene = `<section class="scene" id="work" aria-label="업종별 광고 시안 예시">
- <div class="wrap scene-head"><span class="kicker">주력 업종</span><h2 class="h2">${inds.map(esc).join(' · ')}</h2><p>업종마다 고객이 묻는 것과 광고 규정이 다릅니다. 업종에 맞춘 시안 예시입니다.</p></div>
+ <div class="wrap scene-head"><span class="kicker">시안 예시</span><h2 class="h2">${inds.map(esc).join(' · ')}</h2><p>업종마다 고객이 묻는 것과 광고 규정이 다릅니다. 업종에 맞춘 시안 예시입니다.</p></div>
  ${FRAG.scene}
 </section>`;
 
@@ -272,15 +305,15 @@ function renderBody(d, opts = {}) {
   ].join('');
   const footer = `<footer class="foot"><div class="wrap">
  <div class="fg">
-  <div><a class="logo" href="#top"><span class="logo-mark">${MARK('mark')}</span>echo-chamber</a><p class="tagline">${esc(s.slogan)}</p></div>
-  <div><h4>서비스</h4><ul><li><a href="#services">서비스 ${sv.length}개</a></li><li><a href="#how">일하는 방식</a></li><li><a href="#work">주력 업종</a></li></ul></div>
+  <div><a class="logo" href="#top"><span class="logo-mark">${MARK('mark')}</span><span class="logo-tx" data-text="echo-chamber">echo-chamber</span></a><p class="tagline">${esc(s.slogan)}</p></div>
+  <div><h4>서비스</h4><ul><li><a href="#services">서비스 ${sv.length}개</a></li><li><a href="#how">일하는 방식</a></li><li><a href="#industries">업종별 광고</a></li><li><a href="#work">시안 예시</a></li></ul></div>
   <div><h4>회사</h4><ul><li><a href="#about">회사 소개</a></li><li><a href="#faq">자주 묻는 질문</a></li></ul></div>
-  <div><h4>연락</h4><ul><li><a href="#contact">프로젝트 상담 신청</a></li></ul><ul class="foot-contact" data-foot-slot>${footContact}</ul></div>
+  <div><h4>연락</h4><ul><li><a href="#contact">무료 견적 신청</a></li></ul><ul class="foot-contact" data-foot-slot>${footContact}</ul></div>
  </div>
- <div class="fb"><span data-biz-slot>${biz}</span><span>© 2026 echo-chamber. All rights reserved.</span><span>화면의 광고 카드는 예시 모형이며 실제 작업물이 아닙니다. 사진: Unsplash</span></div>
+ <div class="fb"><span data-biz-slot>${biz}</span><span>© 2026 echo-chamber. All rights reserved.</span><span>화면의 광고 카드는 예시 모형이며 실제 작업물이 아닙니다. 업종 사진은 AI로 만든 실사 연출 이미지이며 실제 고객 매장이 아닙니다. 그 밖의 사진: Unsplash</span></div>
 </div></footer>`;
 
-  return `${header}<main id="main">${hero}${works}${about}${services}${how}${scene}${why}${faq}${contact}</main>${footer}`;
+  return `${header}<main id="main">${hero}${industriesSec}${services}${works}${about}${how}${scene}${why}${faq}${contact}</main>${footer}`;
 }
 
 // 검색엔진 소유 확인 태그(값은 어드민에서 입력). 값이 없으면 태그를 내보내지 않습니다.
