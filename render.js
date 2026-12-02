@@ -156,7 +156,7 @@ function renderBody(d, opts = {}) {
    <li><b>${IND_SMB.length + IND_BIZ.length}개</b><span>업종별 맞춤 광고 예시</span></li>
    <li><b>${sv.length}</b><span>맡길 수 있는 서비스</span></li>
    <li><b>${stepsN}단계</b><span>같은 순서로 진행</span></li>
-   <li><b>고객 명의</b><span>광고 계정·결제수단</span></li>
+   <li><b>모든 자료</b><span>고객님께 드립니다</span></li>
   </ul>
  </div>
 </section>`;
