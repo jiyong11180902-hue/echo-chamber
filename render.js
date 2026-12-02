@@ -110,6 +110,18 @@ const IND_BIZ = [
 ];
 const indCard = ([k, name, ads, alt], dup) => `<a class="ind-card" href="#contact" data-ind="${k}"${dup ? ' aria-hidden="true" tabindex="-1"' : ''}><figure><img src="assets/img/ind/${k}.webp" alt="${dup ? '' : esc(alt)}" width="900" height="1125" fetchpriority="low" decoding="async"></figure><div class="ind-tx"><b>${esc(name)}</b><span>${esc(ads)}</span></div><i class="ind-go" aria-hidden="true">→</i></a>`;
 
+// 고객 후기(예시): 사진은 Higgsfield로 만든 실사 연출 이미지(assets/img/rv/*.webp). 실제 후기가 모이면 이 목록을 바꿉니다.
+const REVIEWS = [
+  ['salon', '미용실', '서울 마포구 · 헤어살롱 원장', '스타일 사진 정리 · 네이버 플레이스', '손님이 많이 찾는 스타일 사진부터 다시 찍고 플레이스를 정리했어요. 비는 평일에 맞춰 광고를 돌리니 예약이 고르게 들어옵니다.', '미용실 의자 옆에 선 미용실 원장'],
+  ['nail', '네일숍', '경기 성남시 · 네일숍 대표', '인스타 디자인 카드 · 지역 광고', '이번 달 디자인을 카드로 묶어 올리니 문의가 디자인 사진을 들고 와요. 상담 시간이 확 줄었습니다.', '완성된 네일을 보여 주는 네일숍 대표와 손님'],
+  ['lash', '속눈썹·반영구', '서울 송파구 · 반영구 스튜디오 원장', '시술 안내 콘텐츠 · 예약 광고', '시술 전후 주의할 점을 쉽게 정리해 주셔서 같은 질문이 줄었어요. 광고 문구도 규정에 맞게 먼저 걸러 주셔서 안심이 됩니다.', '시술 도구를 정리하는 반영구 스튜디오 원장'],
+  ['estate', '분양대행', '인천 · 분양대행사 팀장', '모델하우스 방문 예약 광고', '분양 조건이 공고문과 어긋나지 않게 매번 확인해 주세요. 방문 예약이 몰리는 요일을 보고 예산을 옮기는 속도가 빠릅니다.', '모델하우스 안내 데스크에서 방문객을 맞는 분양 팀장'],
+  ['clinic', '개인병원', '대전 · 내과의원 원장', '의료광고 규정 점검 · 검색광고', '의료광고는 쓸 수 없는 말이 많아 늘 걱정이었는데, 심의 기준부터 챙겨 주셨어요. 블로그와 검색광고를 한 번에 맡길 수 있어 편합니다.', '병원 접수대 앞에 선 원장과 간호사'],
+  ['pilates', '필라테스', '부산 해운대구 · 필라테스 대표', '체험 수업 숏폼 · 인스타 광고', '수업 장면을 짧은 영상으로 만들어 체험 수업 광고에 붙였어요. 처음 오시는 분들이 분위기를 미리 알고 오십니다.', '리포머 위에서 태블릿을 보는 필라테스 대표'],
+  ['cafe', '카페', '서울 성수동 · 카페 사장님 부부', '신메뉴 릴스 · 플레이스 사진', '신메뉴가 나올 때마다 릴스와 플레이스 사진을 같이 바꿔 주세요. 결과는 매주 숫자 그대로 보고받습니다.', '카운터에서 손님에게 커피를 건네는 카페 사장님 부부']
+];
+const rvCard = ([k, ind, who, did, quote, alt], dup) => `<figure class="rv-card"${dup ? ' aria-hidden="true"' : ''}><div class="rv-ph"><img src="assets/img/rv/${k}.webp" alt="${dup ? '' : esc(alt)}" width="1200" height="900" fetchpriority="low" decoding="async"><span class="rv-ind">${esc(ind)}</span></div><blockquote><p>${esc(quote)}</p></blockquote><figcaption><b>${esc(who)}</b><span>${esc(did)}</span></figcaption><span class="rv-ex">예시</span></figure>`;
+
 // 업종 사진 슬라이드: 옆으로 계속 흐르도록 한 묶음을 8장 이상으로 채운 뒤 한 번 더 붙입니다(복제본은 화면 낭독기·탭 이동에서 제외).
 function indTrack(list, rev) {
   let set = list.slice(); while (set.length < 8) set = set.concat(list);
@@ -123,7 +135,7 @@ function renderBody(d, opts = {}) {
   const sv = allSv.filter((x) => x.published);
   const ed = editableContent(d);
 
-  const navItems = [['업종별 광고', '#industries'], ['서비스', '#services'], ['일하는 방식', '#how'], ['회사 소개', '#about'], ['자주 묻는 질문', '#faq']];
+  const navItems = [['업종별 광고', '#industries'], ['고객 후기', '#reviews'], ['서비스', '#services'], ['일하는 방식', '#how'], ['회사 소개', '#about'], ['자주 묻는 질문', '#faq']];
   const header = `<a class="skip" href="#main">본문 바로가기</a>
 <header class="nav" id="nav"><div class="in">
   <a class="logo" href="#top" aria-label="에코챔버 echo-chamber 처음으로">${upImg(s.logo) ? `<img src="${esc(s.logo)}" alt="" width="30" height="30">` : `<span class="logo-mark">${MARK('mark')}</span>`}<span class="logo-tx" data-text="echo-chamber">echo-chamber</span></a>
@@ -175,13 +187,11 @@ function renderBody(d, opts = {}) {
   // 넓은 화면에서도 줄이 끊기지 않게 한 묶음을 12장 이상으로 채운 뒤, 흐름 반복용으로 한 번 더 붙입니다.
   const fill = (l) => { let r = l.slice(); while (l.length && r.length < 12) r = r.concat(l); return r; };
   const row = (list, cls) => { const f = fill(list).join(''); return `<div class="col${cls}" aria-hidden="true">${f}${f}</div>`; };
-  const works = `<section class="works" aria-label="광고 시안 예시">
- <div class="wrap works-head">
-  <div><span class="kicker">작업 예시</span><h2 class="h2">업종에 맞춰 만드는 광고 시안</h2></div>
-  <button class="pause" id="pause" type="button" aria-pressed="false">움직임 멈춤</button>
- </div>
- <div class="wallbox"><div class="wall">${row(uniq.slice(0, half), '')}${row(uniq.slice(half), ' rev')}</div></div>
-</section>`;
+  const reviews = `<section class="rv" id="reviews"><div class="wrap">
+ <div class="rv-head"><div><span class="kicker">고객 후기</span><button class="pause ind-pause rv-pause" type="button" data-pause aria-pressed="false">움직임 멈춤</button><h2 class="h2">맡겨 주신 분들이<br>이렇게 말합니다</h2></div><p>미용실부터 분양대행, 개인병원까지. 업종은 달라도 바라는 것은 같습니다. 손님이 찾아오고, 결과를 숫자 그대로 확인하는 것.</p></div>
+ <div class="ind-track rv-track"><div class="ind-row rv-row" style="--n:${REVIEWS.length}">${REVIEWS.map((r) => rvCard(r, false)).join('')}${REVIEWS.map((r) => rvCard(r, true)).join('')}</div></div>
+ <p class="rv-note">위 후기와 사진은 홈페이지 구성을 위한 예시입니다. 실제 고객 후기가 모이면 바꿔 싣습니다.</p>
+</div></section>`;
 
   const about = `<section class="sec about" id="about"><div class="wrap">
  <div class="ab">
@@ -217,10 +227,7 @@ function renderBody(d, opts = {}) {
  </div>
 </div></section>`;
 
-  const scene = `<section class="scene" id="work" aria-label="업종별 광고 시안 예시">
- <div class="wrap scene-head"><span class="kicker">시안 예시</span><h2 class="h2">${inds.map(esc).join(' · ')}</h2><p>업종마다 고객이 묻는 것과 광고 규정이 다릅니다. 업종에 맞춘 시안 예시입니다.</p></div>
- ${FRAG.scene}
-</section>`;
+
 
   const why = `<section class="sec why"><div class="wrap">
  <div class="head"><div><span class="kicker">맡기는 이유</span><h2 class="h2">에코챔버에 맡기면<br>이렇게 다릅니다</h2></div></div>
@@ -306,14 +313,14 @@ function renderBody(d, opts = {}) {
   const footer = `<footer class="foot"><div class="wrap">
  <div class="fg">
   <div><a class="logo" href="#top"><span class="logo-mark">${MARK('mark')}</span><span class="logo-tx" data-text="echo-chamber">echo-chamber</span></a><p class="tagline">${esc(s.slogan)}</p></div>
-  <div><h4>서비스</h4><ul><li><a href="#services">서비스 ${sv.length}개</a></li><li><a href="#how">일하는 방식</a></li><li><a href="#industries">업종별 광고</a></li><li><a href="#work">시안 예시</a></li></ul></div>
+  <div><h4>서비스</h4><ul><li><a href="#services">서비스 ${sv.length}개</a></li><li><a href="#how">일하는 방식</a></li><li><a href="#industries">업종별 광고</a></li><li><a href="#reviews">고객 후기</a></li></ul></div>
   <div><h4>회사</h4><ul><li><a href="#about">회사 소개</a></li><li><a href="#faq">자주 묻는 질문</a></li></ul></div>
   <div><h4>연락</h4><ul><li><a href="#contact">무료 견적 신청</a></li></ul><ul class="foot-contact" data-foot-slot>${footContact}</ul></div>
  </div>
- <div class="fb"><span data-biz-slot>${biz}</span><span>© 2026 echo-chamber. All rights reserved.</span><span>화면의 광고 카드는 예시 모형이며 실제 작업물이 아닙니다. 업종 사진은 AI로 만든 실사 연출 이미지이며 실제 고객 매장이 아닙니다. 그 밖의 사진: Unsplash</span></div>
+ <div class="fb"><span data-biz-slot>${biz}</span><span>© 2026 echo-chamber. All rights reserved.</span><span>고객 후기는 예시이며 실제 고객 후기가 아닙니다. 업종·후기 사진은 AI로 만든 실사 연출 이미지이며 실제 고객 매장이 아닙니다. 그 밖의 사진: Unsplash</span></div>
 </div></footer>`;
 
-  return `${header}<main id="main">${hero}${industriesSec}${services}${works}${about}${how}${scene}${why}${faq}${contact}</main>${footer}`;
+  return `${header}<main id="main">${hero}${industriesSec}${reviews}${services}${about}${how}${why}${faq}${contact}</main>${footer}`;
 }
 
 // 검색엔진 소유 확인 태그(값은 어드민에서 입력). 값이 없으면 태그를 내보내지 않습니다.
