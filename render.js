@@ -399,4 +399,4 @@ function renderNotFound(template, d) {
   return template.replace(/\{\{(\w+)\}\}/g, (m, k) => ({ TITLE: esc(n.title), TEXT: esc(n.text), BUTTON: esc(n.button) }[k] || ''));
 }
 
-module.exports = { renderIndex, renderLlmsTxt, renderNotFound, editableContent, esc, tone };
+module.exports = { renderIndex, renderLlmsTxt, renderNotFound, editableContent, esc, tone, faviconTags, headExtra, jsonLd };

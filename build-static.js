@@ -44,6 +44,30 @@ if (fbOn) html = html.replace('</body>', FB_TAGS + '</body>');
 if (/\{\{\w+\}\}/.test(html)) throw new Error('빌드 실패: 채워지지 않은 자리표시({{…}})가 남았습니다.');
 if (/(href|src)="\/(assets|uploads)\//.test(html)) throw new Error('빌드 실패: 기본 주소에서 깨지는 절대 경로가 남았습니다.');
 html = versioned(html, ROOT);
+// 2026-12-10 새 홈페이지(소리 울림·전략 중심): assets/home.json 의 처음 문구로 그립니다. 관리자 "새 홈페이지" 탭이 같은 칸을 고칩니다.
+// (예전 홈페이지는 ../_backup-2026-12-10-v2/ 에 있고, 위 html 변수로 계속 만들 수 있습니다.)
+const HOME = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets', 'home.json'), 'utf8'));
+const EchoHome = require('./assets/home-render.js');
+{
+  const { faviconTags, headExtra, jsonLd, esc } = require('./render');
+  const c = HOME.content, st = site.settings;
+  const orgId = SITE_URL + '/#organization';
+  const ld = { '@context': 'https://schema.org', '@graph': [
+    Object.assign({ '@type': ['ProfessionalService', 'Organization'], '@id': orgId, name: '에코챔버', alternateName: 'echo-chamber', url: SITE_URL, description: c.metaDesc, slogan: c.heroLine1 + ' ' + c.heroLine2,
+      logo: SITE_URL + '/assets/brand/apple-touch-icon.png', areaServed: { '@type': 'Country', name: '대한민국' }, knowsLanguage: 'ko-KR',
+      knowsAbout: ['소상공인 마케팅', '자영업 광고', '마케팅 진단', '브랜딩', '네이버 플레이스', '검색 최적화', '숏폼 광고'] },
+      st.email ? { email: st.email } : {}, st.instagram ? { sameAs: [st.instagram] } : {}),
+    { '@type': 'WebSite', '@id': SITE_URL + '/#website', url: SITE_URL, name: '에코챔버 echo-chamber', inLanguage: 'ko-KR', publisher: { '@id': orgId } },
+    { '@type': 'FAQPage', '@id': SITE_URL + '/#faq', url: SITE_URL + '/#faq', inLanguage: 'ko-KR', mainEntity: (c.faq || []).map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }
+  ] };
+  const FB_HOME = fbOn ? '<script src="assets/firebase-config.js"></script>\n<script type="module" src="assets/firebase-inquiry.js"></script>\n<script src="assets/site-settings.js" defer></script>\n' : '';
+  const map = { TITLE: esc(c.metaTitle), DESC: esc(c.metaDesc), CANON: esc(SITE_URL + '/'), TWCARD: headExtra(st, SITE_URL).includes('og:image') ? 'summary_large_image' : 'summary',
+    FAVICON: faviconTags(st), HEADEXTRA: headExtra(st, SITE_URL), JSONLD: jsonLd(ld), BODY: EchoHome.page(c, { settings: st, form: fbOn }), FBTAGS: FB_HOME };
+  let home = relative(tpl('home.template.html').replace(/\{\{(\w+)\}\}/g, (m, k) => (k in map ? map[k] : m)));
+  if (/\{\{\w+\}\}/.test(home)) throw new Error('빌드 실패: 새 홈페이지에 채워지지 않은 자리표시가 남았습니다.');
+  if (/(href|src)="\/(assets|uploads)\//.test(home)) throw new Error('빌드 실패: 새 홈페이지에 절대 경로가 남았습니다.');
+  html = versioned(home, ROOT);
+}
 out('index.html', html);
 // 관리자 페이지(manage/index.html)도 같은 방식으로 버전을 붙입니다(원본을 고치는 것은 ?v= 값뿐).
 const managePath = path.join(ROOT, 'manage', 'index.html');

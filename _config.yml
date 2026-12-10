@@ -6,6 +6,7 @@ exclude:
   - render.js
   - build-static.js
   - index.template.html
+  - home.template.html
   - 404.template.html
   - README-운영방법.md
   - 시작.bat

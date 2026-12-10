@@ -142,3 +142,26 @@ button, input, select { font: inherit; color: inherit; }
   .cthumb { width: 84px; height: 104px; }
   .cadd-url { flex-basis: 100%; }
 }
+
+/* 새 홈페이지 편집 */
+.he-form{max-width:980px}
+.he-grp{padding:0;overflow:hidden}
+.he-grp>summary{cursor:pointer;list-style:none;padding:16px 18px;font-weight:800;font-size:17px;display:flex;justify-content:space-between;align-items:center}
+.he-grp>summary::after{content:"열기";font-size:13px;color:var(--mute);font-weight:600}
+.he-grp[open]>summary::after{content:"접기"}
+.he-grp>summary::-webkit-details-marker{display:none}
+.he-grp[open]{padding-bottom:18px}
+.he-grp>*:not(summary){margin:0 18px}
+.he-field{display:grid;gap:6px}
+.he-field label{font-weight:700;font-size:14px;display:flex;justify-content:space-between;gap:10px}
+.he-field input,.he-field textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;resize:vertical}
+.he-img-row{display:grid;grid-template-columns:160px 1fr;gap:12px;align-items:start}
+.he-thumb{aspect-ratio:4/3;border-radius:10px;background:var(--soft);display:grid;place-items:center;overflow:hidden}
+.he-thumb img{width:100%;height:100%;object-fit:cover}
+.he-img-side{display:grid;gap:8px}
+.he-list{display:grid;gap:10px;padding:12px;border:1px dashed var(--line);border-radius:14px}
+.he-list-title{font-weight:800}
+.he-item{display:grid;gap:10px;padding:14px;border-radius:12px;background:var(--soft)}
+.he-item-head{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.he-item-head b{margin-right:auto}
+@media (max-width:640px){.he-img-row{grid-template-columns:1fr}}

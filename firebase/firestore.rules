@@ -127,6 +127,18 @@ service cloud.firestore {
     }
 
     // 그 밖의 모든 경로는 거부합니다.
+    // 새 홈페이지 글자·사진(관리자 "새 홈페이지" 탭). 누구나 읽고, 관리자만 저장합니다.
+    match /site/home {
+      allow get: if true;
+      allow list: if false;
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly(['c', 'updatedAt'])
+        && request.resource.data.c is map
+        && request.resource.data.c.size() <= 120
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }

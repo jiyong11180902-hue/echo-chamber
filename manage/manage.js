@@ -22,7 +22,9 @@ const setMsg = (el, text, kind) => { el.textContent = text || ''; el.className =
 const cfg = window.ECHO_FIREBASE || {};
 const state = { items: [], filter: 'all', selected: null, api: null, db: null, auth: null };
 
-boot().catch((err) => {
+// 이 PC 시험용(?demo=1): 로그인 없이 새 홈페이지 칸만 그려 봅니다(home-editor.js). 저장은 되지 않습니다.
+const DEMO = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && /[?&]demo=1/.test(location.search);
+if (!DEMO) boot().catch((err) => {
   console.warn('[manage] boot failed', err);
   setMsg($('#bootMsg'), '관리자 화면을 불러오지 못했습니다. 새로고침해 주세요.', 'bad');
 });
@@ -80,6 +82,7 @@ function selectTab(id) {
   show($('#txtView'), id === 'tab-txt');
   show($('#setView'), id === 'tab-set');
   show($('#cardView'), id === 'tab-card');
+  show($('#homeView'), id === 'tab-home');
 }
 
 async function enter(user) {
@@ -95,6 +98,8 @@ async function enter(user) {
   loadSettings();
   loadContent();
   loadCards();
+  // 새 홈페이지 편집(home-editor.js)에 로그인한 Firestore 연결을 넘깁니다.
+  window.dispatchEvent(new CustomEvent('echo:admin', { detail: { db: state.db, api: state.api } }));
 }
 
 function leave() {
