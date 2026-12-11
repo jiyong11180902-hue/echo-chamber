@@ -78,9 +78,9 @@
     var biz = ['상호 echo-chamber(에코챔버)', s.ceo ? '대표 ' + s.ceo : '', s.bizNo ? '사업자등록번호 ' + s.bizNo : ''].filter(Boolean).join(' · ');
     return '' +
 '<a class="skip" href="#main">본문으로 건너뛰기</a>\n' +
-'<header class="nav" id="top"><div class="wrap nav-in">' +
+'<header class="nav" id="top"><div class="nav-in nav-wide">' +
   '<a class="logo" href="./" aria-label="에코챔버 홈"><img src="assets/brand/echo-chamber-mark.svg" alt="" width="30" height="30"><span>echo-chamber</span></a>' +
-  '<nav aria-label="주요 메뉴"><ul class="nav-links"><li><a href="#pains">고민</a></li><li><a href="#how">일하는 방식</a></li><li><a href="#promise">이기는 방법</a></li><li><a href="#faq">질문</a></li></ul></nav>' +
+  '<nav aria-label="주요 메뉴"><ul class="nav-links"><li><a href="#pains">고민</a></li><li><a href="#how">일하는 방식</a></li><li><a href="#promise">광고전략</a></li><li><a href="#faq">질문</a></li></ul></nav>' +
   '<a class="btn btn-lime nav-cta" href="#diagnose">' + esc(c.heroCta) + '</a>' +
 '</div></header>\n' +
 '<main id="main">\n' +

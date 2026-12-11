@@ -25,6 +25,9 @@
 
   function apply(c) {
     if (!H || !c || typeof c !== 'object') return;
+    // 예전 기본 문구가 관리자 저장본에 남아 있으면 새 문구를 쓴다(관리자에서 다시 저장하면 그 문구가 우선)
+    if (c.heroEyebrow === '소상공인·자영업 마케팅회사 에코챔버') delete c.heroEyebrow;
+    Object.keys(c).forEach(function (k) { if (typeof c[k] === 'string' && c[k].indexOf('이기는 방법') > -1) c[k] = c[k].split('이기는 방법').join('광고전략'); });
     document.querySelectorAll('[data-k]').forEach(function (el) {
       var k = el.getAttribute('data-k');
       if (typeof c[k] === 'string' && c[k].trim()) el.innerHTML = H.br(c[k].slice(0, 2000));
