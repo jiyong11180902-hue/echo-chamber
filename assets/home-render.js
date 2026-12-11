@@ -87,8 +87,8 @@
 '<section class="hero" id="hero" data-enter>' +
   '<canvas class="sound" id="sound" aria-hidden="true"></canvas><div class="hero-shade" aria-hidden="true"></div>' +
   '<div class="wrap hero-in">' +
-    T(c, 'heroEyebrow', 'p', 'eyebrow') +
-    '<h1 class="hero-title"><span class="l1" data-k="heroLine1">' + br(c.heroLine1) + '</span><span class="l2" data-k="heroLine2">' + br(c.heroLine2) + '</span></h1>' +
+    // 검색 노출: 업종 키워드(눈썹 글)를 제목(h1) 안에 넣어, 검색엔진이 '소상공인·자영업 마케팅회사'를 이 페이지의 주제로 읽게 합니다.
+    '<h1 class="hero-title"><span class="eyebrow" data-k="heroEyebrow">' + br(c.heroEyebrow) + '</span><span class="l1" data-k="heroLine1">' + br(c.heroLine1) + '</span><span class="l2" data-k="heroLine2">' + br(c.heroLine2) + '</span></h1>' +
     T(c, 'heroSub', 'p', 'hero-sub') +
     '<div class="hero-acts"><a class="btn btn-lime btn-lg" href="#diagnose" data-k="heroCta">' + esc(c.heroCta) + '</a><a class="btn btn-ghost btn-lg" href="#how" data-k="heroCta2">' + esc(c.heroCta2) + '</a></div>' +
     L(c, 'heroFacts', 'ul', 'hero-facts') +

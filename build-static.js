@@ -97,11 +97,56 @@ const cardList = (fragment, area) => {
 };
 out('assets/site-cards-default.json', JSON.stringify({ hero: cardList(FRAG.wall, 'hero'), scene: cardList(FRAG.scene, 'scene') }, null, 1) + '\n');
 
+// 2026-12-11 검색 노출용 업종별 안내 페이지: assets/seo-pages.json 한 칸 = /slug/index.html 한 장.
+const SEO = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets', 'seo-pages.json'), 'utf8'));
+const guideNav = (pre, cur) => '<nav class="guides" aria-label="업종별 안내"><p>업종별 안내</p><ul>' +
+  SEO.map((g) => g.slug === cur ? `<li><span aria-current="page">${g.kw}</span></li>` : `<li><a href="${pre}${g.slug}/">${g.kw}</a></li>`).join('') + '</ul></nav>';
+{
+  const { faviconTags, headExtra, jsonLd, esc } = require('./render');
+  const st = site.settings, nl = (t) => esc(t).replace(/\n/g, '<br>');
+  for (const g of SEO) {
+    const url = `${SITE_URL}/${g.slug}/`;
+    const ld = { '@context': 'https://schema.org', '@graph': [
+      { '@type': 'Service', '@id': url + '#service', name: g.kw, serviceType: g.kw, description: g.desc, url, areaServed: { '@type': 'Country', name: '대한민국' }, provider: { '@id': SITE_URL + '/#organization' } },
+      { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: '에코챔버', item: SITE_URL + '/' }, { '@type': 'ListItem', position: 2, name: g.kw, item: url }] },
+      { '@type': 'FAQPage', '@id': url + '#faq', mainEntity: g.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] };
+    const pad = (i) => String(i + 1).padStart(2, '0');
+    const body = '<a class="skip" href="#main">본문으로 건너뛰기</a>\n' +
+      '<header class="nav solid" id="top"><div class="wrap nav-in"><a class="logo" href="../" aria-label="에코챔버 홈"><img src="../assets/brand/echo-chamber-mark.svg" alt="" width="30" height="30"><span>echo-chamber</span></a>' +
+      '<a class="btn btn-lime nav-cta" href="../#diagnose">무료 진단 받기</a></div></header>\n<main id="main">\n' +
+      `<section class="lp-hero" data-enter><div class="wrap"><nav class="crumb" aria-label="현재 위치"><a href="../">에코챔버</a><span>/</span>${esc(g.kw)}</nav>` +
+      `<p class="eyebrow">${esc(g.eyebrow)}</p><h1 class="lp-title">${nl(g.h1)}</h1><p class="hero-sub">${esc(g.lead)}</p>` +
+      '<div class="hero-acts"><a class="btn btn-lime btn-lg" href="../#diagnose">무료 진단 받기</a><a class="btn btn-ghost btn-lg" href="#plan">진행 순서 보기</a></div>' +
+      `<ul class="hero-facts">${g.facts.map((f) => `<li>${esc(f)}</li>`).join('')}</ul></div></section>\n` +
+      `<section class="lp-sec"><div class="wrap"><h2>${esc(g.painsTitle)}</h2><ul class="lp-pains">${g.pains.map((x, i) => `<li><b>${pad(i)}</b><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></li>`).join('')}</ul></div></section>\n` +
+      `<section class="lp-sec" id="plan"><div class="wrap"><h2>${esc(g.planTitle)}</h2><ol class="steps">${g.plan.map((x, i) => `<li class="step"><span class="step-no">${pad(i)}</span><div><h3>${esc(x.name)}</h3><p>${esc(x.text)}</p></div></li>`).join('')}</ol></div></section>\n` +
+      `<section class="lp-sec"><div class="wrap lp-inc-wrap"><h2>${esc(g.includesTitle)}</h2><ul class="lp-inc">${g.includes.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div></section>\n` +
+      `<section class="lp-sec"><div class="wrap faq"><h2>자주 묻는 질문</h2><div class="qas">${g.faq.map((f) => `<details class="qa"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}</div></div></section>\n` +
+      '<section class="lp-cta"><div class="wrap"><h2>왜 안 되는지부터,<br>진단서 한 장으로</h2><p class="lead">업종·위치·고민만 남기시면 영업일 2일 안에 무료 진단서를 보내 드립니다.</p><a class="btn btn-lime btn-lg" href="../#diagnose">무료 진단 받기</a></div></section>\n</main>\n' +
+      `<footer class="foot"><div class="wrap foot-in"><div><a class="logo" href="../"><img src="../assets/brand/echo-chamber-mark.svg" alt="" width="30" height="30"><span>echo-chamber</span></a><p class="foot-line">${esc(HOME.content.footLine || '')}</p></div>${guideNav('../', g.slug)}</div></footer>\n`;
+    const head = `<!doctype html>\n<html lang="ko-KR">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${esc(g.title)}</title>\n<meta name="description" content="${esc(g.desc)}">\n<link rel="canonical" href="${url}">\n<meta name="theme-color" content="#07090b">\n<meta name="robots" content="index,follow,max-image-preview:large">\n` +
+      (headExtra(st, SITE_URL).match(/<meta property="og:image[^>]*>|<meta name="twitter:image[^>]*>/g) || []).join('\n') +
+      `\n<meta property="og:type" content="website">\n<meta property="og:locale" content="ko_KR">\n<meta property="og:site_name" content="에코챔버 echo-chamber">\n<meta property="og:title" content="${esc(g.title)}">\n<meta property="og:description" content="${esc(g.desc)}">\n<meta property="og:url" content="${url}">\n<meta name="twitter:card" content="summary_large_image">\n` +
+      faviconTags(st).replace(/href="(?!https?:|\/\/|data:)\/?/g, 'href="../') + '\n<link rel="preload" as="font" type="font/woff2" crossorigin href="../assets/fonts/pretendard-90.woff2">\n<link rel="stylesheet" href="../assets/fonts/fonts.css">\n<link rel="stylesheet" href="../assets/home.css">\n' +
+      `<script type="application/ld+json">${jsonLd(ld)}</script>\n</head>\n<body class="lp">\n`;
+    fs.mkdirSync(path.join(ROOT, g.slug), { recursive: true });
+    fs.writeFileSync(path.join(ROOT, g.slug, 'index.html'), versioned(head + body + '</body>\n</html>\n', path.join(ROOT, g.slug)));
+  }
+  // llms.txt(AI 검색이 읽는 요약)도 새 홈페이지 문구 기준으로 다시 씁니다.
+  const hc = HOME.content;
+  out('llms.txt', ['# 에코챔버 (echo-chamber)', '', `> ${hc.metaDesc}`, '', `에코챔버는 소상공인·자영업·병원·학원처럼 동네 손님이 중요한 사업을 위한 마케팅회사입니다. 손님이 안 오는 원인을 먼저 진단하고 지도·검색·숏폼에서 먼저 보이게 정비합니다. 공식 사이트: ${SITE_URL}/`, '',
+    '## 일하는 방식', '', ...(hc.steps || []).map((x) => `- ${x.name}: ${x.text}`), '', '## 업종별 안내', '', ...SEO.map((g) => `- [${g.kw}](${SITE_URL}/${g.slug}/): ${g.desc}`), '',
+    '## 자주 묻는 질문', '', ...(hc.faq || []).flatMap((f) => [`### ${f.q}`, f.a, '']), '## 문의', '', `- 무료 진단 신청: ${SITE_URL}/#diagnose`, st.email ? `- 이메일: ${st.email}` : '', ''].filter((x, i, arr) => x !== '' || arr[i - 1] !== '').join('\n'));
+  // 홈페이지 맨 아래에도 업종별 안내 링크를 넣어, 검색 로봇이 새 페이지를 따라 들어오게 합니다.
+  const homeHtml = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+  fs.writeFileSync(path.join(ROOT, 'index.html'), homeHtml.replace('<p class="biz" data-biz-slot>', guideNav('', '') + '<p class="biz" data-biz-slot>'));
+}
+
 let last = new Date().toISOString().slice(0, 10);
 try {
   last = new Date(Math.max(...['settings', 'services', 'reviews', 'content'].map((n) => fs.statSync(path.join(ROOT, 'data', n + '.json')).mtimeMs))).toISOString().slice(0, 10);
 } catch { /* 오늘 날짜 사용 */ }
-out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${SITE_URL}/</loc><lastmod>${last}</lastmod><priority>1.0</priority></url>\n</urlset>\n`);
+out('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${SITE_URL}/</loc><lastmod>${last}</lastmod><priority>1.0</priority></url>\n${SEO.map((g) => `  <url><loc>${SITE_URL}/${g.slug}/</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod><priority>0.8</priority></url>\n`).join('')}</urlset>\n`);
 
 const s = site.settings;
 const channels = [['카카오톡', s.kakao], ['전화', s.phone], ['이메일', s.email], ['구글 설문지', s.googleForm]].filter(([, v]) => v).map(([k]) => k);
