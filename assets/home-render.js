@@ -31,18 +31,36 @@
     steps: function (x, i) {
       return '<li class="step"><span class="step-no">' + pad(i) + '</span><div><h3>' + esc(x.name) + '</h3><p>' + br(x.text) + '</p></div></li>';
     },
-    edges: function (x) { return '<li><b>' + esc(x.fact) + '</b><span>' + esc(x.who) + '</span></li>'; },
+    // 보고서 카드: 원인별 영향 막대(1~5)
+    diagBars: function (x, i) {
+      var v = Math.max(0, Math.min(5, Number(x.value) || 0));
+      return '<li style="--v:' + (v * 20) + '%;--d:' + (i * 120) + 'ms"><span class="bar-l">' + esc(x.label) + '</span><span class="bar-t"><i></i></span><b>' + v + '</b></li>';
+    },
+    // 보고서 카드: 지금 → 목표
+    goalKpis: function (x) { return '<li><span>' + esc(x.label) + '</span><b><s>' + esc(x.now) + '</s> → ' + esc(x.target) + '</b></li>'; },
     nots: function (x) { return '<li class="vow no"><h3>' + esc(x.title) + '</h3><p>' + br(x.text) + '</p></li>'; },
     dos: function (x) { return '<li class="vow yes"><h3>' + esc(x.title) + '</h3><p>' + br(x.text) + '</p></li>'; },
-    stats: function (x) { return '<li><b>' + esc(x.num) + '</b><span>' + esc(x.label) + '</span></li>'; },
-    logs: function (x) { return '<li class="log"><time>' + esc(x.when) + '</time><div><h3>' + esc(x.title) + '</h3><p>' + br(x.text) + '</p></div></li>'; },
     faq: function (x) { return '<details class="qa"><summary>' + esc(x.q) + '</summary><p>' + br(x.a) + '</p></details>'; }
   };
   var list = function (name, arr) { return (Array.isArray(arr) ? arr : []).map(function (x, i) { return LISTS[name](x || {}, i); }).join(''); };
   // 줄마다 하나인 글(첫 화면 약속, 모두가 하는 말)
   var TEXT_LISTS = {
     heroFacts: function (s) { return lines(s).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join(''); },
-    basics: function (s) { return lines(s).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join(''); },
+    // 보고서 카드: 주별 숫자("3,4,5,…")로 그리는 선 그래프(숫자만 씁니다)
+    trendNums: function (s) {
+      var n = String(s || '').split(/[,\s]+/).map(Number).filter(function (x) { return isFinite(x) && x >= 0; }).slice(0, 16);
+      if (n.length < 2) return '';
+      var W = 320, H = 150, P = 14, max = Math.max.apply(null, n) || 1;
+      var pts = n.map(function (v, i) { return [P + i * (W - P * 2) / (n.length - 1), H - 24 - (v / max) * (H - 48)]; });
+      var line = pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ');
+      var last = pts[pts.length - 1];
+      var grid = [0.25, 0.5, 0.75].map(function (g) { var y = (H - 24 - g * (H - 48)).toFixed(1); return '<line x1="' + P + '" x2="' + (W - P) + '" y1="' + y + '" y2="' + y + '"/>'; }).join('');
+      var lab = n.map(function (v, i) { return ((n.length - 1 - i) % 2 === 0) ? '<text x="' + pts[i][0].toFixed(1) + '" y="' + (H - 6) + '">' + (i + 1) + '주</text>' : ''; }).join('');
+      return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="주별 문의 수 예시: ' + n.join(', ') + '"><defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#87E64B" stop-opacity=".45"/><stop offset="1" stop-color="#87E64B" stop-opacity="0"/></linearGradient></defs>' +
+        '<g class="grid">' + grid + '</g><polygon class="area" points="' + P + ',' + (H - 24) + ' ' + line + ' ' + (W - P) + ',' + (H - 24) + '" fill="url(#tg)"/>' +
+        '<polyline class="line" pathLength="1" points="' + line + '"/><circle class="pt" cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="5"/>' +
+        '<text class="pt-l" x="' + (last[0] - 8).toFixed(1) + '" y="' + (last[1] - 12).toFixed(1) + '">' + n[n.length - 1] + '건</text><g class="lab">' + lab + '</g></svg>';
+    },
     // 울림 문장: 단어마다 감싸서 스크롤할 때 하나씩 밝아지게 합니다.
     echoLine: function (s) { return String(s || '').split(/\s+/).filter(Boolean).map(function (w) { return '<span class="w">' + esc(w) + '</span>'; }).join(' '); }
   };
@@ -62,7 +80,7 @@
 '<a class="skip" href="#main">본문으로 건너뛰기</a>\n' +
 '<header class="nav" id="top"><div class="wrap nav-in">' +
   '<a class="logo" href="./" aria-label="에코챔버 홈"><img src="assets/brand/echo-chamber-mark.svg" alt="" width="30" height="30"><span>echo-chamber</span></a>' +
-  '<nav aria-label="주요 메뉴"><ul class="nav-links"><li><a href="#pains">고민</a></li><li><a href="#how">일하는 방식</a></li><li><a href="#promise">약속</a></li><li><a href="#grow">성장 일지</a></li><li><a href="#faq">질문</a></li></ul></nav>' +
+  '<nav aria-label="주요 메뉴"><ul class="nav-links"><li><a href="#pains">고민</a></li><li><a href="#how">일하는 방식</a></li><li><a href="#promise">이기는 방법</a></li><li><a href="#faq">질문</a></li></ul></nav>' +
   '<a class="btn btn-lime nav-cta" href="#diagnose">' + esc(c.heroCta) + '</a>' +
 '</div></header>\n' +
 '<main id="main">\n' +
@@ -77,34 +95,31 @@
   '</div>' +
   '<p class="hero-hint" aria-hidden="true">화면을 눌러 울려 보세요</p>' +
 '</section>\n' +
+'<section class="sec echo" id="echo" style="--h:1"><div class="wrap">' +
+  '<p class="echo-line" data-list="echoLine">' + TEXT_LISTS.echoLine(c.echoLine) + '</p>' + T(c, 'echoSub', 'p', 'echo-sub') +
+'</div></section>\n' +
 '<section class="sec" id="pains" style="--h:2"><div class="wrap">' +
   '<div class="sec-head">' + T(c, 'painsKicker', 'p', 'kicker') + T(c, 'painsTitle', 'h2', '') + T(c, 'painsLead', 'p', 'lead') + '</div>' +
   L(c, 'pains', 'div', 'pains') +
 '</div></section>\n' +
-'<section class="sec echo" id="echo" style="--h:1"><div class="wrap">' +
-  '<p class="echo-line" data-list="echoLine">' + TEXT_LISTS.echoLine(c.echoLine) + '</p>' + T(c, 'echoSub', 'p', 'echo-sub') +
-'</div></section>\n' +
 '<section class="sec" id="how" style="--h:2"><div class="wrap">' +
   '<div class="sec-head">' + T(c, 'howKicker', 'p', 'kicker') + T(c, 'howTitle', 'h2', '') + T(c, 'howLead', 'p', 'lead') + '</div>' +
   L(c, 'steps', 'ol', 'steps') +
-  '<div class="shots">' + I(c, 'howImg', 'shot') + I(c, 'howImg2', 'shot') + '</div>' +
+  '<div class="rep">' +
+    '<article class="rep-card" data-rep><header class="rep-top"><span class="rep-dot"></span>' + T(c, 'repTag', 'span', 'rep-tag') + '</header>' +
+      T(c, 'rep1Title', 'h3', '') + T(c, 'rep1Sum', 'p', 'rep-sum') + L(c, 'diagBars', 'ul', 'bars') + T(c, 'rep1Note', 'p', 'rep-note') + '</article>' +
+    '<article class="rep-card" data-rep><header class="rep-top"><span class="rep-dot"></span>' + T(c, 'repTag', 'span', 'rep-tag') + '</header>' +
+      T(c, 'rep2Title', 'h3', '') + T(c, 'rep2Sum', 'p', 'rep-sum') + '<div class="chart" data-list="trendNums">' + TEXT_LISTS.trendNums(c.trendNums) + '</div>' + L(c, 'goalKpis', 'ul', 'kpis') + '</article>' +
+  '</div>' +
 '</div></section>\n' +
 '<section class="sec" id="edge" style="--h:1"><div class="wrap edge">' +
   '<div class="edge-text">' + T(c, 'edgeKicker', 'p', 'kicker') + T(c, 'edgeTitle', 'h2', '') + T(c, 'edgeLead', 'p', 'lead') +
-    '<div class="edge-cols"><div class="basics">' + T(c, 'basicsLabel', 'p', 'col-label') + L(c, 'basics', 'ul', 'basic-list') + '</div>' +
-    '<div class="edges">' + T(c, 'edgesLabel', 'p', 'col-label lime') + L(c, 'edges', 'ul', 'edge-list') + '</div></div>' +
   '</div>' + I(c, 'edgeImg', 'edge-photo') +
 '</div></section>\n' +
 '<section class="sec" id="promise" style="--h:1"><div class="wrap">' +
   '<div class="sec-head">' + T(c, 'promiseKicker', 'p', 'kicker') + T(c, 'promiseTitle', 'h2', '') + T(c, 'promiseLead', 'p', 'lead') + '</div>' +
   '<div class="vows"><div>' + T(c, 'notsLabel', 'p', 'col-label') + L(c, 'nots', 'ul', 'vow-list') + '</div>' +
   '<div>' + T(c, 'dosLabel', 'p', 'col-label lime') + L(c, 'dos', 'ul', 'vow-list') + '</div></div>' +
-'</div></section>\n' +
-'<section class="sec" id="grow" style="--h:2"><div class="wrap">' +
-  '<div class="sec-head">' + T(c, 'growKicker', 'p', 'kicker') + T(c, 'growTitle', 'h2', '') + T(c, 'growLead', 'p', 'lead') + '</div>' +
-  L(c, 'stats', 'ul', 'stats') +
-  '<div class="grow">' + I(c, 'growImg', 'grow-tall') + L(c, 'logs', 'ol', 'logs') + '</div>' +
-  I(c, 'growImg2', 'grow-wide') +
 '</div></section>\n' +
 '<section class="sec" id="diagnose" style="--h:1"><div class="wrap diag">' +
   '<div class="diag-text">' + T(c, 'formKicker', 'p', 'kicker') + T(c, 'formTitle', 'h2', '') + T(c, 'formLead', 'p', 'lead') +

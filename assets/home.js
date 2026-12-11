@@ -69,6 +69,14 @@
     words.forEach(function (w, i) { w.classList.toggle('on', i < n); });
   }
 
+  // ---------- 5) 보고서 카드: 화면에 들어오면 그래프가 움직입니다(한 번만) ----------
+  var reps = document.querySelectorAll('[data-rep]');
+  if (still || !('IntersectionObserver' in window)) reps.forEach(function (r) { r.classList.add('in'); });
+  else {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: 0.35 });
+    reps.forEach(function (r) { io.observe(r); });
+  }
+
   // ---------- 4) 머리 메뉴 ----------
   var nav = document.querySelector('.nav');
   var heroEl = document.getElementById('hero');
